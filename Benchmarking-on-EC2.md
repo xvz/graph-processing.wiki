@@ -21,8 +21,37 @@ See [Setting up EC2](Setting-up-EC2).
 
 4. Finally, run `~/benchmark/bench-all.sh` to run all the experiments. Definitely run this in a screen!
 
+## Monitoring Giraph and GPS
+Grab the public IP (or public DNS) address for the master machine of interest. This can be done on the master via `curl http://instance-data/latest/meta-data/public-ipv4`, or by filtering for the master in the EC2 console (e.g., for cw0).
 
+The Hadoop web interface (for Giraph) is at `http://<public-ip>:50030`.  
+The GPS web interface is at `http://<public-ip>:8888/monitoring.html`.
 
+## Dealing with Failures
+System failures can and will happen. Here's a list of the quirks and what to do. Don't panic!
+
+### General Issues
+All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a system and `~/benchmark/common/bench-finish.sh` after the run completes. These start the `sar` and `free` instances on the master and workers.
+
+If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/cleanup-bench.sh`.
+Alternatively, if you want to pull the workers' logs for that failed run, use `~/benchmark/bench-finish.sh <log-prefix>`. For example: `~/benchmark/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050`.
+
+### Giraph
+If a run in Giraph is cancelled, also run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
+
+In general, failures can be diagnosed by checking the Hadoop web interface.
+
+In the console, Giraph outputs "INFO mapred.JobClient: map x% reduce 0%". Here are some signs of failure:
+- x% never reaches 100% or 99%: input dataset might not be loaded
+- x% reaches 100% or 99% but starts **decreasing**: some machines have failed
+
+### GPS
+If a run in GPS is cancelled, also run `~/benchmark/gps/stop-nodes.sh` to clean up GPS tasks. Make sure to `sleep 60` (on 4-32 machines) or `sleep 80` (on 64-128 machines) before performing another run.
+
+GPS is notorious for hanging indefinitely on a failed job---the console will NOT show any warning signs. Be vigilant and monitor `http://<public-ip>:8888/workers.html` every so often. One common failure is connections not being established with workers: this is indicated by "Latest Status Receive Time" and "Connection Establishment Time" being "null".
+
+### Mizan and GraphLab
+Nothing needed! These systems clean up after themselves.
 
 ## Shutting down EC2
 See [Shutting down EC2](Shutting-down-EC2).
