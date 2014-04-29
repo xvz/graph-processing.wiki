@@ -4,9 +4,9 @@
 * [Monitoring Experiments](#monitoring-experiments)
 * [Dealing with Failures](#dealing-with-failures)
 * [Grabbing Results](#grabbing-results)
-* [Shutting down EC2](Shutting-down-EC2))
+* [Shutting down EC2](Shutting-down-EC2)
 
-## Running Benchmarks
+# Running Benchmarks
 ### Initialization
 1. Connect to the master using `*/ec2/ssh-master.sh`.
 
