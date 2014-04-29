@@ -6,6 +6,7 @@ Running Experiments
 * [Benchmarking on EC2](benchmarking-on-ec2)
 * [Shutting down EC2](shutting-down-ec2)
 * [Plotting Results](plotting-results)
+* [Testing Locally](testing-locally)
 
 [Repo Structure](repo-structure)
 * [Benchmarking Scripts](benchmarking-scripts)
