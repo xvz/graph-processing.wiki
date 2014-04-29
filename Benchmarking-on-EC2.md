@@ -22,7 +22,7 @@ See [Setting up EC2](Setting-up-EC2).
 4. Finally, run `~/benchmark/bench-all.sh` to run all the experiments. Definitely run this in a screen!
 
 ## Monitoring Giraph and GPS
-Grab the public IP (or public DNS) address for the master machine of interest. This can be done on the master via `curl http://instance-data/latest/meta-data/public-ipv4`, or by filtering for the master in the EC2 console (e.g., for cw0).
+Grab the public IP (or public DNS) address for the master machine of interest. This can be done on the master via `curl http://instance-data/latest/meta-data/public-ipv4`, or by filtering for the master in the EC2 console by its name (e.g., cw0).
 
 The Hadoop web interface (for Giraph) is at `http://<public-ip>:50030`.  
 The GPS web interface is at `http://<public-ip>:8888/monitoring.html`.
