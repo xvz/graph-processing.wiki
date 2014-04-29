@@ -35,7 +35,7 @@ Soon!
 ###Key Pairs
 A key is needed to connect to the EC2 instances and for setting things up.
 
-1. If you do not have a key, go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2). Select "Key Pairs" in the sidebar and save the `.pem` key to your local machine.
+1. If you do not have a key, go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2). Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar and save the `.pem` key to your local machine.
 
 2. Modify `*/ec2/get-pem.sh` to point to your `.pem` key (use an absolute path to be safe).
 
