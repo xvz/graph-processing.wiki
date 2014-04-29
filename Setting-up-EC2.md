@@ -7,4 +7,4 @@ pictures!
 
 
 ## Benchmarking
-See ...
+See [Benchmarking on EC2](Benchmarking-on-EC2)
