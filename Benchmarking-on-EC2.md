@@ -33,10 +33,26 @@ System failures can and will happen. Here's a list of the quirks and what to do.
 ### General Issues
 All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a system and `~/benchmark/common/bench-finish.sh` after the run completes. These start the `sar` and `free` instances on the master and workers.
 
-If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/cleanup-bench.sh`.
-Alternatively, if you want to pull the workers' logs for that failed run, use `~/benchmark/bench-finish.sh <log-prefix>`. For example: `~/benchmark/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050`.
+<br\>
+If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/common/cleanup-bench.sh`.
 
-Any cancelled run's log files will not be cleaned up. To find these bad log files, use `~/benchmark/parser/log-checker.sh <log-dir>/*_time.txt` or `~/benchmark/parser/log-checker.sh <log-dir>/*_0_mem.txt`. For example, `./log-checker.sh ~/benchmark/giraph/logs/*_time.txt`.
+Alternatively, if you want to pull the workers' logs for that failed run, `cd` to the **correct system directory** and use `~/benchmark/bench-finish.sh <log-prefix>`. The `cd` part is important (`bench-finish.sh` is fragile)! For example:
+```bash
+cd ~/benchmark/giraph/
+../common/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050
+```
+
+<br\>
+Finally, any cancelled run's log files will not be cleaned up. To find these bad log files, use
+```bash
+~/benchmark/parser/log-checker.sh <log-dir>/*_time.txt
+```  
+or  
+```bash
+~/benchmark/parser/log-checker.sh <log-dir>/*_0_mem.txt
+```
+
+For example, `./log-checker.sh ~/benchmark/giraph/logs/*_time.txt`.
 
 ### Giraph
 If a run in Giraph is cancelled, also run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
@@ -50,9 +66,9 @@ In the console, Giraph outputs "INFO mapred.JobClient: map x% reduce 0%". Here a
 ### GPS
 If a run in GPS is cancelled, also run `~/benchmark/gps/stop-nodes.sh` to clean up GPS tasks. Make sure to `sleep 60` (on 4-32 machines) or `sleep 80` (on 64-128 machines) before performing another run.
 
-GPS is notorious for hanging indefinitely on a failed job---the console will NOT show any warning signs. Be vigilant and monitor `http://<public-ip>:8888/workers.html` every so often. One common failure is connections not being established with workers: this is indicated by "Latest Status Receive Time" and "Connection Establishment Time" being "null".
+GPS is notorious for hanging indefinitely on a failed job---the console will NOT show any warning signs. Be vigilant and monitor `http://<public-ip>:8888/workers.html` every now and then. One common failure is connections not being established with workers: this is indicated by "Latest Status Receive Time" and "Connection Establishment Time" being "null".
 
-`*_time.txt` log files are created for GPS only after a run. So search for `*_0_mem.txt` with `log-checker.sh` when cleaning up bad log files.
+Lastly, `*_time.txt` log files are created only after a run for GPS, so search for `*_0_mem.txt` with `log-checker.sh` when cleaning up bad log files.
 
 ### Mizan and GraphLab
 Nothing needed! These systems clean up after themselves.
