@@ -1,10 +1,59 @@
-## Automated Setup
+Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) for the EC2 console.
 
+## Setting up AWS CLI
+The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services.
+
+Ensure Python and pip are installed (for Ubuntu, use the repo; for Cygwin, get pip from [here](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli`.
+
+Next, you'll need to setup the appropriate AWS credentials:
+
+1. Login to the AWS console and go the [AWS IAM system](https://console.aws.amazon.com/iam/home?#users).
+
+2. Select "Users" and click on "Create New User". Enter a user name (e.g., "awscli").
+
+3. Obtain the `Access Key ID` and `Secret Access Key`.
+
+4. On your local machine's home directory, create ~/.aws/config containing:
+  >[profile default]  
+  >aws_access_key_id=\<your `Access Key ID`\>  
+  >aws_secret_access_key=\<your `Secret Access Key`\>  
+  >region=us-west-2  
+
+  For the previous example, this would be:
+  >[profile default]  
+  >aws_access_key_id=AKIAIU7U34HNHZJJYNXQ  
+  >aws_secret_access_key=iZQuZ7zeeePww5r+WdAEdhboUE+svBtkuoPtHPHX  
+  >region=us-west-2  
+
+You're good to go!
+
+
+## Automated Setup
+Soon!
 
 ## Manual Setup
+###Key Pairs
+A key is needed to connect to the EC2 instances and for setting things up.
 
-pictures!
+1. If you do not have a key, go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2). Select "Key Pairs" in the sidebar and save the `.pem` key to your local machine.
 
+2. Modify `*/ec2/get-pem.sh` to point to your `.pem` key (use an absolute path to be safe).
+
+### Creating a cluster
+1. Select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
+
+2. Follow the illustrated steps below:
+
+3. Wait until the spot instances have all started up. (Either monitor the dashboard, [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).)
+
+4. Once all requests are "Active", run `*/ec2/assign-tags.sh` on your local machine. This tags the instances using the tag names of the spot requests.
+
+5. Run `*/ec2/gen-hosts.sh`. This creates and uploads the `/etc/hosts` file to the master machine and also updates its hostname.
+
+6. Connect to the master using `*/ec2/ssh-master.sh`.
 
 ## Benchmarking
 See [Benchmarking on EC2](Benchmarking-on-EC2)
+
+## Shutting down EC2
+See [Shutting down EC2](Shutting-down-EC2)
