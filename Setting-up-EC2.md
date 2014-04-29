@@ -1,3 +1,5 @@
+Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) in the EC2 console.
+
 ### Contents
 * [Setting up AWS CLI](#setting-up-aws-cli)
 * [Automated Setup](#automated-setup)
@@ -32,8 +34,6 @@ Next, you'll need to setup the appropriate AWS credentials:
   ```
 
 You're good to go!
-
-Note: our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) in the EC2 console.
 
 ## Automated Setup
 Soon!
