@@ -1,4 +1,4 @@
-## Contents
+### Contents
 * [Setting up AWS CLI](#setting-up-aws-cli)
 * [Automated Setup](#automated-setup)
 * [Manual Setup](#manual-setup)
