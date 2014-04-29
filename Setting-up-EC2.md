@@ -18,7 +18,7 @@ Next, you'll need to setup the appropriate AWS credentials:
 
 3. Obtain the `Access Key ID` and `Secret Access Key`.
 
-4. On your local machine, create ~/.aws/config containing:
+4. On your local machine, create `~/.aws/config` containing:
   ```
   [profile default]
   aws_access_key_id=\<your `Access Key ID`\>
@@ -33,7 +33,7 @@ Next, you'll need to setup the appropriate AWS credentials:
   region=us-west-2
   ```
 
-5. On your local machine, create ~/.boto containing:
+5. On your local machine, create `~/.boto` containing:
   ```
   [Credentials]
   aws_access_key_id = \<your `Access Key ID`\>
