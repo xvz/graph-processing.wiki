@@ -2,8 +2,6 @@
 * [Setting up AWS CLI](#setting-up-aws-cli)
 * [Automated Setup](#automated-setup)
 * [Manual Setup](#manual-setup)
-* [Benchmarking on EC2](benchmarking-on-ec2)
-* [Shutting down EC2](shutting-down-ec2)
 
 ## Setting up AWS CLI
 The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services.
