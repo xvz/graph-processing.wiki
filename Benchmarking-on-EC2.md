@@ -31,9 +31,8 @@ The GPS web interface is at `http://<public-ip>:8888/monitoring.html`.
 System failures can and will happen. Here's a list of the quirks and what to do. Don't panic!
 
 ### General Issues
-All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a system and `~/benchmark/common/bench-finish.sh` after the run completes. These start the `sar` and `free` instances on the master and workers.
+All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a system and `~/benchmark/common/bench-finish.sh` after the run completes. These start the `sar` and `free` instances on the master and worker machines.
 
-<br\>
 If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/common/cleanup-bench.sh`.
 
 Alternatively, if you want to pull the workers' logs for that failed run, `cd` to the **correct system directory** and use `~/benchmark/bench-finish.sh <log-prefix>`. The `cd` part is important (`bench-finish.sh` is fragile)! For example:
