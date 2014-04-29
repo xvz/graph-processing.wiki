@@ -13,7 +13,7 @@ See [Setting up EC2](Setting-up-EC2).
 
    Note: If something goes wrong, just run `init-all.sh` again: it cleans things up before each run.
 
-3. Next, execute `~/benchmark/datasets/load-files.sh` to load the datasets to HDFS.
+3. On the master, execute `~/benchmark/datasets/load-files.sh` to load the datasets to HDFS.
 
    **Note 1**: We *strongly* recommend running this in a "screen" so that it continues even if the ssh connection is killed. Start a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another ssh session, detach it using `screen -d`.
 
