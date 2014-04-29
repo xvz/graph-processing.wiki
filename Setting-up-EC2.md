@@ -14,11 +14,12 @@ Next, you'll need to setup the appropriate AWS credentials:
 3. Obtain the `Access Key ID` and `Secret Access Key`.
 
 4. On your local machine's home directory, create ~/.aws/config containing:
-  >[profile default]  
-  >aws_access_key_id=\<your `Access Key ID`\>  
-  >aws_secret_access_key=\<your `Secret Access Key`\>  
-  >region=us-west-2  
-
+  ```
+  [profile default]  
+  aws_access_key_id=\<your `Access Key ID`\>  
+  aws_secret_access_key=\<your `Secret Access Key`\>  
+  region=us-west-2  
+  ```
   For the previous example, this would be:
   >[profile default]  
   >aws_access_key_id=AKIAIU7U34HNHZJJYNXQ  
