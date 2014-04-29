@@ -83,7 +83,7 @@ Lastly, `*_time.txt` log files are created only after a run for GPS, so search f
 ### Mizan and GraphLab
 Nothing needed! These systems clean up after themselves.
 
-## Grabbing the Results
+## Grabbing Results
 todo
 ## Shutting down EC2
 See [Shutting down EC2](Shutting-down-EC2).
