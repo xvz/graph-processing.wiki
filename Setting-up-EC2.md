@@ -5,10 +5,10 @@ Our experiments were performed on us-west-2c, which is [US West (Oregon)](https:
 * [Automated Setup](#automated-setup)
 * [Manual Setup](#manual-setup)
 
-## Setting up AWS CLI
-The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services.
+## Setting up AWS CLI and boto
+The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services, and also the [boto](https://github.com/boto/boto) Python package.
 
-To install AWS CLI, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, get pip from [here](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli`.
+To install AWS CLI and boto, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, get pip from [here](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli boto`.
 
 Next, you'll need to setup the appropriate AWS credentials:
 
@@ -18,19 +18,26 @@ Next, you'll need to setup the appropriate AWS credentials:
 
 3. Obtain the `Access Key ID` and `Secret Access Key`.
 
-4. On your local machine's home directory, create ~/.aws/config containing:
+4. On your local machine, create ~/.aws/config containing:
   ```
-  [profile default]  
-  aws_access_key_id=\<your `Access Key ID`\>  
-  aws_secret_access_key=\<your `Secret Access Key`\>  
-  region=us-west-2  
+  [profile default]
+  aws_access_key_id=\<your `Access Key ID`\>
+  aws_secret_access_key=\<your `Secret Access Key`\>
+  region=us-west-2
   ```
   For the previous example, this would be:
   ```
-  [profile default]  
-  aws_access_key_id=AKIAIU7U34HNHZJJYNXQ  
-  aws_secret_access_key=iZQuZ7zeeePww5r+WdAEdhboUE+svBtkuoPtHPHX  
-  region=us-west-2  
+  [profile default]
+  aws_access_key_id=AKIAIU7U34HNHZJJYNXQ
+  aws_secret_access_key=iZQuZ7zeeePww5r+WdAEdhboUE+svBtkuoPtHPHX
+  region=us-west-2
+  ```
+
+5. On your local machine, create ~/.boto containing:
+  ```
+  [Credentials]
+  aws_access_key_id = \<your `Access Key ID`\>
+  aws_secret_access_key = \<your `Secret Access Key`\>
   ```
 
 You're good to go!
