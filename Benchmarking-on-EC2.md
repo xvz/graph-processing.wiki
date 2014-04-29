@@ -26,6 +26,7 @@ If the source code for any of the systems is changed on the master, simply run t
 
 **Note**: Giraph's recompile script only recompiles giraph-examples. If something is changed for giraph-core (i.e., anything in `~/giraph-1.0.0/giraph-core/`) modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples`.
 
+## Monitoring Experiments
 ### Monitoring Giraph and GPS
 Grab the public IP (or public DNS) address for the master machine of interest. This can be done on the master via `curl http://instance-data/latest/meta-data/public-ipv4`, or by filtering for the master in the EC2 console by its name (e.g., cw0).
 
