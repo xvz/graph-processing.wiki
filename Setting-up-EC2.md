@@ -8,7 +8,7 @@ Our experiments were performed on us-west-2c, which is [US West (Oregon)](https:
 ## Setting up AWS CLI and boto
 The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services, and also the [boto](https://github.com/boto/boto) Python package.
 
-To install AWS CLI and boto, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, get pip from [here](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli boto`.
+To install AWS CLI and boto, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, use [get-pip.py](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli boto`.
 
 Next, you'll need to setup the appropriate AWS credentials:
 
@@ -40,19 +40,19 @@ Next, you'll need to setup the appropriate AWS credentials:
   aws_secret_access_key = <Secret Access Key>
   ```
 
-You're good to go!
-
-## Automated Setup
-Soon!
-
-## Manual Setup
-####Key Pairs
+##Key Pairs
 A key is needed to connect to the EC2 instances and for setting things up.
 
 1. If you do not have a key, go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2). Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar and save the `.pem` key to your local machine.
 
 2. Modify `*/ec2/get-pem.sh` to point to your `.pem` key (use an absolute path to be safe).
 
+3. boto?
+
+## Automated Setup
+Soon!
+
+## Manual Setup
 #### Creating a cluster
 1. Select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
 
