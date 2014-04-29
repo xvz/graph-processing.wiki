@@ -1,11 +1,11 @@
+Our Results
+* [Data and Paper](Data-and-Paper)
+
 Running Experiments
 * [Setting up EC2](Setting-up-EC2)
 * [Benchmarking on EC2](Benchmarking-on-EC2)
 * [Shutting down EC2](Shutting-down-EC2)
 * [Plotting Results](Plotting-Results)
-
-Our Results
-* [Data and Paper](Data-and-Paper)
 
 Repo Structure
 * [Benchmarking Scripts](Benchmarking-Scripts)
