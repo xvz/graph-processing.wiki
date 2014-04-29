@@ -18,11 +18,9 @@
 
 3. On the master, execute `~/benchmark/datasets/load-files.sh` to load the datasets to HDFS.
 
-   **Note 1**: We *strongly* recommend running this in a "screen" so that it continues even if the ssh connection is killed. Start a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another ssh session, detach it using `screen -d`.
+   **Note 1**: We *strongly* recommend running this in a [screen](https://www.gnu.org/software/screen/) so that it continues even if the ssh connection is killed. Start or resume a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another ssh session, detach it using `screen -d`.
 
    **Note 2**: EBS volumes suffer from a first read/write penalty, so it may be worthwhile to dump the larger datasets before loading them to HDFS: e.g., `cat ~/datasets/uk0705-adj.txt > /dev/null`. If `sudo iotop` reports reads of >50MB/s, then there's no need to do this.
-
-4. Finally, run `~/benchmark/bench-all.sh` to run all the experiments. Definitely run this in a screen!
 
 #### Recompiling Systems (Optional)
 If the source code for any of the systems is changed on the master, simply run the `~/benchmark/<system>/recompile-<system>.sh` to recompile it. For example, `~/benchmark/giraph/recompile-giraph.sh`. This will recompile the system and copy the necessary binaries over to all workers.
@@ -30,6 +28,9 @@ If the source code for any of the systems is changed on the master, simply run t
 **Note 1**: t1.micro instances do not have enough memory to compile the systems. Use at least m1.medium.
 
 **Note 2**: Giraph's recompile script only recompiles giraph-examples. If something is changed for giraph-core (i.e., anything in `~/giraph-1.0.0/giraph-core/`) modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples`.
+
+#### Run the Experiments
+Run `~/benchmark/bench-all.sh` to run all the experiments. Definitely run this in a screen!
 
 ## Monitoring Experiments
 #### Monitoring Giraph and GPS
