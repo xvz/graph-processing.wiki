@@ -1,4 +1,5 @@
-[Our Results](data-and-paper)
+Our Results
+* [Data and Paper](data-and-paper)
 
 Running Experiments
 * [Setting up EC2](setting-up-ec2)
