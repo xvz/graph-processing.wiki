@@ -21,13 +21,18 @@ See [Setting up EC2](Setting-up-EC2).
 
 4. Finally, run `~/benchmark/bench-all.sh` to run all the experiments. Definitely run this in a screen!
 
-## Monitoring Giraph and GPS
+### Recompiling Systems (Optional)
+If the source code for any of the systems is changed on the master, simply run the `~/benchmark/<system>/recompile-<system>.sh` to recompile it. For example, `~/benchmark/giraph/recompile-giraph.sh`. This will recompile the system and copy the necessary binaries over to all workers.
+
+**Note**: Giraph's recompile script only recompiles giraph-examples. If something is changed for giraph-core (i.e., anything in `~/giraph-1.0.0/giraph-core/`) modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples`.
+
+### Monitoring Giraph and GPS
 Grab the public IP (or public DNS) address for the master machine of interest. This can be done on the master via `curl http://instance-data/latest/meta-data/public-ipv4`, or by filtering for the master in the EC2 console by its name (e.g., cw0).
 
 The Hadoop web interface (for Giraph) is at `http://<public-ip>:50030`.  
 The GPS web interface is at `http://<public-ip>:8888/monitoring.html`.
 
-## Results for Completed Runs
+### Results for Completed Runs
 To quickly look at the time, memory, and network stats for a run that has completed, use `~/benchmark/parsers/batch-parser.py <time-log-files>`. For example, `./batch-parser.py ~/benchmark/giraph/logs/wcc*time.txt` will parse the logs for all completed runs on Giraph for WCC.
 
 For the naming convention of the log files, see [Benchmarking Scripts](Benchmarking-Scripts).
