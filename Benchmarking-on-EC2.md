@@ -10,7 +10,7 @@
 
 2. Run `~/benchmark/common/ssh-check.sh` to ensure all the worker machines are connectable.
 
-   Note: Sometimes one or two machines will crap out. Either wait a while or terminate them and replace them with new spot instances (see [Setting up EC2](Setting-up-EC2)). Given the worker machine's name (e.g., cw10), look up its private IP in the master's `/etc/hosts` and use it to filter for the instance in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:). When the replacement instances are up and running, run `*/ec2/gen-hosts.sh` on your local machine or add their private IPs manually to `/etc/hosts` on the master.
+   Note: Sometimes one or two machines will crap out. Either wait a while or terminate them and replace them with new spot instances (see [Manual Setup](setting-up-ec2#manual-setup)). Given the worker machine's name (e.g., cw10), look up its private IP in the master's `/etc/hosts` and use it to filter for the instance in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:). When the replacement instances are up and running, run `*/ec2/gen-hosts.sh` on your local machine or add their private IPs manually to `/etc/hosts` on the master.
 
 2. On the master, execute `~/benchmark/init-all.sh`. (Ignore the "unable to resolve host" messages.)
 
