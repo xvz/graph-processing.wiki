@@ -21,10 +21,12 @@ Next, you'll need to setup the appropriate AWS credentials:
   region=us-west-2  
   ```
   For the previous example, this would be:
-  >[profile default]  
-  >aws_access_key_id=AKIAIU7U34HNHZJJYNXQ  
-  >aws_secret_access_key=iZQuZ7zeeePww5r+WdAEdhboUE+svBtkuoPtHPHX  
-  >region=us-west-2  
+  ```
+  [profile default]  
+  aws_access_key_id=AKIAIU7U34HNHZJJYNXQ  
+  aws_secret_access_key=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  
+  region=us-west-2  
+  ```
 
 You're good to go!
 
