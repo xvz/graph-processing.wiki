@@ -3,7 +3,7 @@ Our experiments were performed on us-west-2c, which is [US West (Oregon)](https:
 ## Setting up AWS CLI
 The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services.
 
-Ensure Python and pip are installed (for Ubuntu, use the repo; for Cygwin, get pip from [here](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli`.
+To install AWS CLI, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, get pip from [here](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli`.
 
 Next, you'll need to setup the appropriate AWS credentials:
 
