@@ -21,8 +21,8 @@ Next, you'll need to setup the appropriate AWS credentials:
 4. On your local machine, create `~/.aws/config` containing:
   ```
   [profile default]
-  aws_access_key_id=\<your `Access Key ID`\>
-  aws_secret_access_key=\<your `Secret Access Key`\>
+  aws_access_key_id=<Access Key ID>
+  aws_secret_access_key=<Secret Access Key>
   region=us-west-2
   ```
   For the previous example, this would be:
@@ -33,11 +33,11 @@ Next, you'll need to setup the appropriate AWS credentials:
   region=us-west-2
   ```
 
-5. On your local machine, create `~/.boto` containing:
+5. Similarly, create `~/.boto` containing:
   ```
   [Credentials]
-  aws_access_key_id = \<your `Access Key ID`\>
-  aws_secret_access_key = \<your `Secret Access Key`\>
+  aws_access_key_id = <Access Key ID>
+  aws_secret_access_key = <Secret Access Key>
   ```
 
 You're good to go!
