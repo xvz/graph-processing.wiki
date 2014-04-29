@@ -36,19 +36,23 @@ All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a
 If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/cleanup-bench.sh`.
 Alternatively, if you want to pull the workers' logs for that failed run, use `~/benchmark/bench-finish.sh <log-prefix>`. For example: `~/benchmark/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050`.
 
+Any cancelled run's log files will not be cleaned up. To find these bad log files, use `~/benchmark/parser/log-checker.sh <log-dir>/*_time.txt` or `~/benchmark/parser/log-checker.sh <log-dir>/*_0_mem.txt`. For example, `./log-checker.sh ~/benchmark/giraph/logs/*_time.txt`.
+
 ### Giraph
 If a run in Giraph is cancelled, also run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
 
 In general, failures can be diagnosed by checking the Hadoop web interface.
 
 In the console, Giraph outputs "INFO mapred.JobClient: map x% reduce 0%". Here are some signs of failure:
-- x% never reaches 100% or 99%: input dataset might not be loaded
-- x% reaches 100% or 99% but starts **decreasing**: some machines have failed
+- x% never reaches 100% or 99%: usually because the input dataset doesn't exist on HDFS
+- x% reaches 100% or 99% but starts *decreasing*: some machines have failed
 
 ### GPS
 If a run in GPS is cancelled, also run `~/benchmark/gps/stop-nodes.sh` to clean up GPS tasks. Make sure to `sleep 60` (on 4-32 machines) or `sleep 80` (on 64-128 machines) before performing another run.
 
 GPS is notorious for hanging indefinitely on a failed job---the console will NOT show any warning signs. Be vigilant and monitor `http://<public-ip>:8888/workers.html` every so often. One common failure is connections not being established with workers: this is indicated by "Latest Status Receive Time" and "Connection Establishment Time" being "null".
+
+`*_time.txt` log files are created for GPS only after a run. So search for `*_0_mem.txt` with `log-checker.sh` when cleaning up bad log files.
 
 ### Mizan and GraphLab
 Nothing needed! These systems clean up after themselves.
