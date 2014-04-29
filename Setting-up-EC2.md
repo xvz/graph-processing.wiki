@@ -53,7 +53,7 @@ A key is needed to connect to the EC2 instances and for setting things up.
 6. Connect to the master using `*/ec2/ssh-master.sh`.
 
 ## Benchmarking
-See [Benchmarking on EC2](Benchmarking-on-EC2)
+See [Benchmarking on EC2](Benchmarking-on-EC2).
 
 ## Shutting down EC2
-See [Shutting down EC2](Shutting-down-EC2)
+See [Shutting down EC2](Shutting-down-EC2).
