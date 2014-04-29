@@ -1,4 +1,4 @@
-Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) for the EC2 console.
+Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) in the EC2 console.
 
 ## Setting up AWS CLI
 The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services.
