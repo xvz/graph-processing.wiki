@@ -1,20 +1,23 @@
 Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) in the EC2 console.
 
 ### Contents
-* [Setting up AWS CLI](#setting-up-aws-cli)
+* [Initial AWS Setup](#initial-aws-setup)
 * [Automated Setup](#automated-setup)
 * [Manual Setup](#manual-setup)
 
-## Setting up AWS CLI and boto
+## Initial AWS Setup
+The following are one-time setups that need to be done prior to starting clusters.
+
+#### AWS CLI and boto
 The scripts in `*/ec2/` make use of [AWS CLI](https://aws.amazon.com/cli/), a command line interface that interacts with AWS services, and also the [boto](https://github.com/boto/boto) Python package.
 
 To install AWS CLI and boto, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, use [get-pip.py](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install awscli boto`.
 
 Next, you'll need to setup the appropriate AWS credentials:
 
-1. Login to the AWS console and go the [AWS IAM system](https://console.aws.amazon.com/iam/home?#users).
+1. Login to the AWS console and go the [AWS IAM system](https://console.aws.amazon.com/iam).
 
-2. Select "Users" and click on "Create New User". Enter a user name (e.g., "awscli").
+2. Select [Users](https://console.aws.amazon.com/iam/home?#users) and click on "Create New User". Enter a user name (e.g., "awscli").
 
 3. Obtain the `Access Key ID` and `Secret Access Key`.
 
@@ -40,7 +43,7 @@ Next, you'll need to setup the appropriate AWS credentials:
   aws_secret_access_key = <Secret Access Key>
   ```
 
-##Key Pairs
+#### Key Pair
 A key is needed to connect to the EC2 instances and for setting things up.
 
 1. If you do not have a key, go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2). Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar and save the `.pem` key to your local machine.
@@ -48,6 +51,10 @@ A key is needed to connect to the EC2 instances and for setting things up.
 2. Modify `*/ec2/get-pem.sh` to point to your `.pem` key (use an absolute path to be safe).
 
 3. boto?
+
+#### Security Group
+Go to the EC2 console and select [Security Groups](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroups:). Click on "Create Security Group" and choose incoming settings as pictured:
+
 
 ## Automated Setup
 Soon!
