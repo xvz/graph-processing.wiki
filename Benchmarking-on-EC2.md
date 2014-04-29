@@ -1,10 +1,10 @@
 ### Contents
-* [Setting up EC2](Setting-up-EC2)
+* [Setting up EC2](setting-up-ec22)
 * [Running Benchmarks](#running-benchmarks)
 * [Monitoring Experiments](#monitoring-experiments)
 * [Dealing with Failures](#dealing-with-failures)
 * [Grabbing Results](#grabbing-results)
-* [Shutting down EC2](Shutting-down-EC2)
+* [Shutting down EC2](shutting-down-ec2)
 
 ## Running Benchmarks
 #### Initialization
