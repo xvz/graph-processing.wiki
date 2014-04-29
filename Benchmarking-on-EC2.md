@@ -28,6 +28,7 @@
 If the source code for any of the systems is changed on the master, simply run the `~/benchmark/<system>/recompile-<system>.sh` to recompile it. For example, `~/benchmark/giraph/recompile-giraph.sh`. This will recompile the system and copy the necessary binaries over to all workers.
 
 **Note 1**: t1.micro instances do not have enough memory to compile the systems. Use at least m1.medium.
+
 **Note 2**: Giraph's recompile script only recompiles giraph-examples. If something is changed for giraph-core (i.e., anything in `~/giraph-1.0.0/giraph-core/`) modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples`.
 
 ## Monitoring Experiments
