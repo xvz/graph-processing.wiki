@@ -1,15 +1,15 @@
 Our Results
-* [Data and Paper](Data-and-Paper)
+* [Data and Paper](data-and-paper)
 
 Running Experiments
-* [Setting up EC2](Setting-up-EC2)
-* [Benchmarking on EC2](Benchmarking-on-EC2)
-* [Shutting down EC2](Shutting-down-EC2)
-* [Plotting Results](Plotting-Results)
+* [Setting up EC2](setting-up-ec2)
+* [Benchmarking on EC2](benchmarking-on-ec2)
+* [Shutting down EC2](shutting-down-ec2)
+* [Plotting Results](plotting-results)
 
 Repo Structure
-* [Benchmarking Scripts](Benchmarking-Scripts)
-* [EC2 Scripts](EC2-Scripts)
-* [Dataset Converters](Dataset-Converters)
-* [Results Scripts](Results-Scripts)
-* [System Source Codes](System-Source-Codes)
+* [Benchmarking Scripts](benchmarking-scripts)
+* [EC2 Scripts](ec2-scripts)
+* [Dataset Converters](dataset-converters)
+* [Results Scripts](results-scripts)
+* [System Source Codes](system-source-codes)
