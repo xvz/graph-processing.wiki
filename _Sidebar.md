@@ -7,7 +7,7 @@ Running Experiments
 * [Shutting down EC2](shutting-down-ec2)
 * [Plotting Results](plotting-results)
 
-Repo Structure
+[Repo Structure](repo-structure)
 * [Benchmarking Scripts](benchmarking-scripts)
 * [EC2 Scripts](ec2-scripts)
 * [Dataset Converters](dataset-converters)
