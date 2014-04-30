@@ -73,7 +73,7 @@ For example, `./log-checker.sh ~/benchmark/giraph/logs/*_time.txt`.
 #### Giraph
 If a run in Giraph is cancelled, also run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
 
-In general, failures can be diagnosed by checking the Hadoop web interface.
+In general, failures can be diagnosed by checking the Hadoop web interface at `http://<public-ip>:50030`.
 
 In the console, Giraph outputs "INFO mapred.JobClient: map x% reduce 0%". Here are some signs of failure:
 - x% never reaches 100% or 99%: usually because the input dataset doesn't exist on HDFS
