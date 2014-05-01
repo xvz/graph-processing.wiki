@@ -43,8 +43,25 @@ Next, you'll need to setup the appropriate AWS credentials:
   aws_secret_access_key = <Secret Access Key>
   ```
 
+That's it!
+
 ## Automated Setup
-Soon!
+#### First Time Setup
+If this is the first time EC2 was setup, you'll need to create a key pair and security group.
+
+1. Create a key pair using `*/ec2/uw_ec2.py create-kp`. This will be named `uwbench` and saved as `*/ec2/uwbench.pem`.
+
+2. Create a security group using `*/ec2/uw_ec2.py create-sg`. The security group will be named `uwbench`.
+
+Note: The key pair name can be modified by using the `--key-pair` flag. Similarly, use `--security-group` for a custom security group name. If you do modify these parameters, you'll have to specify these flags elsewhere too.
+
+#### Creating a cluster
+1. Run `*/ec2/uw_ec2.py launch -n <slaves> -p <spot-price>`. This will create a cluster of 1 master and `<slaves>` slaves, all spot instances with a maximum price of `<spot-price>`.
+
+2. Run `*/ec2/uw_ec2.py init -n <slaves>` to initialize the cluster. `<slaves>` is the same as before.
+
+Note 1: To run a cluster of on-demand instances, use `*/ec2/uw_ec2.py launch -n <slaves>`
+Note 2: If you do not want the master's EBS volume to be deleted on termination, add the `--persist-master-vol` flag.
 
 ## Manual Setup
 **Note**: Both key pair and security groups can be automatically created! Use `*/ec2/uw_ec2.py create-kp` and `*/ec2/uw_ec2.py create-sg` respectively.
