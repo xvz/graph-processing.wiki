@@ -47,7 +47,7 @@ Next, you'll need to setup the appropriate AWS credentials:
 Soon!
 
 ## Manual Setup
-*Note*: Both key pair and security groups can be automatically created! Use `*/ec2/uw_ec2.py create-kp` and `*/ec2/uw_ec2.py create-sg` respectively.
+**Note**: Both key pair and security groups can be automatically created! Use `*/ec2/uw_ec2.py create-kp` and `*/ec2/uw_ec2.py create-sg` respectively.
 
 #### Key Pair
 A key is needed to connect to the EC2 instances and for setting things up.
