@@ -54,7 +54,7 @@ A key is needed to connect to the EC2 instances and for setting things up.
 
 1. If you do not have a key, go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2). Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar and save the `.pem` key to your local machine.
 
-Note: We recommend using `uwbench` as the key name and saving it to `*/ec2/uwbench.pem`. These are the defaults assumed by the various scripts.
+  Note: We recommend using `uwbench` as the key name and saving it to `*/ec2/uwbench.pem`. These are the defaults assumed by the various scripts.
 
 2. Modify `*/ec2/get-pem.sh` to point to your `.pem` key if it is not saved as `*/ec2/uwbench.pem`.
 
