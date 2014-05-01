@@ -64,10 +64,6 @@ Note: The key pair name and security group name can be changed with the `--key-p
 
 2. Run `*/ec2/uw_ec2.py init -n <slaves>` to initialize the cluster. `<slaves>` is the same as before.
 
-Note 1: 
-
-Note 2: If you do not want the master's EBS volume to be deleted on termination, add the `--persist-master-vol` flag.
-
 ## Manual Setup
 **Note**: Both key pair and security groups can be automatically created! Use `*/ec2/uw_ec2.py create-kp` and `*/ec2/uw_ec2.py create-sg` respectively.
 
