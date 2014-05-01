@@ -43,23 +43,25 @@ Next, you'll need to setup the appropriate AWS credentials:
   aws_secret_access_key = <Secret Access Key>
   ```
 
+## Automated Setup
+Soon!
+
+## Manual Setup
+*Note*: Both key pair and security groups can be automatically created! Use `*/ec2/uw_ec2.py create-kp` and `*/ec2/uw_ec2.py create-sg` respectively.
+
 #### Key Pair
 A key is needed to connect to the EC2 instances and for setting things up.
 
 1. If you do not have a key, go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2). Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar and save the `.pem` key to your local machine.
 
-2. Modify `*/ec2/get-pem.sh` to point to your `.pem` key (use an absolute path to be safe).
+Note: We recommend using `uwbench` as the key name and saving it to `*/ec2/uwbench.pem`. These are the defaults assumed by the various scripts.
 
-3. boto?
+2. Modify `*/ec2/get-pem.sh` to point to your `.pem` key if it is not saved as `*/ec2/uwbench.pem`.
 
 #### Security Group
 Go to the EC2 console and select [Security Groups](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroups:). Click on "Create Security Group" and choose incoming settings as pictured:
 
 
-## Automated Setup
-Soon!
-
-## Manual Setup
 #### Creating a cluster
 1. Select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
 
