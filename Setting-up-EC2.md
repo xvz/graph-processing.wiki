@@ -56,11 +56,15 @@ If this is the first time EC2 was setup, you'll need to create a key pair and se
 Note: The key pair name and security group name can be changed with the `--key-pair` and `--security-group` flags respectively. If you use these flags, make sure to specify them elsewhere too.
 
 #### Creating a cluster
-1. Run `*/ec2/uw_ec2.py launch -n <slaves> -p <spot-price>`. This will create a cluster of 1 master and `<slaves>` slaves, all spot instances with a maximum price of `<spot-price>`.
+1. Run `*/ec2/uw_ec2.py launch -n <slaves> -p <spot-price>`. This will create a cluster of m1.xlarge machines, with 1 master and `<slaves>` slaves, all [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/) with a maximum price of `<spot-price>`. 
+
+  Note 1: `<spot-price>` is the maximum $ per hour per instance you are willing to pay. We recommend 0.10 to 0.20, but adjust according to your budget.
+
+  Note 2: To run a cluster of [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)), use `*/ec2/uw_ec2.py launch -n <slaves>`.
 
 2. Run `*/ec2/uw_ec2.py init -n <slaves>` to initialize the cluster. `<slaves>` is the same as before.
 
-Note 1: To run a cluster of on-demand instances, use `*/ec2/uw_ec2.py launch -n <slaves>`.
+Note 1: 
 
 Note 2: If you do not want the master's EBS volume to be deleted on termination, add the `--persist-master-vol` flag.
 
