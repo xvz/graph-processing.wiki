@@ -110,5 +110,5 @@ Starting the slave instances is similar to starting the master.
 
 6. Same as the master.
 
-7. Same as the master. Review and launch.
+7. Same as the master.
 
