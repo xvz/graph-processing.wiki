@@ -1,6 +1,22 @@
-**Note**: Both key pair and security groups can be automatically created! See [First Time Setup](#first-time-setup).
+The primary (and only) EC2 script is `*/ec2/uw-ec2.py`. Here we describe it more in-depth.
 
-### Key Pair
+## Tagging Conventions
+Upon `launch`, the script assigns the tags `cluster` and `master` to spot requests, instances, and EBS volumes. `cluster` is the cluster's name, while `master` is a boolean (`True` or `False`) indicating whether or not the resource is the master's.
+
+For *n* slave machines, if *n* is 4, 8, 16, 32, 64, or 128, the cluster names are cloud, cld, cw, cx, cy, cz respectively. For all other values, the cluster name is `c<n>x`. For example, c10x for 10 slaves.
+
+When `init` is used, the script assigns a `name` tag to the instances and EBS volumes. The master has `<cluster-name>0`, while slaves have `<cluster-name>i` for *i* ranging from 1 to *n*. For example, the cluster cw is tagged with cw0 for the master, and cw1, cw2, ..., cw16 for the slaves.
+
+### Searching for Instances
+To find instances in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), enable the `cluster`, `master`, and `name` tags:
+[!["Show Tags"](images/instances.jpg)](images/instances.jpg)
+
+Alternatively, directly filter for them using "Search Instances".
+
+## Manual Setup
+Here we detail how to manually obtain the results that are automated by the script.
+
+### Creating a Key Pair (`create-kp`)
 1. Go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2).
 
 2. Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar.
@@ -9,7 +25,7 @@
 
   Note: We recommend using `uwbench` as the key name and saving it to `*/ec2/uwbench.pem`. These are the defaults assumed by `uw-ec2.py`.
 
-### Security Group
+### Creating a Security Group (`create-sg`)
 1. Go to the EC2 console and select [Security Groups](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroups:).
 
 2. Click on "Create Security Group" and choose incoming settings as pictured:
