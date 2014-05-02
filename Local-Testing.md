@@ -7,7 +7,6 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```bash
   git init
   git remote add origin http://git@github.com/xvz/graph-processing
-  git checkout -t origin/master
   git fetch --all
   git reset --hard origin/master
   ```
