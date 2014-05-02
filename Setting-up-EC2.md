@@ -44,23 +44,24 @@ If this is your first time setting up EC2, you'll need to create a key pair and 
 */ec2/uw-ec2.py create-sg
 ```
 
-`create-kp` creates a key pair named `uwbench` and saves the corresponding private key as `*/ec2/uwbench.pem`---you'll need this for SSHing to the instances.
+Note 1: `create-kp` creates a key pair named `uwbench` and saves the private key as `*/ec2/uwbench.pem`. You'll need this for SSHing to the instances.
 
-`create-sg` creates a security group named `uw-bench`, containing the necessary connection rules.
+Note 2: `create-sg` creates a security group named `uw-bench`, containing the necessary connection rules.
 
-Note: The key pair and security group names can be customized with `--key-pair` and `--security-group` respectively. If you use this, make sure to specify the flags elsewhere too.
+Note 3: The key pair and security group names can be customized with `--key-pair` and `--security-group` respectively. If you use this, make sure to specify the flags elsewhere too.
 
 #### Creating a cluster
-Run `*/ec2/uw-ec2.py -n <slaves> -p <spot-price> launch` to create a cluster of m1.xlarge [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/): 1 master and `<slaves>` slaves/workers.
+1. Run `*/ec2/uw-ec2.py launch` to create a cluster of m1.xlarge instances: 1 master and 4 slaves.
 
-Note 1: `<spot-price>` is the maximum $ per hour per instance you are willing to pay. Generally, the market price will be lower (you can check by going to [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) and selecting "Pricing History"). We found 0.20 to be good for m1.xlarge on us-west-2c.
+2. Run `*/ec2/uw-ec2.py init` to initialize the cluster.
 
-Note 2: To launch [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)), just drop the `-p` flag: `*/ec2/uw-ec2.py -n <slaves> launch`.
+3. Connect to the master using `*/ec2/uw-ec2.py connect`.
 
-Note 3: To test things out, you may wish to use on-demand t1.micro instances, which are free of charge (except for storage space): `*/ec2/uw-ec2.py -n <slaves> -t t1.micro launch`.
+We recommend testing things out with t1.micro instances (free, except for storage costs): `*/ec2/uw-ec2.py launch -n <slaves> -t t1.micro`, where `<slaves>` is the number of slave machines (> 1). To initialize and connect, simply keep the `-n` flag: `*/ec2/uw-ec2.py init -n <slaves>` and `*/ec2/uw-ec2.py connect -n <slaves>`.
 
-#### Initialize the cluster
-Run `*/ec2/uw-ec2.py -n <slaves> init` to initialize the cluster. Ensure `<slaves>` matches the value used to create the cluster.
+Note 1: To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/), use `-p <spot-price>`. `<spot-price>` is the maximum $ per hour per instance you are willing to pay. If the market price exceeds this, your instances are terminated. We recommend 0.20 for m1.xlarge on us-west-2c. You can check the market price by going to [Spot Requests]((https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:)) and clicking on "Pricing History".
+
+Note 2: Without the `-p` flag, the instances are [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)).
 
 #### Terminating the cluster
 Run `*/ec2/uw-ec2.py -n <slaves> terminate` to terminate the cluster. This deletes all instances and their EBS storage volumes. Ensure `<slaves>` matches the value used to create the cluster.
