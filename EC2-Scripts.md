@@ -77,8 +77,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
   [`-g` or `--security-group` specifies the security group name.]
 
 7. Double check the configuration details and launch. Be sure to select the correct key pair!  
-[!["Review"](images/master7.png)](images/master7.png)  
-[!["Launch"](images/master8.png)](images/master8.png)
+[!["Review and Launch"](images/master7.png)](images/master7.png)
 
   [`-k` or `--key-pair` specifies the key-pair to associate instances with.]
 
