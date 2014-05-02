@@ -14,7 +14,7 @@ To find instances in the [EC2 console](https://console.aws.amazon.com/ec2/v2/hom
 Alternatively, directly filter for them using "Search Instances".
 
 ## Manual Setup
-Here we detail how to manually obtain the results that are automated by the script.
+Here we detail how to manually obtain the results that are automated by the script. As well, `uw-ec2.py`'s options are highlighted in [...]s.
 
 ### Creating a Key Pair (`create-kp`)
 1. Go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2).
@@ -34,7 +34,7 @@ Here we detail how to manually obtain the results that are automated by the scri
   Note: Like with the key pair, `uwbench` is the default name assumed by `uw-ec2.py`.
 
 ### Creating a cluster (`launch`)
-We'll go over how to launch spot instances: on-demand differs by one check box (see below).
+We'll go over how to launch spot instances: on-demand differs by one check box (see step [3](3)).
 
 First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
 
@@ -49,7 +49,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
   [`-t` specifies the instance type.]
 
-3. Now fill in some relevant options:  
+[3]. Now fill in some relevant options:  
 [!["Configure Details"](images/master3.png)](images/master3.png)
   - 1. "Number of instances" is just 1 for the master.  
   - 2. Check "Request Spot Instances" to get spot instances.  
@@ -63,6 +63,8 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 [!["Delete on Termination?"](images/master4.png)](images/master4.png)
 
   [`--persist-master-vol` is equivalent to unticking the check box.]
+
+  **Note**: For spot instances, you may want to uncheck the box so that you don't lose your log files/results when your master gets terminated due to price spikes.
 
 5. Assign the appropriate tags, following [Tagging Conventions](#tagging-conventions), so that `uw-ec2.py` works correctly when/if you ever need it.
 [!["Assign Tags"](images/master5.png)](images/master5.png)
@@ -90,7 +92,7 @@ Starting the slave instances is quite to starting the master.
 
   [`--slave-ami` specifies the slave's AMI image.]
 
-2. Same as for the master.
+2. Same as the master.
 
 3. The options for the slave differ slightly:  
 [!["Configure Details"](images/slave3.png)](images/slave3.png)
@@ -100,14 +102,14 @@ Starting the slave instances is quite to starting the master.
 
   [`-n` specifies the number of slave machines.]
 
-4. Slaves EBS volumes are terminated on deletion.
+4. Same as the master. Note that `uw-ec2.py` has no option to disable "Delete on Termination" for slaves' EBS volumes.
 
 5. Like the master, assign the appropriate tags following [Tagging Conventions](#tagging-conventions).
 [!["Assign Tags"](images/slave5.png)](images/slave5.png)
 
-  **Note**: Unlike the master, there is no easy way to tag each instance's `name` separately. However, `cluster` and `master` is all that's needed for `uw-ec2.py` to work correctly. Again, this does not tag EBS volumes (and instances if the tags are for spot requests.)
+  **Note**: Unlike the master, there is no easy way to tag each instance's `name` separately. However, `cluster` and `master` is all that's needed for `uw-ec2.py` to work correctly. Again, this does not tag EBS volumes (nor instances if the tags are for spot requests.)
 
-6. Same as master.
+6. Same as the master.
 
-7. Same as master. Review and launch.
+7. Same as the master. Review and launch.
 
