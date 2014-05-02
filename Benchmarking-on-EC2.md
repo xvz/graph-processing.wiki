@@ -73,9 +73,7 @@ Alternatively, if you want to pull the workers' logs for that failed run, `cd` t
 ```
 ~/benchmark/bench-finish.sh <log-prefix>
 ```
-The `cd` part is important---`bench-finish.sh` is fragile!
-
-For example:
+The `cd` part is important---`bench-finish.sh` is fragile! For example:
 ```bash
 cd ~/benchmark/giraph/
 ../common/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050
@@ -94,7 +92,7 @@ or
 For example, `./log-checker.sh ~/benchmark/giraph/logs/*_time.txt`.
 
 ### Giraph
-If a run in Giraph is cancelled, also run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
+If a run in Giraph is cancelled, run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
 
 In general, failures can be diagnosed by checking the Hadoop web interface at `http://<public-ip>:50030`. Otherwise, look at the *worker* machines' Hadoop logs, located in their `~/hadoop-1.0.4/logs/userlogs/`.
 
@@ -103,7 +101,7 @@ In the console, Giraph outputs "INFO mapred.JobClient: map x% reduce 0%". Here a
 - x% reaches 100% or 99% but starts *decreasing*: some machines have failed
 
 ### GPS
-If a run in GPS is cancelled, also run `~/benchmark/gps/stop-nodes.sh` to clean up GPS tasks. Make sure to `sleep 60` (on 4-32 machines) or `sleep 80` (on 64-128 machines) before performing another run.
+If a run in GPS is cancelled, run `~/benchmark/gps/stop-nodes.sh` to clean up GPS tasks. Make sure to `sleep 60` (on 4-32 machines) or `sleep 80` (on 64-128 machines) before performing another run.
 
 GPS has a bad habit of hanging indefinitely on a failed job---the console will *not* show any warning signs. Be vigilant and monitor `http://<public-ip>:8888/workers.html` every now and then. One common failure is connections not being established with workers: this is indicated by "Latest Status Receive Time" and "Connection Establishment Time" being "null".
 
@@ -117,6 +115,6 @@ To grab the experimental results (i.e., log files):
 
 1. Create a tarball of the contents in `~/benchmark/<system>/logs/` for each system. For example, `~/benchmark/giraph/logs/giraph-32-results.tar.gz`.
 
-  Note: Compression is highly recommended: `tar -zcf giraph-32-results.tar.gz *.txt`, or `tar -cf - *.txt | pigz > giraph-32-results.tar.gz` for multicore compression.
+  **Note**: Compression is highly recommended: `tar -zcf giraph-32-results.tar.gz *.txt`, or `tar -cf - *.txt | pigz > giraph-32-results.tar.gz` for multicore compression.
 
 2. Use `*/ec2/uw-ec2.py -n <num-slaves> get-logs` on a local machine. This will download `~/benchmark/<system>/logs/tarball.tar.gz` to `*/results/<system>/<num-slaves>/tarball.tar.gz`. Simply extract with `tar -xf tarball.tar.gz` and you're done!
