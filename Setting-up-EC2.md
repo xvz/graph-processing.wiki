@@ -16,7 +16,7 @@ Next, you'll need to set up the appropriate AWS credentials:
 
 2. Select [Users](https://console.aws.amazon.com/iam/home?#users) and click on "Create New User". Enter a user name (e.g., "awscli"):
 
-!["Create User"](../images/cred1.png)
+![["Create User"]](../images/cred1.png)
 
 3. Copy down the `Access Key ID` and `Secret Access Key`.
 
