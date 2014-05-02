@@ -9,7 +9,7 @@ When `init` is used, the script assigns a `name` tag to the instances and EBS vo
 
 ### Searching for Instances
 To find instances in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), enable the `cluster`, `master`, and `name` tags:
-[!["Show Tags"](images/instances.jpg)](images/instances.jpg)
+[!["Show Tags"](images/instances.png)](images/instances.png)
 
 Alternatively, directly filter for them using "Search Instances".
 
