@@ -96,7 +96,7 @@ cd ~/benchmark/giraph/
 ../common/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050
 ```
 
-<br\>
+  
 Finally, any cancelled run's log files will not be cleaned up. To find these bad log files, use
 ```
 ~/benchmark/parser/log-checker.sh <log-dir>/*_time.txt
