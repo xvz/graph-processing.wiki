@@ -8,12 +8,9 @@
 ### Initialization
 1. Connect to the master using `*/ec2/uw-ec2.py -n <num-slaves> connect`.
 
-2. Execute `~/benchmark/common/ssh-check.sh` to ensure all the worker machines are connectable.
+2. Execute `~/benchmark/common/ssh-check.sh` to ensure all slave/worker machines are connectable.
 
-   Note: Sometimes one or two machines will crap out. Give it 5-10 minutes and see if it will clear up by itself. If it doesn't, try rebooting them. If that doesn't help, terminate them and run `/*ec2/uw-ec2.py launch` again: this will create replacement instances. Ensure the number of slaves, spot price, and intsance types are the same as the original cluster!! Then run `/*ec2/uw-ec2.py -n <num-slaves> init`.
-<!---
-replace them with new (spot) instances (see [Manual Setup](setting-up-ec2#manual-setup)). Given the worker machine's name (e.g., cw10), look up its private IP in the master's `/etc/hosts` and use it to filter for the instance in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:). When the replacement instances are up and running, run `*/ec2/uw-ec2.py -n <num-slaves> init` on your local machine or update the private IPs manually in `/etc/hosts` on the master.
---->
+   **Note**: Sometimes some of the slaves will crap out. Give it a few minutes and see if clears up by itself. If it doesn't, try rebooting them. If that doesn't help, terminate them and [create replacements](setting-up-ec2#replacing-instances).
 
 2. On the master, execute `~/benchmark/init-all.sh`. (Ignore the "unable to resolve host" messages.)
 
