@@ -95,7 +95,7 @@ To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <slaves> terminate`. This
 
 2. Follow the illustrated steps below:
 
-  *Note*: Tag names are critical for `uw-ec2.py` to work correctly! The cluster names for 4, 8, 16, 32, 64, and 128 slaves is cloud, cld, cw, cx, cy, cz. These are special because this is what we experimented with. All other slaves have the name `c<slave>x` (e.g., c10x for 10 slaves). The master's name must be cluster-name0 (e.g., cw0) while all slaves' names are cluster-name (e.g., cw).
+  *Note*: Tag names are critical for `uw-ec2.py` to work correctly! The cluster names for 4, 8, 16, 32, 64, and 128 slaves are cloud, cld, cw, cx, cy, cz. These are special because they are what we experimented with. All other numbers of slaves have the name `c<slave>x` (e.g., c10x for 10 slaves). The master's name must be cluster-name0 (e.g., cw0) while all slaves' names are cluster-name (e.g., cw).
 
 3. Wait until the spot instances have all started up. (Either monitor the dashboard, [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).)
 
