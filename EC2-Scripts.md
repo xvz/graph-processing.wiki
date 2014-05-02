@@ -55,8 +55,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
 3. Now fill in some relevant options:<a name="step3"></a>
 
-  [!["Configure Details"](images/master3.png)](images/master3.png)
-
+  [!["Configure Details"](images/master3.png)](images/master3.png)  
   - 1\. "Number of instances" is just 1 for the master.  
   - 2\. Check "Request Spot Instances" to get spot instances.  
     * 2a\. For spot instances, specify a maximum price ($ per hour per instance).  
