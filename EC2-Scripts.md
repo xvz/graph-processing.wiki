@@ -39,7 +39,7 @@ We'll go over how to launch spot instances: on-demand differs by one check box (
 First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
 
 #### Master
-1. Select an AMI by searching for "uw-master" or the AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../../blob/master/ec2/uw-ec2.py)).
+1. Select an AMI by searching for "uw-master" or the AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
 [!["Select AMI"](images/master1.png)](images/master1.png)
 
 2. Follow the illustrated steps below:
