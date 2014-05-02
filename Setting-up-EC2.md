@@ -93,7 +93,7 @@ To terminate (kill) a cluster, use:
 This deletes all instances and their EBS storage volumes! (See also: [Terminating EC2](terminating-ec2))
 
 ### Replacing Instances
-Sometimes some of the slave instances of a cluster will act up. You can terminate them manually via [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:) in the EC2 console and then launch replacements using:
+Sometimes some of the slave instances of a cluster will act up. You can terminate them manually by filtering for their name via [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:) in the EC2 console. Then, launch replacements using:
 ```
 */ec2/uw-ec2.py <options> launch
 */ec2/uw-ec2.py -n <num-slaves> init
