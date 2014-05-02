@@ -1,14 +1,11 @@
 Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) in the EC2 console.
 
 ### Contents
-* [Initial AWS Setup](#initial-aws-setup)
+* [Setting up boto](#setting-up-boto)
 * [Automated Setup](#automated-setup)
 * [Manual Setup](#manual-setup)
 
-## Initial AWS Setup
-The following are one-time setups that need to be done prior to starting clusters.
-
-#### boto
+## Setting up boto
 The `*/ec2/uw-ec2.py` script make use of the [boto](https://github.com/boto/boto) Python package.
 
 To install boto, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, use [get-pip.py](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install boto`.
