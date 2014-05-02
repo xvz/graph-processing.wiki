@@ -4,7 +4,7 @@ Our Results
 Running Experiments
 * [Setting up EC2](setting-up-ec2)
 * [Benchmarking on EC2](benchmarking-on-ec2)
-* [Shutting down EC2](shutting-down-ec2)
+* [Terminating EC2](terminating-ec2)
 * [Plotting Results](plotting-results)
 * [Local Testing](local-testing)
 
