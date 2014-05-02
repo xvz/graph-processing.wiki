@@ -1,1 +1,20 @@
-todo
+## Basic structure
+The repo is structure as follows.
+
+### Systems
+These folders contain *only* contain that we have modified. In other words, given a clean source tree of the system, these are the patches we have done. See [System Source Codes](system-source-codes).
+
+```
+*/Mizan-0.1bu1/
+*/giraph-1.0.0/
+*/gps-rev-110/
+*/graphlab-2a063b3829/
+```
+
+### Scripts
+These folders contain scripts used for [benchmarking](benchmarking-scripts), [managing EC2](ec2-scripts), and [parsing results](results-scripts).
+```
+*/benchmark/
+*/ec2/
+*/results/
+```
