@@ -14,21 +14,29 @@ Next, you'll need to set up the appropriate AWS credentials:
 
 1. Login to the AWS console and go the [AWS IAM system](https://console.aws.amazon.com/iam).
 
-2. Select [Users](https://console.aws.amazon.com/iam/home?#users) and click on "Create New User". Enter a user name (e.g., "awscli").
+2. Select [Users](https://console.aws.amazon.com/iam/home?#users) and click on "Create New User". Enter a user name (e.g., "awscli"):
 
-3. Obtain the `Access Key ID` and `Secret Access Key`.
+  !["Create User"](../images/cred1.png)
 
-4. On your local machine, create `~/.boto` containing:
+3. Copy down the `Access Key ID` and `Secret Access Key`.
+
+  !["Security Credentials"](../images/cred2.png)
+
+4. Assign "Power User Access" permissions to the user:
+
+  !["Power User Access"](../images/cred3.png)
+
+5. On your local machine, create `~/.boto` containing:
   ```
   [Credentials]
-  aws_access_key_id = <Access Key ID>
-  aws_secret_access_key = <Secret Access Key>
+  aws_access_key_id=<Access Key ID>
+  aws_secret_access_key=<Secret Access Key>
   ```
   For the previous example, this would be:
   ```
   [Credentials]
-  aws_access_key_id=AKIAIU7U34HNHZJJYNXQ
-  aws_secret_access_key=iZQuZ7zeeePww5r+WdAEdhboUE+svBtkuoPtHPHX
+  aws_access_key_id=AKIAJCXHDFHKDMGRDSWQ
+  aws_secret_access_key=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
   ```
 
 That's it!
