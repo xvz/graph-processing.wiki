@@ -37,20 +37,18 @@ Next, you'll need to set up the appropriate AWS credentials:
 That's it!
 
 ## Automated Setup
-#### First Time Setup
+### First Time Setup
 If this is your first time setting up EC2, you'll need to create a key pair and security group:
 ```
 */ec2/uw-ec2.py create-kp
 */ec2/uw-ec2.py create-sg
 ```
 
-Note 1: `create-kp` creates a key pair named `uwbench` and saves the private key as `*/ec2/uwbench.pem`. You'll need this for SSHing to the instances.
+`create-kp` creates a key pair named `uwbench` and saves the private key as `*/ec2/uwbench.pem`. You'll need this for SSHing to the instances. `create-sg` creates a security group named `uw-bench`, containing the necessary connection rules.
 
-Note 2: `create-sg` creates a security group named `uw-bench`, containing the necessary connection rules.
+Note: The key pair and security group names can be customized with `--key-pair` and `--security-group` respectively. If you use this, be sure to specify the flags elsewhere too.
 
-Note 3: The key pair and security group names can be customized with `--key-pair` and `--security-group` respectively. If you use this, make sure to specify the flags elsewhere too.
-
-#### Creating a cluster
+### Creating a cluster
 Launch, initialize and connect to a cluster by using:
 ```
 */ec2/uw-ec2.py launch
@@ -71,8 +69,8 @@ To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-in
 
 Without the `-p` flag, the instances are [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)), which are more expensive but will not be terminated due to market price.
 
-#### Affecting an cluster
-For an existing on-demand cluster, you can stop and start its instances by using `*/ec2/uw-ec2.py -n <slaves> start` and `*/ec2/-uw-ec2.py -n <slaves> stop`.
+### Starting, Stopping, Terminating
+For an existing on-demand cluster, you can stop and start its instances by using `*/ec2/uw-ec2.py -n <slaves> start` and `*/ec2/-uw-ec2.py -n <slaves> stop`. A stopped cluster can be started again (its ephemeral storage devices are deleted, but its EBS volumes stay intact).
 
 To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <slaves> terminate`. This deletes all instances and their EBS storage volumes!
 
@@ -80,7 +78,7 @@ To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <slaves> terminate`. This
 ## Manual Setup
 **Note**: Both key pair and security groups can be automatically created! See [First Time Setup](#first-time-setup).
 
-#### Key Pair
+### Key Pair
 1. Go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2).
 
 2. Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar.
@@ -89,13 +87,13 @@ To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <slaves> terminate`. This
 
   Note: We recommend using `uwbench` as the key name and saving it to `*/ec2/uwbench.pem`. These are the defaults assumed by `uw-ec2.py`.
 
-#### Security Group
+### Security Group
 1. Go to the EC2 console and select [Security Groups](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroups:).
 
 2. Click on "Create Security Group" and choose incoming settings as pictured:
 
 
-#### Creating a cluster
+### Creating a cluster
 1. Select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
 
 2. Follow the illustrated steps below:
