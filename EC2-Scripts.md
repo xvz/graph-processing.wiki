@@ -105,8 +105,7 @@ Starting the slave instances is similar to starting the master.
 
 3. The options for the slave differ slightly:
 
-  [!["Configure Details"](images/slave3.png)](images/slave3.png)
-
+  [!["Configure Details"](images/slave3.png)](images/slave3.png)  
   - 1\. "Number of instances" is the number of slaves to launch.  
   - 2\. Same as the master. Ensure that launch group matches the master's!
   - 3\. Same as the master. Ensure availability zone matches the master's!
