@@ -57,7 +57,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
     * 2b\. Also specify the launch group---this should be the cluster's name!  
   - 3\. Select us-west-2c for the availability zone.
 
-  [`-p` specifies the spot price, `-z` specifies the availability zone.]
+  [`-p` or `--spot-price` specifies the spot price, `-z` or `--zone` specifies the availability zone.]
 
 4. Decide whether you want the master's volume to be deleted automatically upon termination (also see [Terminating EC2](terminating-ec2)).  
 [!["Delete on Termination?"](images/master4.png)](images/master4.png)
@@ -100,7 +100,7 @@ Starting the slave instances is quite to starting the master.
   - 2\. Same as the master. Ensure that launch group matches the master's!
   - 3\. Same as the master. Ensure availability zone matches the master's!
 
-  [`-n` specifies the number of slave machines.]
+  [`-n` or `--num-slaves` specifies the number of slave machines.]
 
 4. Same as the master. Note that `uw-ec2.py` has no option to disable "Delete on Termination" for slaves' EBS volumes.
 
