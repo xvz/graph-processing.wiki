@@ -6,39 +6,56 @@
 
 ## Running Benchmarks
 ### Initialization
-1. Connect to the master using `*/ec2/uw-ec2.py -n <num-slaves> connect`.
+1. Connect to the master:
+  ```
+  */ec2/uw-ec2.py -n <num-slaves> connect
+  ```
 
-2. Execute `~/benchmark/common/ssh-check.sh` to ensure all slave/worker machines are connectable.
+2. Ensure all slave/worker machines are connectable:
+   ```
+   ~/benchmark/common/ssh-check.sh
+   ```
 
    **Note**: Sometimes some of the slaves will crap out. Give it a few minutes and see if clears up by itself. If it doesn't, try rebooting them. If that doesn't help, terminate them and [create replacements](setting-up-ec2#replacing-instances).
 
-2. On the master, execute `~/benchmark/init-all.sh`. (Ignore the "unable to resolve host" messages.)
+3. Initialize worker machines and Hadoop:
+   ```
+   ~/benchmark/init-all.sh
+   ```
+  (Ignore the "unable to resolve host" messages.)
 
-   Note: If something goes wrong or if it's taking too long (>5 minutes), just cancel and run `init-all.sh` again. It cleans things up before each run.
+  Note: If something goes wrong or if it's taking too long (>5 minutes), just cancel and run `init-all.sh` again. It cleans things up before each run.
 
-3. On the master, execute `~/benchmark/datasets/load-files.sh` to load the datasets to HDFS.
+4. Load the datasets to HDFS:
+  ```
+  ~/benchmark/datasets/load-files.sh
+  ```
 
-   **Note 1**: We *strongly* recommend running this in a [screen](https://www.gnu.org/software/screen/) so that it continues even if the ssh connection is killed. Start or resume a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another ssh session, detach it using `screen -d`.
+  **Note 1**: We *strongly* recommend running this in a [screen](https://www.gnu.org/software/screen/) so that it continues even if the ssh connection is killed. Start or resume a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another ssh session, detach it using `screen -d`.
 
    **Note 2**: EBS volumes suffer from a first read/write penalty, so it may be worthwhile to dump the larger datasets before loading them to HDFS: e.g., `cat ~/datasets/uk0705-adj.txt > /dev/null`. If `sudo iotop` reports reads of >50MB/s, then there's no need to do this.
 
    **Note 3**: If you are not using 4, 8, 16, 32, 64, or 128 machines, you will need to specify a "size" parameter. E.g., `~/benchmark/datasets/load-files.sh 1`.
 
 ### Recompiling Systems (Optional)
-If the source code for any of the systems is changed on the master, simply run
+If the source code for any of the systems is changed on the master, recompile using:
 ```
 ~/benchmark/<system>/recompile-<system>.sh
 ```
-to recompile it.  This recompiles the system and copies the necessary binaries to all slave/worker machines. For example, `~/benchmark/giraph/recompile-giraph.sh` recompiles Giraph.
+This recompiles the system and copies the necessary binaries to all slave/worker machines. For example, `~/benchmark/giraph/recompile-giraph.sh` recompiles Giraph.
 
 **Note 1**: Use at least m1.medium/m3.medium. t1.micro and m1.small instances do not have enough memory to compile the systems.
 
 **Note 2**: Giraph's recompile script only recompiles giraph-examples. If you change anything in `~/giraph-1.0.0/giraph-core/`, modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples` so that it is also recompiled.
 
 ### Run the Experiments
-Use `~/benchmark/bench-all.sh` to run all the experiments. Definitely do this in a screen!
+To run all experiments, use
+```
+~/benchmark/bench-all.sh
+```
+Definitely do this in a screen!
 
-To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific algorithms, `~/benchmark/<system>/<alg>.sh`. See [Benchmarking Scripts](benchmarking-scripts).
+To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific algorithms, `~/benchmark/<system>/<alg>.sh`. See [Benchmarking Scripts](benchmarking-scripts) for details.
 
 **NOTE**: These scripts only work for 4, 8, 16, 32, 64, or 128 slave/worker machines!
 
@@ -117,4 +134,8 @@ To grab the experimental results (i.e., log files):
 
   **Note**: Compression is highly recommended: `tar -zcf giraph-32-results.tar.gz *.txt`, or `tar -cf - *.txt | pigz > giraph-32-results.tar.gz` for multicore compression.
 
-2. Use `*/ec2/uw-ec2.py -n <num-slaves> get-logs` on a local machine. This will download `~/benchmark/<system>/logs/tarball.tar.gz` to `*/results/<system>/<num-slaves>/tarball.tar.gz`. Simply extract with `tar -xf tarball.tar.gz` and you're done!
+2. On a local machine, run:
+  ```
+  */ec2/uw-ec2.py -n <num-slaves> get-logs
+  ```
+  This will download `~/benchmark/<system>/logs/tarball.tar.gz` to `*/results/<system>/<num-slaves>/tarball.tar.gz`. Simply extract with `tar -xf tarball.tar.gz` and you're done!
