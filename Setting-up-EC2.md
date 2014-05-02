@@ -69,7 +69,7 @@ Without the `-p` flag, the instances are [on-demand instances](https://aws.amazo
 ### Starting, Stopping, Terminating
 For an existing on-demand cluster, you can stop and start its instances by using `*/ec2/uw-ec2.py -n <slaves> start` and `*/ec2/-uw-ec2.py -n <slaves> stop`. A stopped cluster can be started again (its ephemeral storage devices are deleted, but its EBS volumes stay intact).
 
-To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <slaves> terminate`. This deletes all instances and their EBS storage volumes!
+To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <slaves> terminate`. This deletes all instances and their EBS storage volumes! (See also: [Terminating EC2](terminating-ec2))
 
 
 ## Manual Setup
