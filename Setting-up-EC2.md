@@ -20,11 +20,11 @@ Next, you'll need to set up the appropriate AWS credentials:
 
 3. Copy down the `Access Key ID` and `Secret Access Key`.
 
-  !["Security Credentials"](images/cred2.png)
+  [!["Security Credentials"](images/cred2.png)](images/cred2.png)
 
 4. Assign "Power User Access" permissions to the user:
 
-  !["Power User Access"](images/cred3.png)
+  [!["Power User Access"](images/cred3.png)](images/cred3.png)
 
 5. On your local machine, create `~/.boto` containing:
   ```
