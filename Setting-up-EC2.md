@@ -6,9 +6,9 @@ Our experiments were performed on us-west-2c, which is [US West (Oregon)](https:
 * [Manual Setup](#manual-setup)
 
 ## Setting up boto
-The `*/ec2/uw-ec2.py` script make use of the [boto](https://github.com/boto/boto) Python package. (`*/` refers to the base directory of the repo.)
+The `*/ec2/uw-ec2.py` script makes use of the [boto 2.27](https://github.com/boto/boto) Python package. (`*/` refers to the repo's base directory on your local machine.)
 
-To install boto, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, use [get-pip.py](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install boto`.
+To install boto, ensure Python and pip are both installed (for Ubuntu, use the repo; for Cygwin, use [get-pip.py](http://www.pip-installer.org/en/latest/installing.html)) and run `sudo pip install boto` or `sudo pip install boto --upgrade`.
 
 Next, you'll need to set up the appropriate AWS credentials:
 
