@@ -97,7 +97,7 @@ Nothing needed! These systems clean up after themselves.
 ## Grabbing Results
 To grab the experimental results (i.e., log files):
 
-1. Create a tarball of the contents in each `~/benchmark/<system>/logs/`. For example, `~/benchmark/giraph/logs/giraph-32-results.tar.gz`.
+1. Create a tarball of the contents in `~/benchmark/<system>/logs/` for each system. For example, `~/benchmark/giraph/logs/giraph-32-results.tar.gz`.
 
   Note: Compression is highly recommended: `tar -zcf giraph-32-results.tar.gz *.txt`, or `tar -cf - *.txt | pigz > giraph-32-results.tar.gz` for multicore compression.
 
