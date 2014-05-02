@@ -51,20 +51,30 @@ Note 2: `create-sg` creates a security group named `uw-bench`, containing the ne
 Note 3: The key pair and security group names can be customized with `--key-pair` and `--security-group` respectively. If you use this, make sure to specify the flags elsewhere too.
 
 #### Creating a cluster
-1. Run `*/ec2/uw-ec2.py launch` to create a cluster of m1.xlarge instances: 1 master and 4 slaves.
+Launch, initialize and connect to a cluster by using:
+```
+*/ec2/uw-ec2.py launch
+*/ec2/uw-ec2.py init
+*/ec2/uw-ec2.py connect
+```
+This creates a cluster of m1.xlarge instances (1 master and 4 slaves), performs some initialization tasks, and then SSHs to the master.
 
-2. Run `*/ec2/uw-ec2.py init` to initialize the cluster.
+We recommend trying things out with t1.micro instances (free, except for storage costs):
+```
+*/ec2/uw-ec2.py -n <slaves> -t t1.micro launch
+*/ec2/uw-ec2.py -n <slaves> init
+*/ec2/uw-ec2.py -n <slaves> connect
+```
+where `<slaves>` is the number of slave machines (>0).
 
-3. Connect to the master using `*/ec2/uw-ec2.py connect`.
+To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/), add the flag `-p <spot-price>`. `<spot-price>` is the maximum $ per hour per instance you are willing to pay. If the market price exceeds this, your instances are terminated. We recommend 0.20 for m1.xlarge on us-west-2c. You can check the market price by going to [Spot Requests]((https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:)) and clicking on "Pricing History".
 
-We recommend testing things out with t1.micro instances (free, except for storage costs): `*/ec2/uw-ec2.py launch -n <slaves> -t t1.micro`, where `<slaves>` is the number of slave machines (> 1). To initialize and connect, simply keep the `-n` flag: `*/ec2/uw-ec2.py init -n <slaves>` and `*/ec2/uw-ec2.py connect -n <slaves>`.
+Without the `-p` flag, the instances are [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)), which are more expensive but will not be terminated due to market price.
 
-Note 1: To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/), use `-p <spot-price>`. `<spot-price>` is the maximum $ per hour per instance you are willing to pay. If the market price exceeds this, your instances are terminated. We recommend 0.20 for m1.xlarge on us-west-2c. You can check the market price by going to [Spot Requests]((https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:)) and clicking on "Pricing History".
+#### Affecting an cluster
+For an existing on-demand cluster, you can stop and start its instances by using `*/ec2/uw-ec2.py -n <slaves> start` and `*/ec2/-uw-ec2.py -n <slaves> stop`.
 
-Note 2: Without the `-p` flag, the instances are [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)).
-
-#### Terminating the cluster
-Run `*/ec2/uw-ec2.py -n <slaves> terminate` to terminate the cluster. This deletes all instances and their EBS storage volumes. Ensure `<slaves>` matches the value used to create the cluster.
+To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <slaves> terminate`. This deletes all instances and their EBS storage volumes!
 
 
 ## Manual Setup
