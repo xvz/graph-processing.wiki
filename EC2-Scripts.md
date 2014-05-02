@@ -59,7 +59,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
   [`-p` specifies the spot price, `-z` specifies the availability zone.]
 
-4. Decide whether you want the master's volume to be deleted automatically upon termination (see also [Terminating EC2](terminating-ec2)).  
+4. Decide whether you want the master's volume to be deleted automatically upon termination (also see [Terminating EC2](terminating-ec2)).  
 [!["Delete on Termination?"](images/master4.png)](images/master4.png)
 
   [`--persist-master-vol` is equivalent to unticking the check box.]
@@ -72,11 +72,42 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 6. Assign the appropriate security group.  
 [!["Assign SG"](images/master6.png)](images/master6.png)
 
-  [`-g` or `--security-group` specifies the security group name]
+  [`-g` or `--security-group` specifies the security group name.]
 
 7. Double check the configuration details and launch. Be sure to select the correct key pair!  
 [!["Review"](images/master7.png)](images/master7.png)  
-[!["Launch"](images/master8.png)](images/master8.png)  
-  [`-k` or `--key-pair` specifies the key-pair to associate instances with]
+[!["Launch"](images/master8.png)](images/master8.png)
 
-Wait until the spot instances have all started up. (Either monitor the dashboard, [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).)
+  [`-k` or `--key-pair` specifies the key-pair to associate instances with.]
+
+Now monitor the dashboard, [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).) to wait for the spot (or on-demand) instances to start.
+
+#### Slaves
+Starting the slave instances is quite to starting the master.
+
+1. Select an AMI by searching for "uw-slave" or by its AMI image ID (see `AMI_SLAVE` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).  
+[!["Select AMI"](images/slave1.png)](images/slave1.png)
+
+  [`--slave-ami` specifies the slave's AMI image.]
+
+2. Same as for the master.
+
+3. The options for the slave differ slightly:  
+[!["Configure Details"](images/slave3.png)](images/slave3.png)
+  - 1. "Number of instances" is the number of slaves to launch.  
+  - 2. Same as the master. Ensure that launch group matches the master's!
+  - 3. Same as the master. Ensure availability zone matches the master's!
+
+  [`-n` specifies the number of slave machines.]
+
+4. Slaves EBS volumes are terminated on deletion.
+
+5. Like the master, assign the appropriate tags following [Tagging Conventions](#tagging-conventions).
+[!["Assign Tags"](images/slave5.png)](images/slave5.png)
+
+  **Note**: Unlike the master, there is no easy way to tag each instance's `name` separately. However, `cluster` and `master` is all that's needed for `uw-ec2.py` to work correctly. Again, this does not tag EBS volumes (and instances if the tags are for spot requests.)
+
+6. Same as master.
+
+7. Same as master. Review and launch.
+
