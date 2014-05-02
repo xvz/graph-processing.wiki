@@ -49,7 +49,9 @@ If this is your first time setting up EC2, you'll need to create a key pair and 
 */ec2/uw-ec2.py create-sg
 ```
 
-`create-kp` creates a key pair named `uwbench` and saves the private key as `*/ec2/uwbench.pem`. You'll need this for SSHing to the instances. `create-sg` creates a security group named `uw-bench`, containing the necessary connection rules.
+`create-kp` creates a key pair named `uwbench` and saves the private key as `*/ec2/uwbench.pem`. You'll need this for SSHing to the instances.
+
+`create-sg` creates a security group named `uw-bench`, containing the necessary connection rules.
 
 Note: The key pair and security group names can be customized with `--key-pair` and `--security-group` respectively. If you use this, be sure to specify the flags elsewhere too.
 
@@ -77,9 +79,18 @@ To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-in
 Without the `-p` flag, the instances are [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)), which are more expensive but will not be terminated due to market price.
 
 ### Starting, Stopping, Terminating
-For an existing on-demand cluster, you can stop and start its instances by using `*/ec2/uw-ec2.py -n <num_slaves> start` and `*/ec2/-uw-ec2.py -n <num_slaves> stop`. A stopped cluster can be started again (its ephemeral storage devices are deleted, but its EBS volumes stay intact).
+For an existing on-demand cluster, you can stop and start its instances by using:
+```
+*/ec2/uw-ec2.py -n <num_slaves> start
+*/ec2/-uw-ec2.py -n <num_slaves> stop
+```
+A stopped cluster can be started again (its "temporary" ephemeral storage is deleted, but its EBS storage volumes stay intact).
 
-To terminate (kill) a cluster, use `*/ec2/uw-ec2.py -n <num_slaves> terminate`. This deletes all instances and their EBS storage volumes! (See also: [Terminating EC2](terminating-ec2))
+To terminate (kill) a cluster, use:
+```
+*/ec2/uw-ec2.py -n <num_slaves> terminate
+```
+This deletes all instances and their EBS storage volumes! (See also: [Terminating EC2](terminating-ec2))
 
 
 ## Manual Setup
