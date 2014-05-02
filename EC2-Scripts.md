@@ -47,7 +47,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 2. Select "All generations" and choose m1.xlarge as an instance.  
 [!["Select Instance Type"](images/master2.png)](images/master2.png)
 
-  [`-t` specifies the instance type.]
+  [`-t` or `--instance-type` specifies the instance type.]
 
 3. Now fill in some relevant options:<a name="step3"></a>  
 [!["Configure Details"](images/master3.png)](images/master3.png)
