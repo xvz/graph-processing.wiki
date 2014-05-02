@@ -29,10 +29,18 @@ Here we detail how to manually obtain the results that are automated by the scri
 1. Go to the EC2 console and select [Security Groups](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroups:).
 
 2. Click on "Create Security Group" and choose incoming settings as pictured:
+[!["Security Group"](images/sg.png)](images/sg.png)
 
+  Note: Like with the key pair, `uwbench` is the default name assumed by `uw-ec2.py`.
 
-### Creating a cluster
-1. Select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
+### Creating a cluster (`launch`)
+We'll go over how to launch spot instances: on-demand differs by one check box (see below).
+
+First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
+
+#### Master
+1. Select an AMI by searching for "uw-master" or the AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../../blob/master/ec2/uw-ec2.py)).
+[!["Select AMI"](images/master1.png)](images/master1.png)
 
 2. Follow the illustrated steps below:
 
