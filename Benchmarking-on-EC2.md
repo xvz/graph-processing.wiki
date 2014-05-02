@@ -6,13 +6,13 @@
 
 ## Running Benchmarks
 ### Initialization
-1. Connect to the master using `*/ec2/uw-ec2.py -n <slaves> connect`.
+1. Connect to the master using `*/ec2/uw-ec2.py -n <num-slaves> connect`.
 
 2. Execute `~/benchmark/common/ssh-check.sh` to ensure all the worker machines are connectable.
 
    Note: Sometimes one or two machines will crap out. Give it 5-10 minutes and see if it will clear up by itself. If it doesn't, try rebooting them. If that doesn't help, terminate them and run `/*ec2/uw-ec2.py launch` again: this will create replacement instances. Ensure the number of slaves, spot price, and intsance types are the same as the original cluster!! Then run `/*ec2/uw-ec2.py -n <num-slaves> init`.
 <!---
-replace them with new (spot) instances (see [Manual Setup](setting-up-ec2#manual-setup)). Given the worker machine's name (e.g., cw10), look up its private IP in the master's `/etc/hosts` and use it to filter for the instance in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:). When the replacement instances are up and running, run `*/ec2/uw-ec2.py -n <num_slaves> init` on your local machine or update the private IPs manually in `/etc/hosts` on the master.
+replace them with new (spot) instances (see [Manual Setup](setting-up-ec2#manual-setup)). Given the worker machine's name (e.g., cw10), look up its private IP in the master's `/etc/hosts` and use it to filter for the instance in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:). When the replacement instances are up and running, run `*/ec2/uw-ec2.py -n <num-slaves> init` on your local machine or update the private IPs manually in `/etc/hosts` on the master.
 --->
 
 2. On the master, execute `~/benchmark/init-all.sh`. (Ignore the "unable to resolve host" messages.)
@@ -41,7 +41,7 @@ Run `~/benchmark/bench-all.sh` to run all the experiments. Definitely do this in
 ### Monitoring Giraph and GPS
 Grab the public IP (or public DNS) address for the master machine of interest. This can be found:
 - on the master via `curl http://instance-data/latest/meta-data/public-ipv4`
-- SSHing to the master from your local machine (`*/ec2/uw-ec2.py -n <slaves> connect`) and disconnecting
+- SSHing to the master from your local machine (`*/ec2/uw-ec2.py -n <num-slaves> connect`) and disconnecting
 - or by filtering for the master by name in the EC2 console (e.g., cw0)
 
 The Hadoop web interface (for Giraph) is at `http://<public-ip>:50030`.  
@@ -104,4 +104,4 @@ To grab the experimental results (i.e., log files):
 
   Note: Compression is highly recommended: `tar -zcf giraph-32-results.tar.gz *.txt`, or `tar -cf - *.txt | pigz > giraph-32-results.tar.gz` for multicore compression.
 
-2. Use `*/ec2/uw-ec2.py -n <slaves> get-logs` on a local machine. This will download `~/benchmark/<system>/logs/tarball.tar.gz` to `*/results/<system>/<slaves>/tarball.tar.gz`. Simply extract with `tar -xf tarball.tar.gz` and you're done!
+2. Use `*/ec2/uw-ec2.py -n <num-slaves> get-logs` on a local machine. This will download `~/benchmark/<system>/logs/tarball.tar.gz` to `*/results/<system>/<num-slaves>/tarball.tar.gz`. Simply extract with `tar -xf tarball.tar.gz` and you're done!
