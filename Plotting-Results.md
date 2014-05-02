@@ -28,4 +28,4 @@ This will generate the data for the worker machines (data_time.py, data_mem.py, 
 ## Plotting the data
 Simply use `*/results/plots/plot.py` for regular plotting or `*/results/plots/plot-with-cuts.py` for plots with a cut y-axis. Use `--help` to get the available options.
 
-**Note**: Like the parser, this is also specialized for our results on 16, 32, 64, and 128 m1.xlarge machines for the LJ, OR, AR, TW, and UK graphs (see [here](data-and-paper)).
+**Note**: Like the parser, this is also specialized for our results on 16, 32, 64, and 128 m1.xlarge machines for the LJ, OR, AR, TW, and UK graphs (see [here](data-and-paper)). This also relies on `MACHINES` and `GRAPHS` in `*/results/plots/constants.py`.
