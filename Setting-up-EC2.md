@@ -55,7 +55,7 @@ If this is your first time setting up EC2, you'll need to create a key pair and 
 
 Note: The key pair and security group names can be customized with `--key-pair` and `--security-group` respectively. If you use this, be sure to specify the flags elsewhere too.
 
-### Creating a cluster
+### Creating a Cluster
 Launch, initialize and connect to a cluster by using:
 ```
 */ec2/uw-ec2.py launch
@@ -103,4 +103,4 @@ Make sure to pass in the same options (`-n`, `-p`, `-t`, etc.) used for the exis
 **Note**: If the existing cluster is all spot instances, launch the replacement instances as spot instances too! (I.e., use `*/ec2/uw-ec2.py -p <spot-price> launch`)
 
 ## Manual Setup
-See [EC2 Scripts](ec2-scripts).
+See [Manual Setup](ec2-scripts#manual-setup).
