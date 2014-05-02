@@ -66,13 +66,13 @@ This creates a cluster of m1.xlarge instances (1 master and 4 slaves), performs 
 
 We recommend trying things out with t1.micro instances (free, except for storage costs):
 ```
-*/ec2/uw-ec2.py -n <num_slaves> -t t1.micro launch
-*/ec2/uw-ec2.py -n <num_slaves> init
-*/ec2/uw-ec2.py -n <num_slaves> connect
+*/ec2/uw-ec2.py -n <num-slaves> -t t1.micro launch
+*/ec2/uw-ec2.py -n <num-slaves> init
+*/ec2/uw-ec2.py -n <num-slaves> connect
 ```
-where `<num_slaves>` is the number of slave machines (>0).
+where `<num-slaves>` is the number of slave machines (>0).
 
-**Note**: While `<num_slaves>` can be anything >0, it must be 4, 8, 16, 32, 64, or 128 for the batch benchmarking scripts to work correctly (see [Benchmarking Scripts](benchmarking-scripts)).
+**Note**: While `<num-slaves>` can be anything >0, it must be 4, 8, 16, 32, 64, or 128 for the batch benchmarking scripts to work correctly (see [Benchmarking Scripts](benchmarking-scripts)).
 
 To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/), add the flag `-p <spot-price>`. `<spot-price>` is the maximum $ per hour per instance you are willing to pay. If the market price exceeds this, your instances are terminated. We recommend 0.20 for m1.xlarge on us-west-2c. You can check the market price by going to [Spot Requests]((https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:)) and clicking on "Pricing History".
 
@@ -81,21 +81,21 @@ Without the `-p` flag, the instances are [on-demand instances](https://aws.amazo
 ### Starting, Stopping, Terminating
 For an existing on-demand cluster, you can stop and start its instances by using:
 ```
-*/ec2/uw-ec2.py -n <num_slaves> start
-*/ec2/-uw-ec2.py -n <num_slaves> stop
+*/ec2/uw-ec2.py -n <num-slaves> start
+*/ec2/-uw-ec2.py -n <num-slaves> stop
 ```
 A stopped cluster can be started again (its "temporary" ephemeral storage is deleted, but its EBS storage volumes stay intact).
 
 To terminate (kill) a cluster, use:
 ```
-*/ec2/uw-ec2.py -n <num_slaves> terminate
+*/ec2/uw-ec2.py -n <num-slaves> terminate
 ```
 This deletes all instances and their EBS storage volumes! (See also: [Terminating EC2](terminating-ec2))
 
 ### Replacing Instances
-Sometimes you have a bad day and one or more of your slave instances are acting up. You can terminate them via [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:) in the EC2 console and launch replacements using `*/ec2/uw-ec2.py launch`. Make sure to pass in the same parameters (`-n`, `-p`, `-t`, etc.) used for the existing cluster!
+Sometimes some of the slave instances of a cluster will act up. You can terminate them manually via [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:) in the EC2 console and launch replacements using `*/ec2/uw-ec2.py launch`. Make sure to pass in the same parameters (`-n`, `-p`, `-t`, etc.) used for the existing cluster!
 
-**Note**: If the existing cluster are spot instances, launch the replacement instances as spot instances too! (I.e., `*/ec2/uw-ec2.py -p <spot-price> launch`)
+**Note**: If the existing cluster is all spot instances, launch the replacement instances as spot instances too! (I.e., `*/ec2/uw-ec2.py -p <spot-price> launch`)
 
 ## Manual Setup
 See [EC2 Scripts](ec2-scripts).
