@@ -1,1 +1,29 @@
-todo
+**Note**: Both key pair and security groups can be automatically created! See [First Time Setup](#first-time-setup).
+
+### Key Pair
+1. Go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2).
+
+2. Select [Key Pairs](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#KeyPairs:) in the sidebar.
+
+3. Create and save the `.pem` key to your local machine.
+
+  Note: We recommend using `uwbench` as the key name and saving it to `*/ec2/uwbench.pem`. These are the defaults assumed by `uw-ec2.py`.
+
+### Security Group
+1. Go to the EC2 console and select [Security Groups](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroups:).
+
+2. Click on "Create Security Group" and choose incoming settings as pictured:
+
+
+### Creating a cluster
+1. Select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
+
+2. Follow the illustrated steps below:
+
+  **Note**: Tag names are critical for `uw-ec2.py` to work correctly! The cluster names for 4, 8, 16, 32, 64, and 128 slaves are cloud, cld, cw, cx, cy, cz. These are special because they are what we experimented with. All other numbers of slaves have the name `c<slave>x` (e.g., c10x for 10 slaves). The master's name must be cluster-name0 (e.g., cw0) while all slaves' names are cluster-name (e.g., cw).
+
+3. Wait until the spot instances have all started up. (Either monitor the dashboard, [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).)
+
+4. Once all requests are "Active", tag the spot instances using ???. This tags the instances using the tag names of the spot requests.
+
+5. Run `*/ec2/uw-ec2.py -n <num_slaves> init`, where `<num_slaves>` is the number of slave machines in the cluster.
