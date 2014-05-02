@@ -51,11 +51,11 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
 <a name="step3"></a>3. Now fill in some relevant options:  
 [!["Configure Details"](images/master3.png)](images/master3.png)
-  - 1. "Number of instances" is just 1 for the master.  
-  - 2. Check "Request Spot Instances" to get spot instances.  
-    - 2a. For spot instances, specify a maximum price ($ per hour per instance).  
-    - 2b. Also specify the launch group---this should be the cluster's name!  
-  - 3. Select us-west-2c for the availability zone.
+  - 1\. "Number of instances" is just 1 for the master.  
+  - 2\. Check "Request Spot Instances" to get spot instances.  
+    * 2a\. For spot instances, specify a maximum price ($ per hour per instance).  
+    * 2b\. Also specify the launch group---this should be the cluster's name!  
+  - 3\. Select us-west-2c for the availability zone.
 
   [`-p` specifies the spot price, `-z` specifies the availability zone.]
 
@@ -96,9 +96,9 @@ Starting the slave instances is quite to starting the master.
 
 3. The options for the slave differ slightly:  
 [!["Configure Details"](images/slave3.png)](images/slave3.png)
-  - 1. "Number of instances" is the number of slaves to launch.  
-  - 2. Same as the master. Ensure that launch group matches the master's!
-  - 3. Same as the master. Ensure availability zone matches the master's!
+  - 1\. "Number of instances" is the number of slaves to launch.  
+  - 2\. Same as the master. Ensure that launch group matches the master's!
+  - 3\. Same as the master. Ensure availability zone matches the master's!
 
   [`-n` specifies the number of slave machines.]
 
