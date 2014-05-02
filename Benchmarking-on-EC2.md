@@ -10,11 +10,11 @@
 
 2. Execute `~/benchmark/common/ssh-check.sh` to ensure all the worker machines are connectable.
 
-   Note: Sometimes one or two machines will crap out. Either wait a while or terminate them and replace them with new spot instances (see [Manual Setup](setting-up-ec2#manual-setup)). Given the worker machine's name (e.g., cw10), look up its private IP in the master's `/etc/hosts` and use it to filter for the instance in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:). When the replacement instances are up and running, run `*/ec2/gen-hosts.sh` on your local machine or update their private IPs manually in `/etc/hosts` on the master.
+   Note: Sometimes one or two machines will crap out. Give it 5-10 minutes and see if it will clear up by itself. If it doesn't, try rebooting them. If that doesn't help, terminate them and replace them with new (spot) instances (see [Manual Setup](setting-up-ec2#manual-setup)). Given the worker machine's name (e.g., cw10), look up its private IP in the master's `/etc/hosts` and use it to filter for the instance in the [EC2 console](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:). When the replacement instances are up and running, run `*/ec2/uw-ec2.py -n <num_slaves> init` on your local machine or update the private IPs manually in `/etc/hosts` on the master.
 
 2. On the master, execute `~/benchmark/init-all.sh`. (Ignore the "unable to resolve host" messages.)
 
-   Note: If something goes wrong, just run `init-all.sh` again: it cleans up before each run.
+   Note: If something goes wrong or if it's taking too long (e.g., getting stuck for >2 minutes), just cancel and run `init-all.sh` again. It cleans up before each run.
 
 3. On the master, execute `~/benchmark/datasets/load-files.sh` to load the datasets to HDFS.
 
