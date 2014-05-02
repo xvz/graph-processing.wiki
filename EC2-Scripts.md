@@ -35,7 +35,7 @@ Here we detail how to manually obtain the results that are automated by the scri
 
   Note: Like with the key pair, `uwbench` is the default name assumed by `uw-ec2.py`.
 
-### Creating a cluster (`launch`)
+### Creating a Cluster (`launch`)
 We'll go over how to launch spot instances: on-demand differs by one check box (see [step 3](#step3)).
 
 First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
