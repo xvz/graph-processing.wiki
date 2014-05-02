@@ -3,13 +3,33 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 ## Compiling Systems
 1. Grab the tar balls of each system's source code from ...?
 
-2. Run the following commands to remove files that will be patched:
+2. Check out this repo to the same directory and force an overwrite of untracked files:
+  ```bash
+  git init
+  git remote add origin http://git@github.com/xvz/graph-processing
+  git checkout -t origin/master
+  git fetch --all
+  git reset --hard origin/master
+  ```
 
-3. Check out/clone this repo to the same directory.
+  Also, add to .git/config:
+  ```
+  [branch "master"]
+    remote = origin
+    merge = refs/heads/master
+  ```
 
 4. Modify `*/benchmark/common/get-dirs.sh` so that `DIR_PREFIX` contains the absolute path to `*/`. As an example, this may be `/home/young/cs848`.
 
-5. Recompile all the systems (see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional)).
+5. Create `*/benchmark/common/get-hosts.sh` containing
+  ```bash
+  #!/bin/bash
+  hostname=$(hostname)
+  name=hostname
+  machines=0
+  ```
+
+5. Recompile the systems (see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional)).
 
 ## Initialization
 Initialization will have to be done manually (todo: add init-local.sh?)
