@@ -31,7 +31,7 @@ Here we detail how to manually obtain the results that are automated by the scri
 
 2. Click on "Create Security Group" and choose inbound settings as pictured:
 
-[!["Security Group"](images/sg.png)](images/sg.png)
+  [!["Security Group"](images/sg.png)](images/sg.png)
 
   Note: Like with the key pair, `uwbench` is the default name assumed by `uw-ec2.py`.
 
@@ -43,19 +43,19 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 #### Master
 1. Select an AMI by searching for "uw-master" or by its AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
 
-[!["Select AMI"](images/master1.png)](images/master1.png)
+  [!["Select AMI"](images/master1.png)](images/master1.png)
 
   [`--master-ami` specifies the master's AMI image.]
 
 2. Select "All generations" and choose m1.xlarge as an instance.
 
-[!["Select Instance Type"](images/master2.png)](images/master2.png)
+  [!["Select Instance Type"](images/master2.png)](images/master2.png)
 
   [`-t` or `--instance-type` specifies the instance type.]
 
 3. Now fill in some relevant options:<a name="step3"></a>
 
-[!["Configure Details"](images/master3.png)](images/master3.png)
+  [!["Configure Details"](images/master3.png)](images/master3.png)
 
   - 1\. "Number of instances" is just 1 for the master.  
   - 2\. Check "Request Spot Instances" to get spot instances.  
@@ -67,7 +67,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
 4. Decide whether you want the master's volume to be deleted automatically upon termination (also see [Terminating EC2](terminating-ec2)).
 
-[!["Delete on Termination?"](images/master4.png)](images/master4.png)
+  [!["Delete on Termination?"](images/master4.png)](images/master4.png)
 
   [`--persist-master-vol` is equivalent to unticking the check box.]
 
@@ -75,19 +75,19 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
 5. Assign the appropriate tags, following [Tagging Conventions](#tagging-conventions), so that `uw-ec2.py` works correctly when/if you ever need it.
 
-[!["Assign Tags"](images/master5.png)](images/master5.png)
+  [!["Assign Tags"](images/master5.png)](images/master5.png)
 
   **Note**: If this is a spot request, this will NOT tag the instance that is created! So you must do that manually too. Furthermore, this does not tag the associated EBS volume.
 
 6. Assign the appropriate security group.
 
-[!["Assign SG"](images/master6.png)](images/master6.png)
+  [!["Assign SG"](images/master6.png)](images/master6.png)
 
   [`-g` or `--security-group` specifies the security group name.]
 
 7. Double check the configuration details and launch. Be sure to select the correct key pair!
 
-[!["Review and Launch"](images/master7.png)](images/master7.png)
+  [!["Review and Launch"](images/master7.png)](images/master7.png)
 
   [`-k` or `--key-pair` specifies the key-pair to associate instances with.]
 
@@ -98,7 +98,7 @@ Starting the slave instances is similar to starting the master.
 
 1. Select an AMI by searching for "uw-slave" or by its AMI image ID (see `AMI_SLAVE` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
 
-[!["Select AMI"](images/slave1.png)](images/slave1.png)
+  [!["Select AMI"](images/slave1.png)](images/slave1.png)
 
   [`--slave-ami` specifies the slave's AMI image.]
 
@@ -106,7 +106,7 @@ Starting the slave instances is similar to starting the master.
 
 3. The options for the slave differ slightly:
 
-[!["Configure Details"](images/slave3.png)](images/slave3.png)
+  [!["Configure Details"](images/slave3.png)](images/slave3.png)
 
   - 1\. "Number of instances" is the number of slaves to launch.  
   - 2\. Same as the master. Ensure that launch group matches the master's!
@@ -118,11 +118,10 @@ Starting the slave instances is similar to starting the master.
 
 5. Like the master, assign the appropriate tags following [Tagging Conventions](#tagging-conventions).
 
-[!["Assign Tags"](images/slave5.png)](images/slave5.png)
+  [!["Assign Tags"](images/slave5.png)](images/slave5.png)
 
   **Note**: Unlike the master, there is no easy way to tag each instance's `name` separately. However, `cluster` and `master` is all that's needed for `uw-ec2.py` to work correctly. Again, this does not tag EBS volumes (nor instances if the tags are for spot requests.)
 
 6. Same as the master.
 
 7. Same as the master.
-
