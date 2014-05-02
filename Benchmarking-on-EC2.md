@@ -14,7 +14,7 @@
 
 2. On the master, execute `~/benchmark/init-all.sh`. (Ignore the "unable to resolve host" messages.)
 
-   Note: If something goes wrong or if it's taking too long (e.g., getting stuck for >2 minutes), just cancel and run `init-all.sh` again. It cleans up before each run.
+   Note: If something goes wrong or if it's taking too long (>5 minutes), just cancel and run `init-all.sh` again. It cleans things up before each run.
 
 3. On the master, execute `~/benchmark/datasets/load-files.sh` to load the datasets to HDFS.
 
@@ -25,27 +25,39 @@
    **Note 3**: If you are not using 4, 8, 16, 32, 64, or 128 machines, you will need to specify a "size" parameter. E.g., `~/benchmark/datasets/load-files.sh 1`.
 
 ### Recompiling Systems (Optional)
-If the source code for any of the systems is changed on the master, simply run `~/benchmark/<system>/recompile-<system>.sh` to recompile it. For example, `~/benchmark/giraph/recompile-giraph.sh`. This will recompile the system and copy the necessary binaries to all worker machines.
+If the source code for any of the systems is changed on the master, simply run
+```
+~/benchmark/<system>/recompile-<system>.sh
+```
+to recompile it.  This recompiles the system and copies the necessary binaries to all slave/worker machines. For example, `~/benchmark/giraph/recompile-giraph.sh` recompiles Giraph.
 
-**Note 1**: t1.micro instances do not have enough memory to compile the systems. Use at least m1.medium.
+**Note 1**: Use at least m1.medium/m3.medium. t1.micro and m1.small instances do not have enough memory to compile the systems.
 
-**Note 2**: Giraph's recompile script only recompiles giraph-examples. If something is changed for giraph-core (i.e., anything in `~/giraph-1.0.0/giraph-core/`) modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples`.
+**Note 2**: Giraph's recompile script only recompiles giraph-examples. If you change anything in `~/giraph-1.0.0/giraph-core/`, modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples` so that it is also recompiled.
 
 ### Run the Experiments
-Run `~/benchmark/bench-all.sh` to run all the experiments. Definitely do this in a screen!
+Use `~/benchmark/bench-all.sh` to run all the experiments. Definitely do this in a screen!
+
+To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific algorithms, `~/benchmark/<system>/<alg>.sh`. See [Benchmarking Scripts](benchmarking-scripts).
+
+**NOTE**: These scripts only work for 4, 8, 16, 32, 64, or 128 slave/worker machines!
 
 ## Monitoring Experiments
 ### Monitoring Giraph and GPS
 Grab the public IP (or public DNS) address for the master machine of interest. This can be found:
 - on the master via `curl http://instance-data/latest/meta-data/public-ipv4`
-- SSHing to the master from your local machine (`*/ec2/uw-ec2.py -n <num-slaves> connect`) and disconnecting
-- or by filtering for the master by name in the EC2 console (e.g., cw0)
+- by SSHing to the master from your local machine (`*/ec2/uw-ec2.py -n <num-slaves> connect`) and disconnecting
+- or by filtering for the master by name in the EC2 console (e.g., cw0) (see [EC2 Scripts](ec2-scripts))
 
 The Hadoop web interface (for Giraph) is at `http://<public-ip>:50030`.  
 The GPS web interface is at `http://<public-ip>:8888/monitoring.html`.
 
 ### Results for Completed Runs
-To quickly look at the time, memory, and network stats for a run that has completed, use `~/benchmark/parsers/batch-parser.py <time-log-files>`. For example, `./batch-parser.py ~/benchmark/giraph/logs/wcc*time.txt` will parse the logs for all completed runs on Giraph for WCC.
+To quickly look at the time, memory, and network stats for completed runs, use:
+```
+~/benchmark/parsers/batch-parser.py <time-log-files>
+```
+For example, `./batch-parser.py ~/benchmark/giraph/logs/wcc*time.txt` parses logs for all completed runs on Giraph with WCC.
 
 For the naming convention of the log files, see [Benchmarking Scripts](benchmarking-scripts).
 
