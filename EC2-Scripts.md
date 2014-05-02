@@ -28,7 +28,7 @@ Here we detail how to manually obtain the results that are automated by the scri
 ### Creating a Security Group (`create-sg`)
 1. Go to the EC2 console and select [Security Groups](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroups:).
 
-2. Click on "Create Security Group" and choose incoming settings as pictured:
+2. Click on "Create Security Group" and choose inbound settings as pictured:
 [!["Security Group"](images/sg.png)](images/sg.png)
 
   Note: Like with the key pair, `uwbench` is the default name assumed by `uw-ec2.py`.
@@ -39,15 +39,44 @@ We'll go over how to launch spot instances: on-demand differs by one check box (
 First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
 
 #### Master
-1. Select an AMI by searching for "uw-master" or the AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
+1. Select an AMI by searching for "uw-master" or by its AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).  
 [!["Select AMI"](images/master1.png)](images/master1.png)
 
-2. Follow the illustrated steps below:
+  [`--master-ami` specifies the master's AMI image.]
 
-  **Note**: Tag names are critical for `uw-ec2.py` to work correctly! The cluster names for 4, 8, 16, 32, 64, and 128 slaves are cloud, cld, cw, cx, cy, cz. These are special because they are what we experimented with. All other numbers of slaves have the name `c<slave>x` (e.g., c10x for 10 slaves). The master's name must be cluster-name0 (e.g., cw0) while all slaves' names are cluster-name (e.g., cw).
+2. Select "All generations" and choose m1.xlarge as an instance.  
+[!["Select Instance Type"](images/master2.png)](images/master2.png)
 
-3. Wait until the spot instances have all started up. (Either monitor the dashboard, [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).)
+  [`-t` specifies the instance type.]
 
-4. Once all requests are "Active", tag the spot instances using ???. This tags the instances using the tag names of the spot requests.
+3. Now fill in some relevant options:  
+[!["Configure Details"](images/master3.png)](images/master3.png)
+  - 1. "Number of instances" is just 1 for the master.  
+  - 2. Check "Request Spot Instances" to get spot instances.  
+    - 2a. For spot instances, specify a maximum price ($ per hour per instance).  
+    - 2b. Also specify the launch group---this should be the cluster's name!  
+  - 3. Select us-west-2c for the availability zone.
 
-5. Run `*/ec2/uw-ec2.py -n <num_slaves> init`, where `<num_slaves>` is the number of slave machines in the cluster.
+  [`-p` specifies the spot price, `-z` specifies the availability zone.]
+
+4. Decide whether you want the master's volume to be deleted automatically upon termination (see also [Terminating EC2](terminating-ec2)).  
+[!["Delete on Termination?"](images/master4.png)](images/master4.png)
+
+  [`--persist-master-vol` is equivalent to unticking the check box.]
+
+5. Assign the appropriate tags, following [Tagging Conventions](#tagging-conventions), so that `uw-ec2.py` works correctly when/if you ever need it.
+[!["Assign Tags"](images/master5.png)](images/master5.png)
+
+  **Note**: If this is a spot request, this will NOT tag the instance that is created! So you must do that manually too. Furthermore, this does not tag the associated EBS volume.
+
+6. Assign the appropriate security group.  
+[!["Assign SG"](images/master6.png)](images/master6.png)
+
+  [`-g` or `--security-group` specifies the security group name]
+
+7. Double check the configuration details and launch. Be sure to select the correct key pair!  
+[!["Review"](images/master7.png)](images/master7.png)  
+[!["Launch"](images/master8.png)](images/master8.png)  
+  [`-k` or `--key-pair` specifies the key-pair to associate instances with]
+
+Wait until the spot instances have all started up. (Either monitor the dashboard, [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).)
