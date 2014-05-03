@@ -46,25 +46,27 @@ All systems (giraph, gps, graphlab, mizan) have:
 | Files | Descriptions |
 |:---|:---|
 | `benchall.sh` | system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines) |
-| `<alg>.sh` | where `<alg>` is pagerank, sssp, wcc, mst, or dimest (diameter estimation) |
+| `<alg>.sh` | where `<alg>` is pagerank, sssp, wcc, mst, or dimest |
 | `recompile-<system>.sh` | recompiles the system |
 
-`<alg>.sh` runs a specific algorithm. Look in `benchall.sh` for how it should be used (or try `./<alg>.sh` to get a usage message).
+Here, mst is DMST and dimest is diameter estimation. `<alg>.sh` runs a specific algorithm. Look in `benchall.sh` for how it should be used (or try `./<alg>.sh` to get a usage message).
 
 
 Each system also has its own additional scripts.
 
 Giraph:
-- `prtolfinder.sh` finds the PageRank tolerance used in GraphLab
-- `kill-java-job.sh` cleans up lingering Java instances on worker machines.
+- `prtolfinder.sh` finds PageRank tolerance used for GraphLab |
+- `kill-java-job.sh` cleans up lingering Java instances on worker machines | 
 
 GPS:
-- `debug-site.sh` starts GPS's debug monitoring site
-- `disable-dimest-fix.sh` disables a patch that fixes GPS to run with diameter estimation and recompiles (patch is disabled on the images by default)
-- `enable-dimest-fix.sh` enables the dimest patch and recompiles GPS
-- `init.sh` initializes GPS by creating `slaves` and uploading `machine.cfg` to HDFS
-- `start-nodes.sh` starts GPS master and workers (this replaces GPS's `master-scripts/start_gps_nodes.sh`)
-- `stop-nodes.sh` stops GPS master and workers (this replaces GPS's `master-scripts/stop_gps_nodes.sh`)
+| Files | Descriptions |
+|:---|:---|
+| `debug-site.sh` | starts GPS's debug monitoring site |
+| `disable-dimest-fix.sh` | disables a patch that fixes GPS to run with diameter estimation and recompiles (patch is disabled on the images by default) |
+| `enable-dimest-fix.sh` | enables the dimest patch and recompiles GPS |
+| `init.sh` | initializes GPS by creating `slaves` and uploading `machine.cfg` to HDFS |
+| `start-nodes.sh` | starts GPS master and workers (replaces GPS's `master-scripts/start_gps_nodes.sh`) |
+| `stop-nodes.sh` | stops GPS master and workers (replaces GPS's `master-scripts/stop_gps_nodes.sh`) | 
 
 GraphLab:
 - `init.sh` initializes GraphLab by creating `machines` file
