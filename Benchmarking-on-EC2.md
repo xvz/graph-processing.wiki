@@ -18,31 +18,23 @@
   */ec2/uw-ec2.py -n <num-slaves> connect
   ```
 
-2. Ensure all slave/worker machines are connectable:
-   ```
-   ~/benchmark/common/ssh-check.sh
-   ```
-
-   **Note**: Sometimes some of the slaves will crap out. Give it a few minutes and see if clears up by itself. If it doesn't, try rebooting them. If that doesn't help, terminate them and [create replacements](setting-up-ec2#replacing-instances).
-
-3. Initialize worker machines and Hadoop:
+2. Initialize Hadoop, HDFS, and all systems:
    ```
    ~/benchmark/init-all.sh
    ```
-  (Ignore the "unable to resolve host" messages.)
 
-  Note: If something goes wrong or if it's taking too long (>5 minutes), just cancel and run `init-all.sh` again. It cleans things up before each run.
+  Note: If something goes wrong, just run `init-all.sh` again. It cleans things up before each run.
 
 4. Load the datasets to HDFS:
   ```
   ~/benchmark/datasets/load-files.sh
   ```
 
-  **Note 1**: We *strongly* recommend running this in a [screen](https://www.gnu.org/software/screen/) so that it continues even if the ssh connection is killed. Start or resume a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another ssh session, detach it using `screen -d`.
+  **Note 1**: We *strongly* recommend running this in a [screen](https://www.gnu.org/software/screen/) so that it continues even if the SSH connection is killed. Start or resume a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another SSH session, detach it using `screen -d`.
 
-   **Note 2**: EBS volumes suffer from a first read/write penalty, so it may be worthwhile to dump the larger datasets before loading them to HDFS: e.g., `cat ~/datasets/uk0705-adj.txt > /dev/null`. If `sudo iotop` reports reads of >50MB/s, then there's no need to do this.
+  **Note 2**: EBS volumes suffer from a first read/write penalty, so it may be worthwhile to dump the larger datasets before loading them to HDFS: e.g., `cat ~/datasets/uk0705-adj.txt > /dev/null`. If `sudo iotop` reports reads of >50MB/s, then there's no need to do this.
 
-   **Note 3**: If you are not using 4, 8, 16, 32, 64, or 128 machines, you will need to specify a "size" parameter. E.g., `~/benchmark/datasets/load-files.sh 1`.
+  **Note 3**: This is intended for 4, 8, 16, 32, 64, or 128 slave/worker machines. For other cases, you will need to specify a `size` argument.
 
 ### Recompiling Systems (Optional)
 If the source code for any of the systems is changed on the master, recompile using:
@@ -62,9 +54,10 @@ To run all experiments, use
 ```
 Definitely do this in a screen!
 
+**NOTE**: This works only for 4, 8, 16, 32, 64, or 128 slave/worker machines!
+
 To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific algorithms, `~/benchmark/<system>/<alg>.sh`. See [Benchmarking Scripts](benchmarking-scripts) for details.
 
-**NOTE**: These scripts only work for 4, 8, 16, 32, 64, or 128 slave/worker machines!
 
 ## Monitoring Experiments
 ### Monitoring Giraph and GPS
