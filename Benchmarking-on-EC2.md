@@ -23,7 +23,7 @@
    ~/benchmark/init-all.sh
    ```
 
-  Note: If something goes wrong, just run `init-all.sh` again. It cleans things up before each run.
+  If something goes wrong, just run `init-all.sh` again. It cleans things up before each run.
 
 4. Load the datasets to HDFS:
   ```
