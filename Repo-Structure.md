@@ -2,7 +2,7 @@
 The repo is divided into system-specific code and general scripts.
 
 ### Systems
-These folders contain *only* contain that we have modified. In other words, given a clean source tree of the system, these are the patches we have done. See [System Source Codes](system-source-codes).
+These folders contain *only* what we have modified. In other words, given a clean source tree of the system, these are the patches we have done. See [System Source Codes](system-source-codes).
 
 ```
 */Mizan-0.1bu1/
