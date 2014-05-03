@@ -2,7 +2,7 @@
 The folders are organized as follows:
 
 - `*/benchmark/common/`   contains shared scripts sourced by other benchmarking scripts.
-- `*/benchmark/datasets/` contains `load-file.sh` and format converters (see [Dataset Formats](dataset-formats)).
+- `*/benchmark/datasets/` contains `load-file.sh` and [format converters](dataset-formats#format-converters).
 - `*/benchmark/<system>/` contains system-specific scripts (including Hadoop).
 - `*/benchmark/parsers/`  contains a log checker and parser.
 
@@ -31,6 +31,34 @@ Hadoop has two scripts:
 - `restart-hadoop.sh` restarts Hadoop. Specifying 1 as an argument (`restart-hadoop.sh 1`) will cause it to wait until Hadoop is up (i.e., `hadoop dfsadmin -safemode wait`).
 
 
+## System-specific Scripts
+All systems (giraph, gps, graphlab, mizan) have:
+- `benchall.sh`, a system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines)
+- `<alg>.sh` for `<alg>` being pagerank, sssp, wcc, mst (DMST), or dimest (diameter estimation)
+- `recompile-<system>.sh` for recompiling the system
+
+In general, you can run `<alg>.sh` to get a usage message or look in `benchall.sh` to see how it should be used.
+
+Each system also has its own additional scripts.
+
+Giraph:
+- `prtolfinder.sh` finds the PageRank tolerance used in GraphLab
+- `kill-java-job.sh` cleans up lingering Java instances on worker machines.
+
+GPS:
+- `debug-site.sh` starts GPS's debug monitoring site
+- `disable-dimest-fix.sh` disables a patch that fixes GPS to run with diameter estimation and recompiles (patch is disabled on the images by default)
+- `enable-dimest-fix.sh` enables the dimest patch and recompiles GPS
+- `init.sh` initializes GPS by creating `slaves` and uploading `machine.cfg` to HDFS
+- `start-nodes.sh` starts GPS master and workers (this replaces GPS's `master-scripts/start_gps_nodes.sh`)
+- `stop-nodes.sh` stops GPS master and workers (this replaces GPS's `master-scripts/stop_gps_nodes.sh`)
+
+GraphLab:
+- `init.sh` initializes GraphLab by creating `machines` file
+
+Mizan:
+- `init.sh` initializes Mizan by creating `machines` file
+- `premizan.sh` runs Mizan's separate prepartitioner (**MUST** be done before running any algorithms)
 
 
 ## Log Files
