@@ -1,5 +1,3 @@
-<style>td:first-child { width: 100%; }</style>
-
 ## Basic Structure
 The folders are organized as follows:
 
@@ -19,7 +17,7 @@ The folders are organized as follows:
 
 ## Common Scripts
 The scripts in `*/benchmark/common` do the following...
-
+<style>td:first-child { width: 100%; }</style>
 | Files             | Description |
 |:------------------| :--------------------------------------------------------------------------------------------------------------------------- |
 | `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances |
