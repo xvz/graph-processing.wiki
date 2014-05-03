@@ -56,7 +56,7 @@ Definitely do this in a screen!
 
 **NOTE**: This works only for 4, 8, 16, 32, 64, or 128 slave/worker machines!
 
-To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific algorithms, `~/benchmark/<system>/<alg>.sh`. See [Benchmarking Scripts](benchmarking-scripts) for details.
+To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific algorithms, `~/benchmark/<system>/<alg>.sh`. See [here](benchmarking-scripts#system-specific-scripts) for details.
 
 
 ## Monitoring Experiments
@@ -64,7 +64,7 @@ To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific al
 Grab the public IP (or public DNS) address for the master machine of interest. This can be found:
 - on the master via `curl http://instance-data/latest/meta-data/public-ipv4`
 - by SSHing to the master from your local machine (`*/ec2/uw-ec2.py -n <num-slaves> connect`) and disconnecting
-- or by filtering for the master by name in the EC2 console (e.g., cw0) (see [EC2 Scripts](ec2-scripts))
+- or by [filtering for the master by name](ec2-scripts#searching-for-instances) in the EC2 console (e.g., cw0)
 
 The Hadoop web interface (for Giraph) is at `http://<public-ip>:50030`.  
 The GPS web interface is at `http://<public-ip>:8888/monitoring.html`.
@@ -76,7 +76,7 @@ To quickly look at the time, memory, and network stats for completed runs, use:
 ```
 For example, `./batch-parser.py ~/benchmark/giraph/logs/wcc*time.txt` parses logs for all completed runs on Giraph with WCC.
 
-For the naming convention of the log files, see [Benchmarking Scripts](benchmarking-scripts).
+For the naming convention of the log files, see [Log Files](benchmarking-scripts#log-files).
 
 ## Dealing with Failures
 System failures can and will happen. Here's a list of the quirks and what to do. Don't panic!
