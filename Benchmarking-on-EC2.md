@@ -111,6 +111,8 @@ For example, `./log-checker.sh ~/benchmark/giraph/logs/*_time.txt`.
 ### Giraph
 If a run in Giraph is cancelled, run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
 
+Note that this does not fail the pending job in the Hadoop web monitoring page. To clear it, use `hadoop job -kill <job-id>` (2 or 3 times). Alternatively, restart Hadooop altogether with `~/benchmark/hadoop/restart-hadoop.sh 1` (the `1` tells the script to wait until Hadoop is back up).
+
 In general, failures can be diagnosed by checking the Hadoop web interface at `http://<public-ip>:50030`. Otherwise, look at the *worker* machines' Hadoop logs, located in their `~/hadoop-1.0.4/logs/userlogs/`.
 
 In the console, Giraph outputs "INFO mapred.JobClient: map x% reduce 0%". Here are some signs of failure:
