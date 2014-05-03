@@ -82,6 +82,7 @@ For the naming convention of the log files, see [Benchmarking Scripts](benchmark
 System failures can and will happen. Here's a list of the quirks and what to do. Don't panic!
 
 ### General Issues
+#### Cleaning up `sar`/`free`
 All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a system and `~/benchmark/common/bench-finish.sh` after the run completes. These start the `sar` and `free` instances on the master and worker machines.
 
 If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/common/cleanup-bench.sh`.
@@ -96,7 +97,7 @@ cd ~/benchmark/giraph/
 ../common/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050
 ```
 
-<br/><a name="log-checker"></a>
+#### Cleaning up Logs
 Finally, any cancelled run's log files will not be cleaned up. To find these bad log files, use
 ```
 ~/benchmark/parser/log-checker.sh <log-dir>/*_time.txt
