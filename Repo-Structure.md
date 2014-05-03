@@ -12,7 +12,7 @@ These folders contain *only* what we have modified. In other words, given a clea
 ```
 
 ### Scripts
-These folders contain scripts used for [benchmarking](benchmarking-scripts), [dataset conversion](dataset-converters), [managing EC2](ec2-scripts), and [parsing/plotting results](results-scripts).
+These folders contain scripts used for [benchmarking](benchmarking-scripts), [dataset conversion](dataset-formats), [managing EC2](ec2-scripts), and [parsing/plotting results](results-scripts).
 ```
 */benchmark/
 */ec2/
