@@ -76,7 +76,7 @@ We recommend trying things out with t1.micro instances (free, except for storage
 ```
 where `<num-slaves>` is the number of slave machines (>0).
 
-**NOTE**: While `<num-slaves>` can be anything > 0, it **must** be 4, 8, 16, 32, 64, or 128 for the batch benchmarking scripts to work(see [Benchmarking Scripts](benchmarking-scripts)).
+**NOTE**: While `<num-slaves>` can be anything > 0, it **must** be 4, 8, 16, 32, 64, or 128 for the batch benchmarking scripts to work (see [Benchmarking Scripts](benchmarking-scripts)).
 
 To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/), add the flag `-p <spot-price>`. `<spot-price>` is the maximum $ per hour per instance you are willing to pay. If the market price exceeds this, your instances are terminated. We recommend 0.20 for m1.xlarge on us-west-2c. You can check the market price by going to [Spot Requests]((https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:)) and clicking on "Pricing History".
 
