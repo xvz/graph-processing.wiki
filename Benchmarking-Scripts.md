@@ -6,13 +6,13 @@ The naming convention for log files is
 where
 * `algorithm` can be pagerank, sssp, wcc, mst, dimest, or premizan
 * `graph` is the full filename of the graph (e.g., orkut-mst-adj.txt)
-* `mode` is system-dependent (see below)
+* `mode` is [system-dependent](#mode)
 * `date-time` is yyyymmdd-hhmmss (e.g., 20140501-123040)
 * `stat` can be time, mem, nbt, cpu, or net
 
 When `statistic` is time, there is no `num-slaves`. For all the other statistics, `num-slaves` will range from 0 (the master) to the total number of slave/worker machines. Specifically, mem, cpu, and net are per-second memory/cpu/network  usage, while nbt is content from /proc/net/dev before and after a run.
 
-###`mode`
+### mode
 `mode` is just a system-specific digit specified as follows:
 
 For Giraph, 0 is byte array, 1 is hashmap.  
