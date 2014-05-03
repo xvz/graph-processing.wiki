@@ -25,6 +25,8 @@
 
   If something goes wrong, just run `init-all.sh` again. It cleans things up before each run.
 
+  **Note**: If you are not using m1.xlarge instances, ensure you modify `~/benchmark/common/get-configs.sh` to have the correct settings for your instance type. Then run (or re-run) `init-all.sh`.
+
 4. Load the datasets to HDFS:
   ```
   ~/benchmark/datasets/load-files.sh
