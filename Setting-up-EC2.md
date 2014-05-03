@@ -43,8 +43,6 @@ Next, you'll need to set up the appropriate AWS credentials:
   aws_secret_access_key=7zOngn72gn/vfDxoqJoX2wUYiYH/VWwiGwdX4Ng4
   ```
 
-That's it!
-
 ## Automated Setup
 ### First Time Setup
 If this is your first time setting up EC2, you'll need to create a key pair and security group:
@@ -74,11 +72,11 @@ We recommend trying things out with t1.micro instances (free, except for storage
 ```
 where `<num-slaves>` is the number of slave machines (>0).
 
-To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/), add the flag `-p <spot-price>`. `<spot-price>` is the maximum $ per hour per instance you are willing to pay. If the market price exceeds this, your instances are terminated. We recommend 0.20 for m1.xlarge on us-west-2c. You can check the market price by going to [Spot Requests]((https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:)) and clicking on "Pricing History".
+To launch [spot instances](https://aws.amazon.com/ec2/purchasing-options/spot-instances/), add the flag `-p <spot-price>`. `<spot-price>` is the maximum $ per hour per instance you are willing to pay. If the market price exceeds this, your instances are terminated. We recommend 0.20 for m1.xlarge on us-west-2c. You can check the market price by going to [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) and clicking on "Pricing History".
 
 Without the `-p` flag, the instances are [on-demand instances](https://aws.amazon.com/ec2/pricing/) (and [here](https://aws.amazon.com/ec2/previous-generation/)), which are more expensive but will not be terminated due to market price.
 
-**Note 1**: While `<num-slaves>` can be anything > 0, it **must** be 4, 8, 16, 32, 64, or 128 for the [batch benchmarking](benchmarking-scripts) scripts to work.
+**Note 1**: While `<num-slaves>` can be anything > 0, it **must** be 4, 8, 16, 32, 64, or 128 for the [batch benchmarking](benchmarking-scripts#system-specific-scripts) scripts to work.
 
 **Note 2**: First time SSHing to any instance is always slow, so be patient with `init`. That said, sometimes some of the slaves *will* fail to be connectable. Give it a few minutes to see if clears up by itself. If not, try rebooting them. If that doesn't help, terminate them and [create replacements](setting-up-ec2#replacing-instances).
 
