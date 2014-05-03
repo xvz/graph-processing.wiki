@@ -1,36 +1,45 @@
 ## Basic Structure
 The folders are organized as follows:
 
-- `*/benchmark/common/`   contains shared scripts sourced by other benchmarking scripts.
-- `*/benchmark/datasets/` contains `load-file.sh` and [format converters](dataset-formats#format-converters).
-- `*/benchmark/<system>/` contains system-specific scripts (including Hadoop).
-- `*/benchmark/parsers/`  contains a log checker and parser.
-
-Finally,
-- `*/benchmark/init-all.sh`  initializes slave/worker machines, HDFS, and calls each system's `init.sh`.
-- `*/benchmark/bench-all.sh` runs each system's `benchall.sh` script.
+| Folders                 | Description                                                              |
+|:------------------------|:-------------------------------------------------------------------------|
+| `*/benchmark/common/`   | shared scripts sourced by other benchmarking scripts                     | 
+| `*/benchmark/datasets/` | `load-file.sh` and [format converters](dataset-formats#format-converters)| 
+| `*/benchmark/<system>/` | system-specific scripts (including Hadoop)                               | 
+| `*/benchmark/parsers/`  | log checker and log parser                                               | 
 
 
-### Common Scripts
-The scripts in `*/benchmark/common` do the following:
+| Files                      | Description
+|:---------------------------|:---------------------------------------------------------------------------|
+| `*/benchmark/init-all.sh`  | initializes slave/worker machines, HDFS, and calls each system's `init.sh` |
+| `*/benchmark/bench-all.sh` | runs each system's `benchall.sh` script                                    |
 
-- `bench-finish.sh` completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances.
-- `bench-init.sh` starts a run by starting sar/free instances on all machines.
-- `cleanup-bench.sh` terminates sar/free instances on all machines (intended to be used manually, in the event `bench-finish.sh` fails to run).
-- `get-configs.sh` contains **configuration settings** for each of the systems: Giraph and GPS max JVM heap size, number of threads per worker, number of workers per machine, etc.
-- `get-dirs.sh` specifies directories/locations of system folders.
-- `ssh-check.sh` checks connectability to worker machines.
-- `update-hosts.sh` updates worker machines' hostnames and `/etc/hosts` files. Also updates master's `known_hosts` (TODO: remove?).
 
-Note that the paths in `get-dirs.sh` are only used by the benchmarking scripts. Unfortunately, some systems still expect, e.g., paths in `.bashrc` so this does not solve system-specific clutter.
+## Common Scripts
+The scripts in `*/benchmark/common` do the following...
 
-### Hadoop Scripts
+
+| Files             | Description |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances |
+| `bench-init.sh`   | starts a run by starting sar/free instances on all machines |
+| `cleanup-bench.sh`| terminates sar/free instances on all machines (intended to be used manually, in the event `bench-finish.sh` fails to run) |
+| `get-configs.sh`  | contains **configuration settings** for each of the systems: Giraph and GPS max JVM heap size, number of threads per worker, number of workers per machine, etc |
+| `get-dirs.sh`     | specifies directories/locations of system folders |
+| `ssh-check.sh`    | checks connectability to worker machines |
+| `update-hosts.sh` | updates worker machines' hostnames and `/etc/hosts` files. Also updates master's `known_hosts` (TODO: remove?) |
+
+
+Note: paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`, so this does not solve system-specific clutter.
+
+## Hadoop Scripts
 Hadoop has two scripts:
 
 - `init.sh` generates the required Hadoop config files (masters, slaves, core-site.xml, hdfs-site.xml, mapred-site.xml)
 - `restart-hadoop.sh` restarts Hadoop. Specifying 1 as an argument (`restart-hadoop.sh 1`) will cause it to wait until Hadoop is up (i.e., `hadoop dfsadmin -safemode wait`).
 
-### System-specific Scripts
+
+## System-specific Scripts
 All systems (giraph, gps, graphlab, mizan) have:
 - `benchall.sh`, a system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines)
 - `<alg>.sh` for `<alg>` being pagerank, sssp, wcc, mst (DMST), or dimest (diameter estimation)
