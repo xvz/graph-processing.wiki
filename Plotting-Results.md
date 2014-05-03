@@ -14,7 +14,7 @@ The parser requires numpy, while the plot scripts require numpy and matplotlib. 
 3. You may also need to perform `sudo easy_install -U distribute`.
 
 ## Parsing the logs
-Ensure the logs are structured on your local machine as: `*/results/<system>/<num-slaves>`. For example, `*/results/giraph/32` or `*/results/graphlab/128`. This is done automatically if you use `*/ec2/uw-ec2.py get-logs` ([Grabbing Results](benchmarking-on-ec2#grabbing-results)).
+Ensure the logs are structured on your local machine as: `*/results/<system>/<num-slaves>`. For example, `*/results/giraph/32` or `*/results/graphlab/128`. This is [done automatically](benchmarking-on-ec2#grabbing-results) if you use `*/ec2/uw-ec2.py get-logs`.
 
 To parse all available data, perform:
 ```bash
