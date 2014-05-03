@@ -140,7 +140,7 @@ Lastly, `*_time.txt` log files are created only after a run for GPS, so search f
 #### Mizan and GraphLab
 Nothing needed! These systems clean up after themselves.
 
-## Grabbing the Results
+## Grabbing Results
 To grab the experimental results (i.e., log files):
 
 1. Create a tarball of the contents in `~/benchmark/<system>/logs/` for each system. For example, `~/benchmark/giraph/logs/giraph-32-results.tar.gz`.
