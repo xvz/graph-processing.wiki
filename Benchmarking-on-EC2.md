@@ -85,7 +85,10 @@ System failures can and will happen. Here's a list of the quirks and what to do.
 #### Cleaning up `sar`/`free`
 All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a system and `~/benchmark/common/bench-finish.sh` after the run completes. These start the `sar` and `free` instances on the master and worker machines.
 
-If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/common/cleanup-bench.sh`.
+If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running:
+```
+~/benchmark/common/cleanup-bench.sh`
+```
 
 Alternatively, if you want to pull the workers' logs for that failed run, `cd` to the **correct system directory** and use:
 ```
