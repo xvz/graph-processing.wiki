@@ -11,7 +11,7 @@ Finally,
 - `*/benchmark/bench-all.sh` runs each system's `benchall.sh` script.
 
 
-## Common Scripts
+### Common Scripts
 The scripts in `*/benchmark/common` do the following:
 
 - `bench-finish.sh` completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances.
@@ -24,14 +24,13 @@ The scripts in `*/benchmark/common` do the following:
 
 Note that the paths in `get-dirs.sh` are only used by the benchmarking scripts. Unfortunately, some systems still expect, e.g., paths in `.bashrc` so this does not solve system-specific clutter.
 
-## Hadoop Scripts
+### Hadoop Scripts
 Hadoop has two scripts:
 
 - `init.sh` generates the required Hadoop config files (masters, slaves, core-site.xml, hdfs-site.xml, mapred-site.xml)
 - `restart-hadoop.sh` restarts Hadoop. Specifying 1 as an argument (`restart-hadoop.sh 1`) will cause it to wait until Hadoop is up (i.e., `hadoop dfsadmin -safemode wait`).
 
-
-## System-specific Scripts
+### System-specific Scripts
 All systems (giraph, gps, graphlab, mizan) have:
 - `benchall.sh`, a system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines)
 - `<alg>.sh` for `<alg>` being pagerank, sssp, wcc, mst (DMST), or dimest (diameter estimation)
