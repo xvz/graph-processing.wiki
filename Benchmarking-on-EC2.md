@@ -50,13 +50,13 @@ This recompiles the system and copies the necessary binaries to all slave/worker
 **Note 2**: Giraph's recompile script only recompiles giraph-examples. If you change anything in `~/giraph-1.0.0/giraph-core/`, modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples` so that it is also recompiled.
 
 ### Running Experiments
-To run all experiments, use
+To run all experiments, use:
 ```
 ~/benchmark/bench-all.sh
 ```
 Definitely do this in a screen!
 
-**NOTE**: This works only for 4, 8, 16, 32, 64, or 128 slave/worker machines!
+**NOTE**: This only works for 4, 8, 16, 32, 64, or 128 slave/worker machines!
 
 To run specific systems, use `~/benchmark/<system>/benchall.sh`. For specific algorithms, `~/benchmark/<system>/<alg>.sh`. See [here](benchmarking-scripts#system-specific-scripts) for details.
 
