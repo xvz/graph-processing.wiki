@@ -12,4 +12,4 @@ All results-related scripts are in `*/results/plot/`. `*/results/<system>/<num-s
 | `plot-all.sh`      | Wrapper for `plot*.py`, plots and saves *all* experimental data as `.eps` files to `figs/` (needed for `all-plots.tex`) |
 | `plot-paper.sh`    | Wrapper for `plot*.py`, plots and saves subset of experimental data as `.eps` (used for [our paper](#data-and-paper)) |
 | `plot-with-cuts.py | Plots specific data with y-axis cuts |
-| `plot.py`          | Plots specific data |
+| `plot.py`          | Plots specific data (time, memory, network; master, premizan; etc.) |
