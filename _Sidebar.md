@@ -11,6 +11,6 @@ Running Experiments
 [Repo Structure](repo-structure)
 * [Benchmarking Scripts](benchmarking-scripts)
 * [EC2 Scripts](ec2-scripts)
-* [Dataset Formats](dataset-formats)
+* [Dataset Scripts](dataset-scripts)
 * [Results Scripts](results-scripts)
 * [System Source Codes](system-source-codes)
