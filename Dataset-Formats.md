@@ -15,11 +15,25 @@ while the adj or adjacency format is
 ```
 src1 dst1 dst2 dst3 ...
 src2 dst1 dst2 ...
+...
+```
+where src and dst are both vertex IDs. In both cases, each edge is a directed edge (i.e., an arc).
+
+If the graph is weighted, the SNAP format becomes
+```
+src1 dst1 weight1
+src1 dst2 weight2
+...
+```
+while the adj format becomes
+```
+src1 dst1 weight1 dst2 weight2 ...
+...
 ```
 
-Mizan requires SNAP, while Giraph, GPS, and GraphLab all use adj.
+Mizan uses SNAP, while Giraph, GPS, and GraphLab all use adj.
 
-The datasets in `~/datasets/` on the master machine are named as `graph.txt` for the SNAP version, `graph-adj.txt` for the adj version. Furthermore, regular directed graphs are named `graph*`, while undirected weighted graphs (used in DMST) are named `graph-mst*`. For example,
+The datasets in `~/datasets/` on the master machine are named as `graph.txt` for the SNAP version, `graph-adj.txt` for the adj version. Furthermore, directed graphs are named `graph*`, while undirected weighted graphs (used in DMST) are named `graph-mst*`. For example,
 
 | Graph             | Format                                    |
 | ----------------- | ----------------------------------------- |
@@ -32,6 +46,6 @@ The datasets in `~/datasets/` on the master machine are named as `graph.txt` for
 ## Format Converters
 `mst-convert.cpp` converts a sorted SNAP graph to an unsorted, undirected SNAP graph, with unique random edge weights. `snap-convert.cpp` converts from SNAP to adj, and `snap-revert.cpp` converts from adj to SNAP.
 
-The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp`, which sorts the input and output. Graphs outputted by this are saved as `*-mst.txt`.
+The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp`, which sorts the input and output. This uses Unix `sort`, so large graphs should be converted on machines with SSDs (or sufficient RAM to keep things in-memory). The script outputs `*-mst.txt`.
 
-Similarly, `convert-adj.sh` is a wrapper for `snap-convert.cpp`, which outputs the `*-adj.txt` graphs.
+Similarly, `convert-adj.sh` is a wrapper for `snap-convert.cpp`, which outputs `*-adj.txt`.
