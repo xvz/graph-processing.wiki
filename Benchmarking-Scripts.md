@@ -1,3 +1,5 @@
+<style>td:first-child { width: 100%; }</style>
+
 ## Basic Structure
 The folders are organized as follows:
 
@@ -17,7 +19,6 @@ The folders are organized as follows:
 
 ## Common Scripts
 The scripts in `*/benchmark/common` do the following...
-td:first-child { width: 100%; }
 
 | Files             | Description |
 |:------------------| :--------------------------------------------------------------------------------------------------------------------------- |
