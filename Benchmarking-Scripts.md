@@ -1,3 +1,17 @@
+### Contents
+- [Basic Structure](#basic-structure)
+- [Common Scripts](#common-scripts)
+- [Dataset Scripts](#dataset-scripts)
+- [Hadoop Scripts](#hadoop-scripts)
+- [System-specific Scripts](#system-specific-scripts)
+  * [Giraph](#giraph)
+  * [GPS](#gps)
+  * [GraphLab](#graphlab)
+  * [Mizan](#mizan)
+- [Log Files](#log-files)
+  * [mode](#mode)
+  * [Location and Parsing](#location-and-parsing)
+
 ## Basic Structure
 The `*/benchmark/ folder is organized as follows:
 
