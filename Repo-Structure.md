@@ -18,4 +18,4 @@ These folders contain *only* what we have modified. In other words, given a clea
 */results/
 ```
 
-These folders contain scripts used for [benchmarking](benchmarking-scripts) and [dataset conversion](dataset-formats), [managing EC2](ec2-scripts), and [parsing/plotting results](results-scripts) respectively.
+These folders contain scripts used for [benchmarking](benchmarking-scripts) and [dataset conversion](dataset-scripts), [managing EC2](ec2-scripts), and [parsing/plotting results](results-scripts) respectively.
