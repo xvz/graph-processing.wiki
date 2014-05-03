@@ -3,6 +3,10 @@ Our experiments were performed on us-west-2c, which is [US West (Oregon)](https:
 ### Contents
 * [Setting up boto](#setting-up-boto)
 * [Automated Setup](#automated-setup)
+  - [First Time Setup](#first-time-setup)
+  - [Creating a Cluster](#creating-a-cluster)
+  - [Starting, Stopping, Terminating](#starting-stopping-terminating)
+  - [Replacing Instances](#replacing-instances)
 * [Manual Setup](#manual-setup)
 
 ## Setting up boto
