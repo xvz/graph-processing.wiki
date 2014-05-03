@@ -4,7 +4,7 @@ The `*/benchmark/ folder is organized as follows:
 | Folder      | Description                                                              |
 |:------------|:-------------------------------------------------------------------------|
 | `common/`   | common scripts sourced by other benchmarking scripts                     | 
-| `datasets/` | `load-file.sh` and [format converters](dataset-formats#format-converters)| 
+| `datasets/` | `load-file.sh` and [format converters](dataset-scripts#format-converters)| 
 | `<system>/` | system-specific scripts (including Hadoop)                               | 
 | `parsers/`  | log checker and log parser                                               | 
 
@@ -22,55 +22,72 @@ The scripts in `*/benchmark/common` do the following:
 |:------------------| :--------------------------------------------------------------------------------------------------------------------------- |
 | `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances |
 | `bench-init.sh`   | starts a run by starting sar/free instances on all machines |
-| `cleanup-bench.sh`| terminates sar/free instances on all machines (intended to be used manually, in the event `bench-finish.sh` fails to run) |
-| `get-configs.sh`  | contains **configuration settings** for each of the systems: Giraph and GPS max JVM heap size, number of threads per worker, number of workers per machine, etc |
+| `cleanup-bench.sh`| terminates sar/free instances on all machines (intended to be used manually, in the event `bench-finish.sh` [fails to run](benchmarking-on-ec2#cleaning-up-sarfree) |
+| `get-configs.sh`  | contains **configuration settings** for each of the systems: Giraph and GPS max JVM heap size, number of threads per worker, number of workers per machine, etc. |
 | `get-dirs.sh`     | specifies directories/locations of system folders |
 | `ssh-check.sh`    | checks SSH connectability to worker machines |
 
-Note: paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`, so this does not solve system-specific clutter.
+
+Note: Paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`, so this does not solve system-specific clutter.
+
+
+## Dataset Scripts
+See [Dataset Scripts](dataset-scripts#format-converters).
 
 
 ## Hadoop Scripts
 Hadoop has two scripts:
 
-| File     | Description |
-|:---------|:------------|
-|`init.sh` | generates the required Hadoop config files (masters, slaves, core-site.xml, hdfs-site.xml, mapred-site.xml) and copies them to worker machines |
+| File                | Description |
+|:--------------------|:------------|
+| `init.sh`           | generates the required Hadoop config files (masters, slaves, core-site.xml, hdfs-site.xml, mapred-site.xml) and copies them to worker machines |
 | `restart-hadoop.sh` | restarts Hadoop; specifying 1 as an argument will make it wait until Hadoop is up (i.e., `hadoop dfsadmin -safemode wait`) |
+
 
 ## System-specific Scripts
 All systems (giraph, gps, graphlab, mizan) have:
 
-| File     | Description |
-|:---------|:-----|
-| `benchall.sh` | system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines) |
-| `<alg>.sh`    | algorithm-specific benching script (where `<alg>` is pagerank, sssp, wcc, mst, or dimest) |
+| File                    | Description |
+|:------------------------|:------------|
+| `benchall.sh`           | system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines) |
+| `<alg>.sh`              | algorithm-specific benching script (where `<alg>` is pagerank, sssp, wcc, mst, or dimest) |
 | `recompile-<system>.sh` | recompiles the system |
 
 Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for how a particular `<alg>.sh` script should be used (or try `./<alg>.sh` to get a usage message).
 
+**Note**: [Mizan's graph partitioner](#mizan) ("premizan") must be ran before running its `<alg>.sh`.
+
+***
 Each system also has its own additional scripts.
 
 Giraph:
-- `prtolfinder.sh` finds PageRank tolerance used for GraphLab |
-- `kill-java-job.sh` cleans up lingering Java instances on worker machines | 
+| File               | Description |
+|:-------------------|:------------|
+| `prtolfinder.sh`   | finds PageRank error tolerance used in GraphLab |
+| `kill-java-job.sh` | cleans up lingering Java instances on worker machines |
 
 GPS:
-| File | Description |
-|:---|:---|
-| `debug-site.sh` | starts GPS's debug monitoring site |
-| `disable-dimest-fix.sh` | disables a patch that fixes GPS to run with diameter estimation and recompiles (patch is disabled on the images by default) |
-| `enable-dimest-fix.sh` | enables the dimest patch and recompiles GPS |
-| `init.sh` | initializes GPS by creating `slaves` and uploading `machine.cfg` to HDFS |
-| `start-nodes.sh` | starts GPS master and workers (replaces GPS's `master-scripts/start_gps_nodes.sh`) |
-| `stop-nodes.sh` | stops GPS master and workers (replaces GPS's `master-scripts/stop_gps_nodes.sh`) | 
+
+| File                    | Description |
+|:------------------------|:------------|
+| `debug-site.sh`         | starts GPS's debug monitoring webpage (`http://<public-ip>:4444/debugmonitoring.html`) |
+| `disable-dimest-fix.sh` | disables a patch that fixes GPS to run with diameter estimation and recompiles (patch is disabled by default) |
+| `enable-dimest-fix.sh`  | enables the dimest patch and recompiles GPS |
+| `init.sh`               | initializes GPS by creating `slaves` and uploading `machine.cfg` to HDFS |
+| `start-nodes.sh`        | starts GPS master and workers (replaces GPS's `master-scripts/start_gps_nodes.sh`) |
+| `stop-nodes.sh`         | stops GPS master and workers (replaces GPS's `master-scripts/stop_gps_nodes.sh`) | 
+
 
 GraphLab:
-- `init.sh` initializes GraphLab by creating `machines` file
+| File      | Description |
+|:----------|:------------|
+| `init.sh` | initializes GraphLab by creating `machines` file |
 
 Mizan:
-- `init.sh` initializes Mizan by creating `machines` file
-- `premizan.sh` runs Mizan's separate prepartitioner (**MUST** be done before running any algorithms)
+| File          | Description |
+|:--------------|:------------|
+| `init.sh`     | initializes Mizan by creating `machines` file |
+| `premizan.sh` | runs Mizan's separate prepartitioner (**MUST** be done before running any algorithms) |
 
 
 ## Log Files
@@ -96,9 +113,8 @@ For GraphLab, 0 is synchronous, 1 is asynchronous.
 For Mizan, 0 is static, 1 is delayed, 2 is mixed (the latter two do not work). Additionally, for premizan, 1 is hash partitioning while 2 is range partitioning.
 
 ### Location and Parsing
-All log files are dumped into `~/benchmark/<system>/logs/`.
+All log files located in `~/benchmark/<system>/logs/`.
 
-Logs can be [parsed "interactively"](benchmarking-on-ec2#results-for-completed-runs) and [collectively batch parsed](plotting-results#parsing-the-logs) for raw data (used for plotting).
+Logs can be [parsed "interactively"](benchmarking-on-ec2#results-for-completed-runs) and [collectively for raw data](plotting-results#parsing-the-logs) (for plotting).
 
 Additionally, you can also [check for missing logs](benchmarking-on-ec2#log-checker) due to failed runs.
-
