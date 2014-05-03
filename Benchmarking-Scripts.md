@@ -10,7 +10,7 @@
   * [Location and Parsing](#location-and-parsing)
 
 ## Basic Structure
-The `*/benchmark/ folder is organized as follows:
+The `*/benchmark/` folder is organized as follows:
 
 | Folder      | Description                                                              |
 |:------------|:-------------------------------------------------------------------------|
