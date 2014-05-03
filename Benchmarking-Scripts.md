@@ -61,6 +61,7 @@ Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for h
 Each system also has its own additional scripts.
 
 Giraph:
+
 | File               | Description |
 |:-------------------|:------------|
 | `prtolfinder.sh`   | finds PageRank error tolerance used in GraphLab |
@@ -79,11 +80,13 @@ GPS:
 
 
 GraphLab:
+
 | File      | Description |
 |:----------|:------------|
 | `init.sh` | initializes GraphLab by creating `machines` file |
 
 Mizan:
+
 | File          | Description |
 |:--------------|:------------|
 | `init.sh`     | initializes Mizan by creating `machines` file |
