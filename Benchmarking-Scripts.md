@@ -4,10 +4,7 @@
 - [Dataset Scripts](#dataset-scripts)
 - [Hadoop Scripts](#hadoop-scripts)
 - [System-specific Scripts](#system-specific-scripts)
-  * [Giraph](#giraph)
-  * [GPS](#gps)
-  * [GraphLab](#graphlab)
-  * [Mizan](#mizan)
+  * [Giraph](#giraph), [GPS](#gps), [GraphLab](#graphlab), [Mizan](#mizan)
 - [Log Files](#log-files)
   * [mode](#mode)
   * [Location and Parsing](#location-and-parsing)
@@ -74,15 +71,13 @@ Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for h
 ***
 Each system also has its own additional scripts.
 
-Giraph:
-
+#### Giraph
 | File               | Description |
 |:-------------------|:------------|
 | `prtolfinder.sh`   | finds PageRank error tolerance used in GraphLab |
 | `kill-java-job.sh` | cleans up lingering Java instances on worker machines |
 
-GPS:
-
+#### GPS
 | File                    | Description |
 |:------------------------|:------------|
 | `debug-site.sh`         | starts GPS's debug monitoring webpage (`http://<public-ip>:4444/debugmonitoring.html`) |
@@ -92,15 +87,12 @@ GPS:
 | `start-nodes.sh`        | starts GPS master and workers (replaces GPS's `master-scripts/start_gps_nodes.sh`) |
 | `stop-nodes.sh`         | stops GPS master and workers (replaces GPS's `master-scripts/stop_gps_nodes.sh`) | 
 
-
-GraphLab:
-
+#### GraphLab
 | File      | Description |
 |:----------|:------------|
 | `init.sh` | initializes GraphLab by creating `machines` file |
 
-Mizan:<a name="mizan"></a>
-
+#### Mizan
 | File          | Description |
 |:--------------|:------------|
 | `init.sh`     | initializes Mizan by creating `machines` file |
