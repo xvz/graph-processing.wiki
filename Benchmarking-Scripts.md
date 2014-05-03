@@ -85,7 +85,7 @@ GraphLab:
 |:----------|:------------|
 | `init.sh` | initializes GraphLab by creating `machines` file |
 
-Mizan:
+Mizan:<a name="mizan"></a>
 
 | File          | Description |
 |:--------------|:------------|
