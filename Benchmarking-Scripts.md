@@ -17,10 +17,10 @@ The folders are organized as follows:
 
 ## Common Scripts
 The scripts in `*/benchmark/common` do the following...
-
+td:first-child { width: 100%; }
 
 | Files             | Description |
-| :---------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+|:------------------| :--------------------------------------------------------------------------------------------------------------------------- |
 | `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances |
 | `bench-init.sh`   | starts a run by starting sar/free instances on all machines |
 | `cleanup-bench.sh`| terminates sar/free instances on all machines (intended to be used manually, in the event `bench-finish.sh` fails to run) |
