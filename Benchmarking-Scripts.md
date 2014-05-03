@@ -21,5 +21,9 @@ For GraphLab, 0 is synchronous, 1 is asynchronous.
 For Mizan, 0 is static, 1 is delayed, 2 is mixed (the latter two do not work). Additionally, for premizan, 1 is hash partitioning while 2 is range partitioning.
 
 ### Location and Parsing
-All log files are dumped into `~/benchmark/<system>/logs/`. They can be [parsed "interactively"](benchmarking-on-ec2#results-for-completed-runs) and collectively [batch parsed](plotting-results#parsing-the-logs) for raw data.
+All log files are dumped into `~/benchmark/<system>/logs/`.
+
+Logs can be [parsed "interactively"](benchmarking-on-ec2#results-for-completed-runs) and collectively [batch parsed](plotting-results#parsing-the-logs) for raw data (used for plotting).
+
+Additionally, you can also [check for missing logs](benchmarking-on-ec2#general-issues) due to failed runs,
 
