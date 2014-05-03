@@ -15,7 +15,7 @@ To find instances in the [EC2 console](https://console.aws.amazon.com/ec2/v2/hom
 Alternatively, directly filter for them using "Search Instances".
 
 ## Manual Setup
-Here we detail how to manually obtain the results that are automated by the script. As well, `uw-ec2.py`'s options are highlighted in [...]s.
+Here we detail how to manually obtain the results that are automated by the script. As well, options for `uw-ec2.py` are highlighted in [...]s.
 
 ### Creating a Key Pair (`create-kp`)
 1. Go to the EC2 console and ensure that you are in [us-west-2](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2).
