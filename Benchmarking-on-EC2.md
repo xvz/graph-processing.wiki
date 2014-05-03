@@ -1,7 +1,14 @@
 ### Contents
 * [Running Benchmarks](#running-benchmarks)
+  - [Initialization](#initialization)
+  - [Recompiling Systems](#recompiling-systems-optional)
+  - [Running Experiments](#running-experiments)
 * [Monitoring Experiments](#monitoring-experiments)
+  - [Monitoring Giraph and GPS](#monitoring-giraph-and-gps)
+  - [Results for Completed Runs](#results-for-completed-runs)
 * [Dealing with Failures](#dealing-with-failures)
+  - [General Issues](#general-issues)
+  - [System-specific Issues](#system-specific-issues)
 * [Grabbing Results](#grabbing-results)
 
 ## Running Benchmarks
@@ -48,7 +55,7 @@ This recompiles the system and copies the necessary binaries to all slave/worker
 
 **Note 2**: Giraph's recompile script only recompiles giraph-examples. If you change anything in `~/giraph-1.0.0/giraph-core/`, modify `recompile-giraph.sh` to have `-pl giraph-core, giraph-examples` so that it is also recompiled.
 
-### Run the Experiments
+### Running Experiments
 To run all experiments, use
 ```
 ~/benchmark/bench-all.sh
@@ -87,11 +94,13 @@ All benchmarking scripts use `~/benchmark/common/bench-init.sh` before running a
 
 If a run on any system is cancelled manually (e.g., `Ctrl-c`), be sure to clean things up by running `~/benchmark/common/cleanup-bench.sh`.
 
-Alternatively, if you want to pull the workers' logs for that failed run, `cd` to the **correct system directory** and use
+Alternatively, if you want to pull the workers' logs for that failed run, `cd` to the **correct system directory** and use:
 ```
 ~/benchmark/bench-finish.sh <log-prefix>
 ```
-The `cd` part is important---`bench-finish.sh` is fragile! For example:
+The `cd` part is important---`bench-finish.sh` is fragile!
+
+For example:
 ```bash
 cd ~/benchmark/giraph/
 ../common/bench-finish.sh pagerank_orkut-adj.txt_16_20140101-123050
@@ -109,7 +118,8 @@ or
 
 For example, `./log-checker.sh ~/benchmark/giraph/logs/*_time.txt`.
 
-### Giraph
+### System-specific Issues
+#### Giraph
 If a run in Giraph is cancelled, run `~/benchmark/giraph/kill-java-job.sh` to clean up lingering Java instances on the workers (and the master).
 
 Note that this does not fail the pending job in the Hadoop web monitoring page. To clear it, use `hadoop job -kill <job-id>` (2 or 3 times). Alternatively, restart Hadooop altogether with `~/benchmark/hadoop/restart-hadoop.sh 1` (the `1` tells the script to wait until Hadoop is back up).
@@ -120,14 +130,14 @@ In the console, Giraph outputs "INFO mapred.JobClient: map x% reduce 0%". Here a
 - x% never reaches 100% or 99%: usually because the input dataset doesn't exist on HDFS
 - x% reaches 100% or 99% but starts *decreasing*: some machines have failed
 
-### GPS
+#### GPS
 If a run in GPS is cancelled, run `~/benchmark/gps/stop-nodes.sh` to clean up GPS tasks. Make sure to `sleep 60` (on 4-32 machines) or `sleep 80` (on 64-128 machines) before performing another run.
 
 GPS has a bad habit of hanging indefinitely on a failed job---the console will *not* show any warning signs. Be vigilant and monitor `http://<public-ip>:8888/workers.html` every now and then. One common failure is connections not being established with workers: this is indicated by "Latest Status Receive Time" and "Connection Establishment Time" being "null".
 
 Lastly, `*_time.txt` log files are created only after a run for GPS, so search for `*_0_mem.txt` with `log-checker.sh` when cleaning up bad log files.
 
-### Mizan and GraphLab
+#### Mizan and GraphLab
 Nothing needed! These systems clean up after themselves.
 
 ## Grabbing the Results
