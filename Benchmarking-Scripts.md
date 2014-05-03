@@ -1,34 +1,31 @@
 ## Basic Structure
-The folders are organized as follows:
+The `*/benchmark/ folder is organized as follows:
 
-| Folders                 | Description                                                              |
-|:------------------------|:-------------------------------------------------------------------------|
-| `*/benchmark/common/`   | shared scripts sourced by other benchmarking scripts                     | 
-| `*/benchmark/datasets/` | `load-file.sh` and [format converters](dataset-formats#format-converters)| 
-| `*/benchmark/<system>/` | system-specific scripts (including Hadoop)                               | 
-| `*/benchmark/parsers/`  | log checker and log parser                                               | 
+| Folder      | Description                                                              |
+|:------------|:-------------------------------------------------------------------------|
+| `common/`   | common scripts sourced by other benchmarking scripts                     | 
+| `datasets/` | `load-file.sh` and [format converters](dataset-formats#format-converters)| 
+| `<system>/` | system-specific scripts (including Hadoop)                               | 
+| `parsers/`  | log checker and log parser                                               | 
 
 
-| Files                      | Description
-|:---------------------------|:---------------------------------------------------------------------------|
-| `*/benchmark/init-all.sh`  | initializes slave/worker machines, HDFS, and calls each system's `init.sh` |
-| `*/benchmark/bench-all.sh` | runs each system's `benchall.sh` script                                    |
+| File           | Description                                                 |
+|:---------------|:------------------------------------------------------------|
+| `init-all.sh`  | initializes Hadoop, HDFS, and calls each system's `init.sh` |
+| `bench-all.sh` | runs each system's `benchall.sh` script                     |
 
 
 ## Common Scripts
-The scripts in `*/benchmark/common` do the following...
+The scripts in `*/benchmark/common` do the following:
 
-
-| Files             | Description |
+| File              | Description |
 |:------------------| :--------------------------------------------------------------------------------------------------------------------------- |
 | `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances |
 | `bench-init.sh`   | starts a run by starting sar/free instances on all machines |
 | `cleanup-bench.sh`| terminates sar/free instances on all machines (intended to be used manually, in the event `bench-finish.sh` fails to run) |
 | `get-configs.sh`  | contains **configuration settings** for each of the systems: Giraph and GPS max JVM heap size, number of threads per worker, number of workers per machine, etc |
 | `get-dirs.sh`     | specifies directories/locations of system folders |
-| `ssh-check.sh`    | checks connectability to worker machines |
-| `update-hosts.sh` | updates worker machines' hostnames and `/etc/hosts` files. Also updates master's `known_hosts` (TODO: remove?) |
-
+| `ssh-check.sh`    | checks SSH connectability to worker machines |
 
 Note: paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`, so this does not solve system-specific clutter.
 
@@ -36,21 +33,21 @@ Note: paths in `get-dirs.sh` are only used by the benchmarking scripts. Some sys
 ## Hadoop Scripts
 Hadoop has two scripts:
 
-- `init.sh` generates the required Hadoop config files (masters, slaves, core-site.xml, hdfs-site.xml, mapred-site.xml)
-- `restart-hadoop.sh` restarts Hadoop. Specifying 1 as an argument (`restart-hadoop.sh 1`) will cause it to wait until Hadoop is up (i.e., `hadoop dfsadmin -safemode wait`).
-
+| File     | Description |
+|:---------|:------------|
+|`init.sh` | generates the required Hadoop config files (masters, slaves, core-site.xml, hdfs-site.xml, mapred-site.xml) and copies them to worker machines |
+| `restart-hadoop.sh` | restarts Hadoop; specifying 1 as an argument will make it wait until Hadoop is up (i.e., `hadoop dfsadmin -safemode wait`) |
 
 ## System-specific Scripts
 All systems (giraph, gps, graphlab, mizan) have:
 
-| Files | Descriptions |
-|:---|:---|
+| File     | Description |
+|:---------|:-----|
 | `benchall.sh` | system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines) |
-| `<alg>.sh` | where `<alg>` is pagerank, sssp, wcc, mst, or dimest |
+| `<alg>.sh`    | algorithm-specific benching script (where `<alg>` is pagerank, sssp, wcc, mst, or dimest) |
 | `recompile-<system>.sh` | recompiles the system |
 
-Here, mst is DMST and dimest is diameter estimation. `<alg>.sh` runs a specific algorithm. Look in `benchall.sh` for how it should be used (or try `./<alg>.sh` to get a usage message).
-
+Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for how a particular `<alg>.sh` script should be used (or try `./<alg>.sh` to get a usage message).
 
 Each system also has its own additional scripts.
 
@@ -59,7 +56,7 @@ Giraph:
 - `kill-java-job.sh` cleans up lingering Java instances on worker machines | 
 
 GPS:
-| Files | Descriptions |
+| File | Description |
 |:---|:---|
 | `debug-site.sh` | starts GPS's debug monitoring site |
 | `disable-dimest-fix.sh` | disables a patch that fixes GPS to run with diameter estimation and recompiles (patch is disabled on the images by default) |
