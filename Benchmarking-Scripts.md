@@ -17,7 +17,8 @@ The folders are organized as follows:
 
 ## Common Scripts
 The scripts in `*/benchmark/common` do the following...
-<style>td:first-child { width: 100%; }</style>
+
+
 | Files             | Description |
 |:------------------| :--------------------------------------------------------------------------------------------------------------------------- |
 | `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances |
@@ -31,6 +32,7 @@ The scripts in `*/benchmark/common` do the following...
 
 Note: paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`, so this does not solve system-specific clutter.
 
+
 ## Hadoop Scripts
 Hadoop has two scripts:
 
@@ -40,11 +42,15 @@ Hadoop has two scripts:
 
 ## System-specific Scripts
 All systems (giraph, gps, graphlab, mizan) have:
-- `benchall.sh`, a system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines)
-- `<alg>.sh` for `<alg>` being pagerank, sssp, wcc, mst (DMST), or dimest (diameter estimation)
-- `recompile-<system>.sh` for recompiling the system
 
-In general, you can run `<alg>.sh` to get a usage message or look in `benchall.sh` to see how it should be used.
+| Files | Descriptions |
+|:---|:---|
+| `benchall.sh` | system-specific batch benching script (only for 4, 8, 16, 32, 64, 128 machines) |
+| `<alg>.sh` | where `<alg>` is pagerank, sssp, wcc, mst, or dimest (diameter estimation) |
+| `recompile-<system>.sh` | recompiles the system |
+
+`<alg>.sh` runs a specific algorithm. Look in `benchall.sh` for how it should be used (or try `./<alg>.sh` to get a usage message).
+
 
 Each system also has its own additional scripts.
 
