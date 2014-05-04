@@ -30,7 +30,7 @@ The systems can all be tested locally in a pseudo-distributed environment.
 
 6. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs.
 
-7. [Compile the systems](benchmarking-on-ec2#recompiling-systems-optional).
+7. Compile each system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
 
 ## Initialization
 1. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs.
