@@ -28,7 +28,7 @@ The systems can all be tested locally in a pseudo-distributed environment.
 
 5. Modify `*/benchmark/common/get-configs.sh` to correct JVM Xmx values, so that Giraph and GPS do not run out of memory.
 
-6. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs.
+6. Run `*/benchmark/local-init.sh`.
 
 7. Compile each system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
 
