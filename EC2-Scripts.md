@@ -41,7 +41,7 @@ We'll go over how to launch spot instances: on-demand differs by one check box (
 First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:) from the sidebar and click "Request Spot Instances".
 
 #### Master
-1. Select an AMI by searching for "uw-master" or by its AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
+1. Select an AMI by searching for "uw-master" or its AMI image ID (see `AMI_MASTER` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
 
   [!["Select AMI"](images/master1.png)](images/master1.png)
 
@@ -95,7 +95,7 @@ Now monitor the [EC2 Dashboard](https://console.aws.amazon.com/ec2/v2/home?regio
 #### Slaves
 Starting the slave instances is similar to starting the master.
 
-1. Select an AMI by searching for "uw-slave" or by its AMI image ID (see `AMI_SLAVE` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
+1. Select an AMI by searching for "uw-slave" or its AMI image ID (see `AMI_SLAVE` in [uw-ec2.py](../blob/master/ec2/uw-ec2.py)).
 
   [!["Select AMI"](images/slave1.png)](images/slave1.png)
 
