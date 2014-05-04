@@ -41,3 +41,5 @@ The systems can all be tested locally in a pseudo-distributed environment.
 Use the individual scripts in `*/benchmark/<system>/<alg>.sh` to run specific algorithms. Note that you must be in the same directory as the scripts. I.e., `cd */benchmark/<system>` before running `./<alg>.sh`.
 
 To parse the results, use `*/benchmark/parser/batch-parser.py <system> <time-log-files> --master`. For example, `./batch-parser.py 0 ../giraph/logs/*time.txt --master` to parse Giraph's logs.
+
+**Note**: "Total net I/O" reported by the logs and parser is useless for local testing, as all communication is via loopback and not Ethernet.
