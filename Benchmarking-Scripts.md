@@ -20,10 +20,11 @@ The `*/benchmark/` folder is organized as follows:
 | `parsers/`  | log checker and log parser                                               | 
 
 
-| File           | Description                                                 |
-|:---------------|:------------------------------------------------------------|
-| `init-all.sh`  | initializes Hadoop, HDFS, and calls each system's `init.sh` |
-| `bench-all.sh` | runs each system's `benchall.sh` script                     |
+| File            | Description                                                 |
+|:----------------|:------------------------------------------------------------|
+| `init-all.sh`   | initializes Hadoop, HDFS, and calls each system's `init.sh` |
+| `bench-all.sh`  | runs each system's `benchall.sh` script                     |
+| `local-init.sh` | initializes Hadoop, HDFS, and all systems for local testing |
 
 
 ## Common Scripts
@@ -39,7 +40,9 @@ The scripts in `*/benchmark/common` do the following:
 | `ssh-check.sh`    | checks SSH connectability to worker machines |
 
 
-Note: Paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`, so this does not solve system-specific clutter.
+For `get-config.sh`, if `GIRAPH_XMX` is updated, re-initialize and restart [Hadoop](#hadoop) to put those changes into effect (not needed if `*/benchmark/init-all.sh` or `*/benchmark/local-init.sh` is to be ran). If `MIZAN_WMP` is changed, be sure to re-run [Mizan's graph partitioner](#mizan).
+
+Note: Paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`.
 
 
 ## Dataset Scripts
@@ -64,7 +67,7 @@ All systems (giraph, gps, graphlab, mizan) have:
 | `<alg>.sh`              | algorithm-specific benching script (where `<alg>` is pagerank, sssp, wcc, mst, or dimest) |
 | `recompile-<system>.sh` | recompiles the system |
 
-Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for how a particular `<alg>.sh` script should be used (or try `./<alg>.sh` to get a usage message).
+Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for how a particular `<alg>.sh` script should be used (or try `./<alg>.sh` to get a usage message). In general, the scripts require at least `input-graph`, the name of the input file (e.g., `orkut-adj.txt`), and `machines`, the number of slave/worker machines.
 
 **Note**: [Mizan's graph partitioner](#mizan) ("premizan") must be ran before running its `<alg>.sh`.
 
