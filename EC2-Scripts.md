@@ -1,4 +1,13 @@
-The primary (and only) EC2 script is `*/ec2/uw-ec2.py`. Here we describe it more in-depth.
+The primary (and only) EC2 script is `*/ec2/uw-ec2.py`. Here we describe it in detail.
+
+### Contents
+- [Tagging Conventions](#tagging-conventions)
+  * [Searching for Instances](#searching-for-instances)
+  * [Manual Tagging](#manual-tagging)
+- [Manual Setup](manual-setup)
+  * [Creating a Key Pair](#creating-a-key-pair-create-kp)
+  * [Creating a Security Group](#creating-a-security-group-create-sg)
+  * [Creating a Cluster](#creating-a-cluster-launch)
 
 ## Tagging Conventions
 Upon `launch`, the script assigns the tags `cluster` and `master` to spot requests, instances, and EBS volumes. `cluster` is the cluster's name, while `master` is a boolean (`True` or `False`) indicating whether or not the resource is the master's.
@@ -13,6 +22,12 @@ To find instances in the [EC2 console](https://console.aws.amazon.com/ec2/v2/hom
 [!["Show Tags"](images/instances.png)](images/instances.png)
 
 Alternatively, directly filter for them using "Search Instances".
+
+### Manual Tagging
+If you ever need to tag an instance manually to follow the conventions, do so via [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:):
+
+[!["Assign Tags"](images/tags.png)](images/tags.png)
+
 
 ## Manual Setup
 Here we detail how to manually obtain the results that are automated by the script. As well, options for `uw-ec2.py` are highlighted in [...]s.
@@ -45,9 +60,9 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
   [!["Select AMI"](images/master1.png)](images/master1.png)
 
-  [`--master-ami` specifies the master's AMI image.]
+  [`--ami-master` specifies the master's AMI image.]
 
-2. Select "All generations" and choose m1.xlarge as an instance.
+2. Select "All generations" and choose m1.xlarge as the instance type.
 
   [!["Select Instance Type"](images/master2.png)](images/master2.png)
 
@@ -99,16 +114,16 @@ Starting the slave instances is similar to starting the master.
 
   [!["Select AMI"](images/slave1.png)](images/slave1.png)
 
-  [`--slave-ami` specifies the slave's AMI image.]
+  [`--ami-slave` specifies the slave's AMI image.]
 
 2. Same as the master.
 
-3. The options for the slave differ slightly:
+3. The options for the slaves differ slightly:
 
   [!["Configure Details"](images/slave3.png)](images/slave3.png)  
   - 1\. "Number of instances" is the number of slaves to launch.  
-  - 2\. Same as the master. Ensure that launch group matches the master's!
-  - 3\. Same as the master. Ensure availability zone matches the master's!
+  - 2\. Same as the master. Ensure that the launch group matches the master's!
+  - 3\. Same as the master. Ensure the availability zone matches the master's!
 
   [`-n` or `--num-slaves` specifies the number of slave machines.]
 
