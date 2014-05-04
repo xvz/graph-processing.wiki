@@ -42,4 +42,4 @@ Use the individual scripts in `*/benchmark/<system>/<alg>.sh` to run specific al
 
 To parse the results, use `*/benchmark/parser/batch-parser.py <system> <time-log-files> --master`. For example, `./batch-parser.py 0 ../giraph/logs/*time.txt --master` to parse Giraph's logs.
 
-**Note**: "Total net I/O" reported by the logs and parser is useless for local testing, as all communication is via loopback and not Ethernet.
+**Note**: "Total net I/O" reported by the parser is invalid for local testing, as all communication is via loopback and not Ethernet. However, the logs do track loopback I/O ("lo"), so look at that instead.
