@@ -95,7 +95,7 @@ Each system also has its own additional scripts.
 #### Mizan
 | File          | Description |
 |:--------------|:------------|
-| `init.sh`     | initializes Mizan by creating `machines` file |
+| `init.sh`     | initializes Mizan by creating `slaves` file |
 | `premizan.sh` | runs Mizan's separate prepartitioner (**MUST** be done before running any algorithms) |
 
 
