@@ -4,7 +4,7 @@ The primary (and only) EC2 script is `*/ec2/uw-ec2.py`. Here we describe it in d
 - [Tagging Conventions](#tagging-conventions)
   * [Searching for Instances](#searching-for-instances)
   * [Manual Tagging](#manual-tagging)
-- [Manual Setup](manual-setup)
+- [Manual Setup](#manual-setup)
   * [Creating a Key Pair](#creating-a-key-pair-create-kp)
   * [Creating a Security Group](#creating-a-security-group-create-sg)
   * [Creating a Cluster](#creating-a-cluster-launch)
