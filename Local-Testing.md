@@ -171,6 +171,8 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   cd ./graphlab-2a063b3829 && git reset --hard 2a063b3829
   ./configure
   ```
+  
+  **Note**: Ensure Mizan's `~/.bashrc` changes are applied before running `./configure`! Otherwise GraphLab will be compiled against the wrong MPI binaries.
 
   ***
 
