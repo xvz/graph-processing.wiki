@@ -31,12 +31,14 @@
   ```
   ~/benchmark/datasets/load-files.sh
   ```
+  (See also: [Datasets](dataset-scripts#datasets).)
 
   **Note 1**: We *strongly* recommend running this in a [screen](https://www.gnu.org/software/screen/) so that it continues even if the SSH connection is killed. Start or resume a screen using `screen -R` and detach from it using `Ctrl+a d`. If your screen is attached to another SSH session, detach it using `screen -d`.
 
   **Note 2**: EBS volumes suffer from a first read/write penalty, so it may be worthwhile to dump the larger datasets before loading them to HDFS: e.g., `cat ~/datasets/uk0705-adj.txt > /dev/null`. If `sudo iotop` reports reads of >50MB/s, then there's no need to do this.
 
   **Note 3**: This is intended for 4, 8, 16, 32, 64, or 128 slave/worker machines. For other cases, you will need to specify a `size` argument.
+
 
 ### Recompiling Systems (Optional)
 If the source code for any of the systems is changed on the master, recompile using:
