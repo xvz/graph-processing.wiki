@@ -74,7 +74,7 @@ We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) 
 
 If you obtain your own datasets, you'll want to do the following:
 
-1. For SNAP datasets, prune the first few lines and `\r`s:
+1. For SNAP datasets, prune the first few lines and (optionally) `\r`s:
 
   ```bash
   cat snap-graph.txt | tail -n +5 | tr -d '\r' > snap-cleaned.txt
