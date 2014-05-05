@@ -6,9 +6,154 @@
 The systems can all be tested locally in a pseudo-distributed environment.
 
 ## First Time Setup
-1. Grab the tar balls of each system's source code from ...?
+1. Choose a folder to work in. We'll call it `*/`.
 
-2. Check out this repo to the same directory and force an overwrite of untracked files:
+2. Setup up each system as follows...
+
+  #### Hadoop
+  1. Grab Hadoop 1.0.4 and untar the source:
+   
+    ```bash
+    cd */
+    wget https://archive.apache.org/dist/hadoop/core/hadoop-1.0.4/hadoop-1.0.4.tar.gz
+    tar -xf hadoop-1.0.4.tar.gz
+    ```
+   
+  2. Modify `*/hadoop-1.0.4/conf/hadoop-env.sh` and add:
+   
+    ```
+    export JAVA_HOME=*/jdk1.6.0_30/
+    export HADOOP_HOME_WARN_SUPPRESS="TRUE"
+    ```
+   
+   
+  #### Giraph
+  1. Grab Giraph 1.0.0 and untar the source:
+   
+    ```bash
+    cd */
+    wget http://apache.mirror.vexxhost.com/giraph/giraph-1.0.0/giraph-1.0.0.tar.gz
+    tar -xf giraph-1.0.0.tar.gz
+    ```
+   
+    **Note**: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
+   
+   
+  #### Mizan
+  1. Grab Mizan-0.1bu1 and untar the source:
+   
+    ```bash
+    cd */
+    wget https://mizan-graph-bsp.googlecode.com/files/Mizan-0.1bu1.tar.gz
+    tar -xf Mizan-0.1bu1.tar.gz
+    mv Mizan-0.1b Mizan-0.1bu1
+    ```
+   
+    **Note 1**: The folder should be `Mizan-0.1bu1` to ensure compatibility with the repo source code.
+   
+    **Note 2**: Also available [here](https://github.com/xvz/graph-processing/wiki/packages/Mizan-0.1bu1.tar.gz). (This does not contain the example web-Google graph, but has the correct folder name.)
+   
+  2. Grab Mizan's dependencies:
+   
+    ```bash
+    sudo aptitude install libboost-all-dev
+   
+    cd */
+    wget http://downloads.sourceforge.net/project/threadpool/threadpool/0.2.5%20%28Stable%29/threadpool-0_2_5-src.zip
+    unzip threadpool-0_2_5-src.zip
+    sudo mv ./threadpool-0_2_5-src/boost/* /usr/include/boost/
+    rm -rf ./threadpool-0_2_5-src
+   
+    cd */
+    wget https://github.com/xvz/graph-processing/wiki/packages/jdk-6u30-linux-x64.bin
+    chmod +x jdk-6u30-linux-x64.bin
+    ./jdk-6u30-linux-x64.bin
+   
+    cd */
+    wget http://www.mpich.org/static/downloads/3.0.2/mpich-3.0.2.tar.gz
+    tar -xf mpich-3.0.2.tar.gz
+    ```
+   
+    **Note 1**: JDK 6u30 can be obtained directly from Oracle, but you'll need to register an account.
+   
+    **Note 2**: threadpool and MPICH also available [here](https://github.com/xvz/graph-processing/wiki/packages/threadpool-0_2_5-src.tar.gz) and [here](https://github.com/xvz/graph-processing/wiki/packages/mpich-3.0.2.tar.gz).
+   
+  3. Compile MPICH:
+   
+    ```bash
+    cd */
+    mkdir mpich2
+    cd mpich-3.0.2/
+    ./configure --disable-fc --disable-f77 --prefix=*/mpich2    # note the absolute path!
+    make
+    make install    # installs to */mpich2/
+    ```
+   
+  4. Ensure that `which mpic++`, `which mpicc`, and `which mpirun` return binaries in `*/mpich2/bin/`.
+   
+  5. Add to your `~/.bashrc`:
+   
+    ```bash
+    # exports for Mizan
+    export MPI_HOME=*/mpich2
+    export JAVA_HOME=*/jdk1.6.0_30
+    export HADOOP_HOME=*/hadoop-1.0.4
+    export BOOST_ROOT=/usr/include/boost
+    export GIRAPH_HOME=*/giraph-1.0.0
+     
+    export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$HADOOP_HOME/c++/Linux-amd64-64/lib/:$BOOST_ROOT/lib
+    export CLASSPATH=$HADOOP_HOME/lib/commons-configuration-1.6.jar:$HADOOP_HOME/lib/commons-lang-2.4.jar:$HADOOP_HOME/lib/commons-logging-api-1.0.4.jar:$HADOOP_HOME/hadoop-core-1.0.4.jar:$HADOOP_HOME/conf
+    export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$MPI_HOME/bin:$PATH
+    ```
+   
+    Note again that `*/` must be an **absolute** path!
+   
+   
+  #### GPS Setup
+  1. Grab GPS rev 110 with Hadoop 1.0.4:
+   
+    ```bash
+    cd */
+    wget https://github.com/xvz/graph-processing/wiki/packages/gps-rev-110.tar.gz
+    tar -xf gps-rev-110.tar.gz
+    ```
+   
+    This includes only the changes needed to use Hadoop 1.0.4.
+    
+    Note: If you want to do this manually:
+      ```
+      cd */
+      svn checkout https://subversion.assembla.com/svn/phd-projects/gps/trunk/@110 ./gps-rev-110/
+      cp ./hadoop-1.0.4/hadoop-core-1.0.4.jar ./gps-rev-110/libs/
+      ```    
+      and then change all instances of `hadoop-core-0.20.203.0.jar` to `hadoop-core-1.0.4.jar` in:
+   
+      ```
+      ./gps-rev-110/local-master-scripts/make_gps_node_runner_jar.sh
+      ./gps-rev-110/local-master-scripts/manifest.txt
+      ./gps-rev-110/local-master-scripts/make_debug_monitoring_runner_jar.sh
+      ```
+   
+  2. Modify `*/gps-rev-110/conf/gps-env.sh` to contain:
+   
+    ```bash
+    GPS_LOG_DIRECTORY=*/var/tmp/
+    GPS_DIR=*/gps-rev-110/
+    ```
+   
+    Again, these must be **absolute** paths.
+   
+   
+  #### GraphLab
+  1. Grab GraphLab and configure:
+   
+    ```bash
+    git clone https://github.com/graphlab-code/graphlab.git ./graphlab-2a063b3829
+    cd ./graphlab-2a063b3829 && git reset --hard 2a063b3829
+    ./configure
+      ```
+
+3. Check out this repo to the same directory and force an overwrite of untracked files:
   ```bash
   git init
   git remote add origin http://git@github.com/xvz/graph-processing
@@ -22,7 +167,6 @@ The systems can all be tested locally in a pseudo-distributed environment.
     remote = origin
     merge = refs/heads/master
   ```
-3. Ensure your `~/.bashrc` contains:
 
 4. Modify `*/benchmark/common/get-dirs.sh` so that `DIR_PREFIX` contains the absolute path to `*/`. As an example, this may be `/home/young/cs848`.
 
@@ -30,7 +174,19 @@ The systems can all be tested locally in a pseudo-distributed environment.
 
 6. Run `*/benchmark/local-init.sh`.
 
-7. Compile each system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
+7. Perform a special first time compile for Giraph:
+  ```bash
+  cd */giraph-1.0.0/
+  mvn clean install -Phadoop_1.0 -DskipTests
+  ```
+  
+  If you want GPS's debug monitor, compile it with:  
+  ```
+  */gps-rev-110/local-master-scripts/make_debug_monitoring_runner_jar.sh
+  ```
+
+8. Compile the remaining system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
+
 
 ## Initialization
 1. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs.
