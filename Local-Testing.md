@@ -165,14 +165,17 @@ The systems can all be tested locally in a pseudo-distributed environment.
   ***
 
 3. Check out this repo to the same directory and force an overwrite of untracked files:
+
   ```bash
+  cd */
   git init
   git remote add origin http://git@github.com/xvz/graph-processing
   git fetch --all
   git reset --hard origin/master
   ```
 
-  Also, add to .git/config:
+  Also, add to `*/.git/config`:
+
   ```
   [branch "master"]
     remote = origin
