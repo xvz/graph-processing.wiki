@@ -169,11 +169,11 @@ The systems can all be tested locally in a pseudo-distributed environment.
   ```bash
   cd */
   git init
-  git remote add origin http://git@github.com/xvz/graph-processing
+  git remote add origin -t master http://git@github.com/xvz/graph-processing
   git fetch --all
   git reset --hard origin/master
   ```
-
+  <!--
   Also, add to `*/.git/config`:
 
   ```
@@ -181,6 +181,7 @@ The systems can all be tested locally in a pseudo-distributed environment.
     remote = origin
     merge = refs/heads/master
   ```
+  -->
 
 4. Modify `*/benchmark/common/get-dirs.sh` so that `DIR_PREFIX` contains the absolute path to `*/`. As an example, this may be `/home/young/cs848`.
 
