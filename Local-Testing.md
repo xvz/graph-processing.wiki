@@ -3,7 +3,7 @@
 <br/>
 <br/>
 <br/>
-The systems can all be tested locally in a pseudo-distributed environment.
+The systems can all be tested locally in a pseudo-distributed environment. Note that these instructions are for **Ubuntu 12.04**. Other versions of Ubuntu or Linux may or may not work!
 
 ## First Time Setup
 1. Choose a folder to work in. We'll call it `*/`.
