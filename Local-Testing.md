@@ -43,9 +43,9 @@ The systems can all be tested locally in a pseudo-distributed environment.
 
   2. Grab Maven 3 dependency:
 
-  ```bash
-  sudo aptitude install maven
-  ```
+    ```bash
+    sudo aptitude install maven
+    ```
 
   ===
    
