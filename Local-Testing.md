@@ -222,9 +222,9 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
 
 ## Initialization
-1. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs. (No need to do this if you just did [First Time Setup](#first-time-setup).
+1. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs. (No need to do this if you just did [First Time Setup](#first-time-setup).)
 
-2. Place datasets into `*/datasets/`. You can obtain them, e.g., from our [EC2 master image](ec2-scripts#master) (also see [Creating a Cluster](setting-up-ec2#creating-a-cluster)).
+2. Place datasets into `*/datasets/`. You can obtain them, e.g., from our [EC2 master image](ec2-scripts#master) (also see [Creating a Cluster](setting-up-ec2#creating-a-cluster) and [Datasets](dataset-scripts#datasets)).
 
 ## Running Tests
 Use the individual scripts in `*/benchmark/<system>/<alg>.sh` to run specific algorithms. Note that you must be in the same directory as the scripts. I.e., `cd */benchmark/<system>` before running `./<alg>.sh`.
