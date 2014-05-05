@@ -104,7 +104,7 @@ The systems can all be tested locally in a pseudo-distributed environment.
     cd */
     wget http://downloads.sourceforge.net/project/threadpool/threadpool/0.2.5%20%28Stable%29/threadpool-0_2_5-src.zip
     unzip threadpool-0_2_5-src.zip
-    sudo mv ./threadpool-0_2_5-src/boost/* /usr/include/boost/
+    sudo mv ./threadpool-0_2_5-src/threadpool/boost/* /usr/include/boost/
     rm -rf ./threadpool-0_2_5-src
    
     cd */
