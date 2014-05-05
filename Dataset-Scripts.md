@@ -48,7 +48,21 @@ The datasets in `~/datasets/` on the master machine are named as `graph.txt` for
 
 
 ## Format Converters
-`mst-convert.cpp` converts a sorted SNAP graph to an unsorted, undirected SNAP graph, with unique random edge weights. `snap-convert.cpp` converts from SNAP to adj, and `snap-revert.cpp` converts from adj to SNAP.
+To use the format converters...
+
+1. Compile them:
+  ```bash
+  cd */benchmark/datasets/
+  make
+  ```
+
+2. Use the `*.sh` scripts while in the `*/datasets/` folder. For example to get `orkut-adj.txt`,
+  ```
+  cd */datasets/
+  ../benchmark/datasets/convert-adj.sh orkut.txt 0
+  ```
+
+In more detail, `mst-convert.cpp` converts a sorted SNAP graph to an unsorted, undirected SNAP graph, with unique random edge weights. `snap-convert.cpp` converts from SNAP to adj, and `snap-revert.cpp` converts from adj to SNAP.
 
 The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp`, which sorts the input and output. This uses Unix `sort`, so large graphs should be converted on machines with SSDs (or sufficient RAM to keep things in-memory). The script outputs `*-mst.txt`.
 
