@@ -212,7 +212,8 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   
   If you want GPS's debug monitor, compile it with:  
   ```
-  */gps-rev-110/local-master-scripts/make_debug_monitoring_runner_jar.sh
+  cd */gps-rev-110/local-master-scripts/
+  ./make_debug_monitoring_runner_jar.sh
   ```
 
 9. Compile the remaining system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
