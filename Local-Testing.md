@@ -31,16 +31,22 @@ The systems can all be tested locally in a pseudo-distributed environment.
   ===
    
   #### Giraph
-  Grab Giraph 1.0.0 and untar the source:
+  1. Grab Giraph 1.0.0 and untar the source:
    
-  ```bash
-  cd */
-  wget http://apache.mirror.vexxhost.com/giraph/giraph-1.0.0/giraph-1.0.0.tar.gz
-  tar -xf giraph-1.0.0.tar.gz
-  ```
+    ```bash
+    cd */
+    wget http://apache.mirror.vexxhost.com/giraph/giraph-1.0.0/giraph-1.0.0.tar.gz
+    tar -xf giraph-1.0.0.tar.gz
+    ```
   
-  **Note**: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
-   
+    **Note**: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
+
+  2. Grab Maven 3 dependency:
+
+  ```bash
+  sudo aptitude install maven
+  ```
+
   ===
    
   #### GPS
