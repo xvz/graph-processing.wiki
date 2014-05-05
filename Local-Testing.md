@@ -201,6 +201,8 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 6. Modify `*/benchmark/common/get-configs.sh` to correct JVM Xmx values, so that Giraph and GPS do not run out of memory.
 
 7. Run `*/benchmark/local-init.sh`.
+  
+  Note: You can change the number of pseudo-machines to use by changing `LOCAL_MACHINES` in `local-init.sh`. Default is 1 slave.
 
 8. Perform a special first time compile for Giraph:
   ```bash
