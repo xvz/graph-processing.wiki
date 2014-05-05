@@ -73,3 +73,8 @@ java -cp *:./ it.unimi.dsi.webgraph.ArcListASCIIGraph law-graph output-name
 ```
 
 The output will be `output-name.graph.txt` in the adj format.
+
+On HDFS, all datasets should go into `./input`. I.e.,
+```
+hadoop dfs -put <graph-file> input/
+```
