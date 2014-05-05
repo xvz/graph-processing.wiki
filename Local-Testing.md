@@ -235,7 +235,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
 
 ## Initialization
-1. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs. (No need to do this if you just did [First Time Setup](#first-time-setup).)
+1. Run `*/benchmark/local-init.sh`. Note that this will **erase** HDFS and Hadoop logs. (No need to do this if you just did [First Time Setup](#first-time-setup).)
 
 2. Place datasets into `*/datasets/`. See [Datasets](dataset-scripts#datasets).
 
@@ -250,4 +250,4 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```
   For example, `./batch-parser.py 0 ../giraph/logs/*time.txt --master` to parse Giraph's logs.
 
-**Note**: "Total net I/O" reported by the parser is invalid for local testing, as all communication is via loopback and not Ethernet. The logs do track loopback I/O ("lo"), which may be of limited use.
+  **Note**: "Total net I/O" reported by the parser is invalid for local testing, as all communication is via loopback and not Ethernet. The logs do track loopback I/O ("lo"), which may be of limited use.
