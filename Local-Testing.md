@@ -170,7 +170,14 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
   ***
 
-3. Check out this repo to the same directory and force an overwrite of untracked files:
+3. Install SSH and generate a dummy key to enable SSHing to localhost:
+  ```bash
+  sudo aptitude install ssh
+  ssh-keygen -t dsa -P ""
+  cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
+  ```
+
+4. Check out this repo to the same directory and force an overwrite of untracked files:
 
   ```bash
   cd */
@@ -189,13 +196,13 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```
   -->
 
-4. Modify `*/benchmark/common/get-dirs.sh` so that `DIR_PREFIX` contains the absolute path to `*/`. As an example, this may be `/home/young/cs848`.
+5. Modify `*/benchmark/common/get-dirs.sh` so that `DIR_PREFIX` contains the absolute path to `*/`. As an example, this may be `/home/young/cs848`.
 
-5. Modify `*/benchmark/common/get-configs.sh` to correct JVM Xmx values, so that Giraph and GPS do not run out of memory.
+6. Modify `*/benchmark/common/get-configs.sh` to correct JVM Xmx values, so that Giraph and GPS do not run out of memory.
 
-6. Run `*/benchmark/local-init.sh`.
+7. Run `*/benchmark/local-init.sh`.
 
-7. Perform a special first time compile for Giraph:
+8. Perform a special first time compile for Giraph:
   ```bash
   cd */giraph-1.0.0/
   mvn clean install -Phadoop_1.0 -DskipTests
@@ -206,7 +213,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   */gps-rev-110/local-master-scripts/make_debug_monitoring_runner_jar.sh
   ```
 
-8. Compile the remaining system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
+9. Compile the remaining system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
 
 
 ## Initialization
