@@ -29,7 +29,9 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
     export JAVA_HOME=*/jdk1.6.0_30/
     export HADOOP_HOME_WARN_SUPPRESS="TRUE"
     ```
- 
+    
+    `*/` must be an **absolute** path.
+
   ===
    
   #### Giraph
