@@ -86,7 +86,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
     GPS_DIR=*/gps-rev-110/
     ```
    
-    Again, these must be **absolute** paths.
+    These must be **absolute** paths.
    
   ===
    
