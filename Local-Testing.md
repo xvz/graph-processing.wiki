@@ -206,10 +206,13 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   
   Note: You can change the number of pseudo-machines to use by changing `LOCAL_MACHINES` in `local-init.sh`. Default is 1 slave.
 
-8. Perform a special first time compile for Giraph:
+8. Perform a special first time compile for Giraph and Mizan:
   ```bash
   cd */giraph-1.0.0/
   mvn clean install -Phadoop_1.0 -DskipTests
+
+  cd */Mizan-0.1bu1/Release/
+  make clean && make all
   ```
   
   If you want GPS's debug monitor, compile it with:  
