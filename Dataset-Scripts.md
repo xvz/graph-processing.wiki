@@ -53,3 +53,23 @@ The datasets in `~/datasets/` on the master machine are named as `graph.txt` for
 The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp`, which sorts the input and output. This uses Unix `sort`, so large graphs should be converted on machines with SSDs (or sufficient RAM to keep things in-memory). The script outputs `*-mst.txt`.
 
 Similarly, `convert-adj.sh` is a wrapper for `snap-convert.cpp`, which outputs `*-adj.txt`.
+
+## Datasets
+We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) and [LAW](http://law.di.unimi.it/datasets.php). On the master EC2 image, the datasets are in `~/datasets/`.
+
+For SNAP datasets, you'll want to prune the first few lines and `\r`s:
+
+```bash
+cat snap-graph.txt | tail -n +5 | tr -d '\r' > snap-cleaned.txt
+```
+
+This will give a graph in the SNAP format. Convert it to adj, mst, or mst-adj as needed with the [format converters](#format-converters).
+
+For LAW datasets, you'll need to download [WebGraph](http://webgraph.di.unimi.it/#install) and decompress `law-graph.graph` using:
+
+```bash
+cd <webgraph-dir>
+java -cp *:./ it.unimi.dsi.webgraph.ArcListASCIIGraph law-graph output-name
+```
+
+The output will be `output-name.graph.txt` in the adj format.
