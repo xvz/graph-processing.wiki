@@ -110,7 +110,7 @@ The systems can all be tested locally in a pseudo-distributed environment.
     cd */
     wget https://github.com/xvz/graph-processing/wiki/packages/jdk-6u30-linux-x64.bin
     chmod +x jdk-6u30-linux-x64.bin
-    ./jdk-6u30-linux-x64.bin
+    ./jdk-6u30-linux-x64.bin     # installs to */jdk1.6.0_30/
    
     cd */
     wget http://www.mpich.org/static/downloads/3.0.2/mpich-3.0.2.tar.gz
