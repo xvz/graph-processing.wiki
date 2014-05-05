@@ -1,1 +1,1 @@
-todo
+Most of the system source code changes are simple modifications. An implementation of DMST for Giraph can be found [here](tree/master/giraph-1.0.0/giraph-examples/src/main/java/org/apache/giraph/examples) (`MinimumSpanningTree*.java`). A (not yet fully tested) implementation of DMST for Mizan can be found [here](tree/master/Mizan-0.1bu1/src/algorithms)
