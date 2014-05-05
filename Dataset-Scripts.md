@@ -1,8 +1,8 @@
-Aside from `load-files.sh`, which loads specific graphs from `~/datasets/` to HDFS, all the files in `*/benchmark/datasets/` convert datasets between different formats.
-
 ### Content
 - [Dataset Formats](#dataset-formats)
 - [Format Converters](#format-converters)
+
+Aside from `load-files.sh`, which loads specific graphs from `~/datasets/` to HDFS, all the files in `*/benchmark/datasets/` convert datasets between different formats.
 
 ## Dataset Formats
 The SNAP format is
