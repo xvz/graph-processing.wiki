@@ -132,9 +132,7 @@ The systems can all be tested locally in a pseudo-distributed environment.
     make install    # installs to */mpich2/
     ```
    
-  4. Ensure that `which mpic++`, `which mpicc`, and `which mpirun` return binaries in `*/mpich2/bin/`.
-   
-  5. Add to your `~/.bashrc`:
+  4. Add to your `~/.bashrc` (**replace** the `*/`s!!):
    
     ```bash
     # exports for Mizan
@@ -150,7 +148,9 @@ The systems can all be tested locally in a pseudo-distributed environment.
     ```
    
     Note again that `*/` must be an **absolute** path!
-   
+     
+  5. Close and re-open your terminals. Ensure that `which mpic++ mpicc mpirun` all return binaries in `*/mpich2/bin/`.
+
   ===
    
   #### GraphLab
