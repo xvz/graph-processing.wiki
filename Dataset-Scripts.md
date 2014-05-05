@@ -83,10 +83,10 @@ For LAW datasets, you'll need to download [WebGraph](http://webgraph.di.unimi.it
 
 ```bash
 cd <webgraph-dir>
-java -cp *:./ it.unimi.dsi.webgraph.ArcListASCIIGraph law-graph output-name
+java -cp *:./ it.unimi.dsi.webgraph.ArcListASCIIGraph law-graph output-graph.txt
 ```
 
-The output will be `output-name.graph.txt` in the adj format.
+The output will be `ouput-graph.txt` in the SNAP format. Again, convert as needed.
 
 On HDFS, all datasets should go into `./input`. I.e.,
 ```
