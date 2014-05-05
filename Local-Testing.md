@@ -28,15 +28,15 @@ The systems can all be tested locally in a pseudo-distributed environment.
    
    
   #### Giraph
-  1. Grab Giraph 1.0.0 and untar the source:
+  Grab Giraph 1.0.0 and untar the source:
    
-    ```bash
-    cd */
-    wget http://apache.mirror.vexxhost.com/giraph/giraph-1.0.0/giraph-1.0.0.tar.gz
-    tar -xf giraph-1.0.0.tar.gz
-    ```
+  ```bash
+  cd */
+  wget http://apache.mirror.vexxhost.com/giraph/giraph-1.0.0/giraph-1.0.0.tar.gz
+  tar -xf giraph-1.0.0.tar.gz
+  ```
    
-    **Note**: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
+  **Note**: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
    
    
   #### Mizan
@@ -145,13 +145,14 @@ The systems can all be tested locally in a pseudo-distributed environment.
    
    
   #### GraphLab
-  1. Grab GraphLab and configure:
+  Grab GraphLab and configure:
    
-    ```bash
-    git clone https://github.com/graphlab-code/graphlab.git ./graphlab-2a063b3829
-    cd ./graphlab-2a063b3829 && git reset --hard 2a063b3829
-    ./configure
-      ```
+  ```bash
+  git clone https://github.com/graphlab-code/graphlab.git ./graphlab-2a063b3829
+  cd ./graphlab-2a063b3829 && git reset --hard 2a063b3829
+  ./configure
+  ```
+
 
 3. Check out this repo to the same directory and force an overwrite of untracked files:
   ```bash
