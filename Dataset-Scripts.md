@@ -72,24 +72,27 @@ Similarly, `convert-adj.sh` is a wrapper for `snap-convert.cpp`, which outputs `
 ## Datasets
 We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) and [LAW](http://law.di.unimi.it/datasets.php). On the [master EC2 image](ec2-scripts#master), the datasets are in `~/datasets/`.
 
-For SNAP datasets, you'll want to prune the first few lines and `\r`s:
+If you obtain your own datasets, you'll want to do the following:
 
-```bash
-cat snap-graph.txt | tail -n +5 | tr -d '\r' > snap-cleaned.txt
-```
+1. For SNAP datasets, prune the first few lines and `\r`s:
 
-This will give a graph in the SNAP format. Convert it to adj, mst, or mst-adj as needed with the [format converters](#format-converters).
+  ```bash
+  cat snap-graph.txt | tail -n +5 | tr -d '\r' > snap-cleaned.txt
+  ```
 
-For LAW datasets, you'll need to download [WebGraph](http://webgraph.di.unimi.it/#install) and decompress `law-graph.graph` using:
+  This will give a graph in the SNAP format. Convert it to adj, mst, or mst-adj as needed with the [format converters](#format-converters).
 
-```bash
-cd <webgraph-dir>
-java -cp *:./ it.unimi.dsi.webgraph.ArcListASCIIGraph law-graph output-graph.txt
-```
+2. For LAW datasets, you'll need to download [WebGraph](http://webgraph.di.unimi.it/#install) and decompress `law-graph.graph` using:
 
-The output will be `ouput-graph.txt` in the SNAP format. Again, convert as needed.
+  ```bash
+  cd <webgraph-dir>
+  java -cp *:./ it.unimi.dsi.webgraph.ArcListASCIIGraph law-graph output-graph.txt
+  ```
 
-On HDFS, all datasets should go into `./input`. I.e.,
-```
-hadoop dfs -put <graph-file> input/
-```
+  The output will be `ouput-graph.txt` in the SNAP format. Again, convert as needed.
+
+3. On HDFS, all datasets should go into `./input`. I.e.,
+
+  ```
+  hadoop dfs -put <graph-file> input/
+  ```
