@@ -1,9 +1,11 @@
-**Under construction...**
+### Content
+- [First Time Setup](#first-time-setup)
+  * [Hadoop](#hadoop), [Giraph](#giraph), [GPS](#gps), [Mizan](#mizan), [GraphLab](#graphlab)
+- [Initialization](#initialization)
+- [Running Tests](#running-tests)
 
-<br/>
-<br/>
-<br/>
 The systems can all be tested locally in a pseudo-distributed environment. Note that these instructions are for **Ubuntu 12.04**. Other versions of Ubuntu or Linux may or may not work!
+
 
 ## First Time Setup
 1. Choose a folder to work in. We'll call it `*/`.
@@ -211,18 +213,18 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```
   
   If you want GPS's debug monitor, compile it with:  
-  ```
+  ```bash
   cd */gps-rev-110/local-master-scripts/
   ./make_debug_monitoring_runner_jar.sh
   ```
 
-9. Compile the remaining system using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
+9. Compile the remaining systems using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
 
 
 ## Initialization
-1. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs.
+1. Run `*/benchmark/local-init.sh`. Note that this will wipe HDFS and Hadoop logs. (No need to do this if you just did [First Time Setup](#first-time-setup).
 
-2. Upload datasets...
+2. Place datasets into `*/datasets/`. You can obtain them, e.g., from our [EC2 master image](ec2-scripts#master) (also see [Creating a Cluster](setting-up-ec2#creating-a-cluster)).
 
 ## Running Tests
 Use the individual scripts in `*/benchmark/<system>/<alg>.sh` to run specific algorithms. Note that you must be in the same directory as the scripts. I.e., `cd */benchmark/<system>` before running `./<alg>.sh`.
