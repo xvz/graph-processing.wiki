@@ -174,8 +174,9 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
   ***
 
-3. Install SSH and generate a dummy key to enable SSHing to localhost:
+3. Install sysstat (for `sar`), SSH, and generate a dummy key to enable SSHing to localhost:
   ```bash
+  sudo aptitude install sysstat
   sudo aptitude install ssh
   ssh-keygen -t dsa -P ""
   cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
