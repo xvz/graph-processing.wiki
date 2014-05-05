@@ -198,9 +198,16 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```
   -->
 
-5. Modify `*/benchmark/common/get-dirs.sh` so that `DIR_PREFIX` contains the absolute path to `*/`. As an example, this may be `/home/young/cs848`.
+5. Modify `*/benchmark/common/get-dirs.sh` so `DIR_PREFIX` contains the absolute path to `*/`. (E.g., this may be `/home/young/cs848`). Modify `*/benchmark/common/get-configs.sh` to correct JVM Xmx values, so that Giraph and GPS do not run out of memory.
 
-6. Modify `*/benchmark/common/get-configs.sh` to correct JVM Xmx values, so that Giraph and GPS do not run out of memory.
+6. Create the log directories:
+  ```bash
+  cd */
+  mkdir -p ./benchmark/giraph/logs
+  mkdir -p ./benchmark/gps/logs
+  mkdir -p ./benchmark/graphlab/logs
+  mkdir -p ./benchmark/mizan/logs
+  ```
 
 7. Run `*/benchmark/local-init.sh`.
   
