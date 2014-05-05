@@ -1,5 +1,3 @@
-The primary (and only) EC2 script is `*/ec2/uw-ec2.py`. Here we describe it in detail.
-
 ### Contents
 - [Tagging Conventions](#tagging-conventions)
   * [Searching for Instances](#searching-for-instances)
@@ -8,6 +6,9 @@ The primary (and only) EC2 script is `*/ec2/uw-ec2.py`. Here we describe it in d
   * [Creating a Key Pair](#creating-a-key-pair-create-kp)
   * [Creating a Security Group](#creating-a-security-group-create-sg)
   * [Creating a Cluster](#creating-a-cluster-launch)
+
+The primary (and only) EC2 script is `*/ec2/uw-ec2.py`. Here we describe it in some detail.
+
 
 ## Tagging Conventions
 Upon `launch`, the script assigns the tags `cluster` and `master` to spot requests, instances, and EBS volumes. `cluster` is the cluster's name, while `master` is a boolean (`True` or `False`) indicating whether or not the resource is the master's.
