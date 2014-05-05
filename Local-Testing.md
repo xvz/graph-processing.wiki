@@ -10,6 +10,8 @@ The systems can all be tested locally in a pseudo-distributed environment.
 
 2. Setup up each system as follows...
 
+  ***
+
   #### Hadoop
   1. Grab Hadoop 1.0.4 and untar the source:
    
@@ -25,7 +27,8 @@ The systems can all be tested locally in a pseudo-distributed environment.
     export JAVA_HOME=*/jdk1.6.0_30/
     export HADOOP_HOME_WARN_SUPPRESS="TRUE"
     ```
-   
+ 
+  ===
    
   #### Giraph
   Grab Giraph 1.0.0 and untar the source:
@@ -35,9 +38,46 @@ The systems can all be tested locally in a pseudo-distributed environment.
   wget http://apache.mirror.vexxhost.com/giraph/giraph-1.0.0/giraph-1.0.0.tar.gz
   tar -xf giraph-1.0.0.tar.gz
   ```
-   
+  
   **Note**: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
    
+  ===
+   
+  #### GPS
+  1. Grab GPS rev 110 with Hadoop 1.0.4:
+   
+    ```bash
+    cd */
+    wget https://github.com/xvz/graph-processing/wiki/packages/gps-rev-110.tar.gz
+    tar -xf gps-rev-110.tar.gz
+    ```
+   
+    This includes only the changes needed to use Hadoop 1.0.4.
+    
+    Note: If you want to do this manually:
+      ```
+      cd */
+      svn checkout https://subversion.assembla.com/svn/phd-projects/gps/trunk/@110 ./gps-rev-110/
+      cp ./hadoop-1.0.4/hadoop-core-1.0.4.jar ./gps-rev-110/libs/
+      ```    
+      and then change all instances of `hadoop-core-0.20.203.0.jar` to `hadoop-core-1.0.4.jar` in:
+   
+      ```
+      ./gps-rev-110/local-master-scripts/make_gps_node_runner_jar.sh
+      ./gps-rev-110/local-master-scripts/manifest.txt
+      ./gps-rev-110/local-master-scripts/make_debug_monitoring_runner_jar.sh
+      ```
+   
+  2. Modify `*/gps-rev-110/conf/gps-env.sh` to contain:
+   
+    ```bash
+    GPS_LOG_DIRECTORY=*/var/tmp/
+    GPS_DIR=*/gps-rev-110/
+    ```
+   
+    Again, these must be **absolute** paths.
+   
+  ===
    
   #### Mizan
   1. Grab Mizan-0.1bu1 and untar the source:
@@ -108,51 +148,18 @@ The systems can all be tested locally in a pseudo-distributed environment.
    
     Note again that `*/` must be an **absolute** path!
    
-   
-  #### GPS Setup
-  1. Grab GPS rev 110 with Hadoop 1.0.4:
-   
-    ```bash
-    cd */
-    wget https://github.com/xvz/graph-processing/wiki/packages/gps-rev-110.tar.gz
-    tar -xf gps-rev-110.tar.gz
-    ```
-   
-    This includes only the changes needed to use Hadoop 1.0.4.
-    
-    Note: If you want to do this manually:
-      ```
-      cd */
-      svn checkout https://subversion.assembla.com/svn/phd-projects/gps/trunk/@110 ./gps-rev-110/
-      cp ./hadoop-1.0.4/hadoop-core-1.0.4.jar ./gps-rev-110/libs/
-      ```    
-      and then change all instances of `hadoop-core-0.20.203.0.jar` to `hadoop-core-1.0.4.jar` in:
-   
-      ```
-      ./gps-rev-110/local-master-scripts/make_gps_node_runner_jar.sh
-      ./gps-rev-110/local-master-scripts/manifest.txt
-      ./gps-rev-110/local-master-scripts/make_debug_monitoring_runner_jar.sh
-      ```
-   
-  2. Modify `*/gps-rev-110/conf/gps-env.sh` to contain:
-   
-    ```bash
-    GPS_LOG_DIRECTORY=*/var/tmp/
-    GPS_DIR=*/gps-rev-110/
-    ```
-   
-    Again, these must be **absolute** paths.
-   
+  ===
    
   #### GraphLab
   Grab GraphLab and configure:
-   
+  
   ```bash
   git clone https://github.com/graphlab-code/graphlab.git ./graphlab-2a063b3829
   cd ./graphlab-2a063b3829 && git reset --hard 2a063b3829
   ./configure
   ```
 
+  ***
 
 3. Check out this repo to the same directory and force an overwrite of untracked files:
   ```bash
