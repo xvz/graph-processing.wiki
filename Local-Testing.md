@@ -54,6 +54,7 @@ The systems can all be tested locally in a pseudo-distributed environment.
    
     This includes only the changes needed to use Hadoop 1.0.4.
     
+    ---
     *Note*: If you want to do this manually:
     ```
     cd */
@@ -68,7 +69,8 @@ The systems can all be tested locally in a pseudo-distributed environment.
     ./gps-rev-110/local-master-scripts/manifest.txt
     ./gps-rev-110/local-master-scripts/make_debug_monitoring_runner_jar.sh
     ```
-   
+    ---
+
   2. Modify `*/gps-rev-110/conf/gps-env.sh` to contain:
    
     ```bash
