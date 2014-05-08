@@ -56,7 +56,7 @@ If this is your first time setting up EC2, you'll need to create a key pair and 
 `create-sg` creates a security group named `uwbench`, containing the required connection rules.
 
 ### Creating a Cluster
-Launch, initialize and connect to a cluster by using:
+Launch, initialize, and connect to a cluster by using:
 ```
 */ec2/uw-ec2.py launch
 */ec2/uw-ec2.py init
@@ -95,7 +95,7 @@ To terminate (kill) a cluster, use:
 This deletes all instances and their EBS storage volumes! (See also: [Terminating EC2](terminating-ec2))
 
 ### Replacing Instances
-Sometimes some of the slave instances of a cluster will act up. You can terminate them manually by filtering for their name via [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:) in the EC2 console. Then, launch replacements using:
+Sometimes some of the slave instances of a cluster will act up. You can terminate them manually by [filtering for their name](ec2-scripts#searching-for-instances) via [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:) in the EC2 console. Then, launch replacements using:
 ```
 */ec2/uw-ec2.py <options> launch
 */ec2/uw-ec2.py -n <num-slaves> init
