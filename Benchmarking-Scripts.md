@@ -16,7 +16,7 @@ The `*/benchmark/` folder is organized as follows:
 | `common/`   | common scripts sourced by other benchmarking scripts                     | 
 | `datasets/` | `load-file.sh` and [format converters](dataset-scripts#format-converters)| 
 | `<system>/` | system-specific scripts (including Hadoop)                               | 
-| `parsers/`  | log checker and log parser                                               | 
+| `parsers/`  | [log checker](benchmarking-on-ec2#cleaning-up-logs) and [log parser](benchmarking-on-ec2#results-for-completed-runs) |
 
 
 | File            | Description                                                 |
@@ -124,7 +124,7 @@ When `statistic` is time, there is no `machine-id`. For all the other statistics
 - For Mizan, 0 is static, 1 is delayed, 2 is mixed (the latter two do not work). Additionally, for premizan, 1 is hash partitioning while 2 is range partitioning.
 
 ### Location and Parsing
-All log files located in `~/benchmark/<system>/logs/`.
+All log files located in `*/benchmark/<system>/logs/`.
 
 Logs can be [parsed "interactively"](benchmarking-on-ec2#results-for-completed-runs) and [collectively for raw data](plotting-results#parsing-logs) (for plotting).
 
