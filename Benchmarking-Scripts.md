@@ -40,7 +40,7 @@ The scripts in `*/benchmark/common` do the following:
 | `ssh-check.sh`    | checks SSH connectability to worker machines |
 
 
-For `get-config.sh`, if `GIRAPH_XMX` is updated, re-initialize and restart [Hadoop](#hadoop) to put those changes into effect (not needed if `*/benchmark/init-all.sh` or `*/benchmark/local-init.sh` is to be ran). If `MIZAN_WMP` is changed, be sure to re-run [Mizan's graph partitioner](#mizan).
+For `get-config.sh`, if `GIRAPH_XMX` is updated, re-initialize and restart [Hadoop](#hadoop-scripts) to put those changes into effect (not needed if `*/benchmark/init-all.sh` or `*/benchmark/local-init.sh` is to be ran). If `MIZAN_WMP` is changed, be sure to re-run [Mizan's graph partitioner](#mizan).
 
 Note: Paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`.
 
@@ -55,7 +55,7 @@ Hadoop has two scripts:
 | File                | Description |
 |:--------------------|:------------|
 | `init.sh`           | generates the required Hadoop config files (masters, slaves, core-site.xml, hdfs-site.xml, mapred-site.xml) and copies them to worker machines |
-| `restart-hadoop.sh` | restarts Hadoop; specifying 1 as an argument will make it wait until Hadoop is up (i.e., `hadoop dfsadmin -safemode wait`) |
+| `restart-hadoop.sh` | restarts Hadoop; specifying 1 as an argument will make it wait until HDFS is up (i.e., `hadoop dfsadmin -safemode wait`) |
 
 
 ## System-specific Scripts
