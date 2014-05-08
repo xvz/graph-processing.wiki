@@ -155,6 +155,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   #### GraphLab
   Grab GraphLab and configure:
   ```bash
+  cd */
   git clone https://github.com/graphlab-code/graphlab.git ./graphlab-2a063b3829
   cd ./graphlab-2a063b3829 && git reset --hard 2a063b3829
   ./configure
