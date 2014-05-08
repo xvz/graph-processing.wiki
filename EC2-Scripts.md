@@ -106,7 +106,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
   [`-k` or `--key-pair` specifies the key-pair to associate instances with.]
 
-Now monitor the [EC2 Dashboard](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2), [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:).) to wait for the spot requests to be granted and the instances to start.
+Now monitor the [EC2 Dashboard](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2), [Instances](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#Instances:), or filter for "Open" requests in [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#SpotInstances:). to wait for the spot requests to be granted and the instances to start.
 
 #### Slaves
 Starting the slave instances is similar to starting the master.
