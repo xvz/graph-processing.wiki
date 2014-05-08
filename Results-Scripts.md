@@ -4,8 +4,8 @@ All results-related scripts are in `*/results/plot/`. `*/results/<system>/<num-s
 | File                | Description |
 |:--------------------|:------------|
 | `all-plots.pdf`     | PDF of all plots from [our experiments](data-and-paper) |
-| `all-plots.tex`     | LaTeX file that generates above PDF |
-| `constants.py`      | Contains constants included by `*.py` scripts |
+| `all-plots.tex`     | LaTeX file that generates the above PDF |
+| `constants.py`      | Contains constants included by the `*.py` scripts |
 | `data_*.py`         | Raw data parsed from our experiments |
 | `gen-all.sh`        | Wrapper for `gen-data.py`, produces all `data_*.py` |
 | `gen-data.py`       | Parses log files for a particular statistic |
