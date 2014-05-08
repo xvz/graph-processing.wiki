@@ -120,7 +120,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
     **Note 1**: JDK 6u30 can be obtained directly from Oracle, but you'll need to register an account.
 
-    **Note 2**: threadpool and MPICH also available [here](https://github.com/xvz/graph-processing/wiki/packages/threadpool-0_2_5-src.tar.gz) and [here](https://github.com/xvz/graph-processing/wiki/packages/mpich-3.0.2.tar.gz).
+    **Note 2**: threadpool and MPICH also available [here](https://github.com/xvz/graph-processing/wiki/packages/threadpool-0_2_5-src.zip) and [here](https://github.com/xvz/graph-processing/wiki/packages/mpich-3.0.2.tar.gz).
 
   3. Compile MPICH:
     ```bash
