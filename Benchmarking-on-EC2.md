@@ -76,9 +76,9 @@ The GPS web interface is at `http://<public-ip>:8888/monitoring.html`.
 ### Results for Completed Runs
 To quickly look at the time, memory, and network stats for completed runs, use:
 ```
-~/benchmark/parsers/batch-parser.py <time-log-files>
+~/benchmark/parsers/batch-parser.py <system> <time-log-files>
 ```
-For example, `./batch-parser.py ~/benchmark/giraph/logs/wcc*time.txt` parses logs for all completed runs on Giraph with WCC.
+For example, `./batch-parser.py 0 ~/benchmark/giraph/logs/wcc*time.txt` parses logs for all completed runs on Giraph with WCC. Use `--help` to see the options.
 
 For the naming convention of the log files, see [Log Files](benchmarking-scripts#log-files).
 
