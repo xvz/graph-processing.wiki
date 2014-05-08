@@ -61,7 +61,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
     ---
     *Note*: If you want to do this manually:
-    ```
+    ```bash
     cd */
     svn checkout https://subversion.assembla.com/svn/phd-projects/gps/trunk/@110 ./gps-rev-110/
     cp ./hadoop-1.0.4/hadoop-core-1.0.4.jar ./gps-rev-110/libs/
