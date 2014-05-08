@@ -177,7 +177,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```bash
   cd */
   git init
-  git remote add origin -t master http://git@github.com/xvz/graph-processing
+  git remote add origin -t master https://github.com/xvz/graph-processing.git
   git fetch --all
   git reset --hard origin/master
   ```
