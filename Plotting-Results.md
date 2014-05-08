@@ -4,7 +4,7 @@
 - [Plotting Data](#plotting-data)
 
 ## Prerequisites
-The parser requires [numpy](http://www.numpy.org/), while the plot scripts require numpy and [matplotlib](http://matplotlib.org/). Instructions for installing these can be found online, but here's one way to install it for Ubuntu 12.04:
+The parser requires [numpy](http://www.numpy.org/) and [joblib](https://pythonhosted.org/joblib/), while the plot scripts require numpy and [matplotlib](http://matplotlib.org/). Instructions for installing these can be found online, but here's one way to install it for Ubuntu 12.04:
 
 1. Ensure Python is at least 2.7 and [pip](http://www.pip-installer.org/en/latest/installing.html) is installed.
 
@@ -13,7 +13,7 @@ The parser requires [numpy](http://www.numpy.org/), while the plot scripts requi
    sudo aptitude install libfreetype6-dev libpng12-dev gfortran
    sudo pip install virtualenv
    sudo pip install ipython
-   sudo pip install numpy matplotlib
+   sudo pip install joblib numpy matplotlib
    ```
 
 3. You may also need to perform `sudo easy_install -U distribute`.
