@@ -82,7 +82,7 @@ If you obtain your own datasets, you'll want to do the following:
 
   This will give a graph in the SNAP format. Convert it to adj, mst, or mst-adj as needed with the [format converters](#format-converters).
 
-2. For LAW datasets, you'll need to download [WebGraph](http://webgraph.di.unimi.it/#install) and decompress `law-graph.graph` using:
+2. For LAW datasets, you'll need to download [WebGraph](http://webgraph.di.unimi.it/#install) (or [here](http://search.maven.org/remotecontent?filepath=it/unimi/dsi/webgraph/3.4.0/webgraph-3.4.0.jar) and [here](http://webgraph.di.unimi.it/webgraph-deps.tar.gz))and decompress `law-graph.graph` using:
 
   ```bash
   cd <webgraph-dir>
