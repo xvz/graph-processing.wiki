@@ -53,7 +53,7 @@ If this is your first time setting up EC2, you'll need to create a key pair and 
 
 `create-kp` creates a key pair named `uwbench` and saves the private key as `*/ec2/uwbench.pem`. You'll need this for SSHing to the instances.
 
-`create-sg` creates a security group named `uw-bench`, containing the required connection rules.
+`create-sg` creates a security group named `uwbench`, containing the required connection rules.
 
 ### Creating a Cluster
 Launch, initialize and connect to a cluster by using:
