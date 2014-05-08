@@ -67,7 +67,7 @@ All systems (giraph, gps, graphlab, mizan) have:
 | `<alg>.sh`              | algorithm-specific benching script (where `<alg>` is pagerank, sssp, wcc, mst, or dimest) |
 | `recompile-<system>.sh` | recompiles the system |
 
-Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for how a particular `<alg>.sh` script should be used (or try `./<alg>.sh` to get a usage message). In general, the scripts require at least `input-graph`, the name of the input file (e.g., `orkut-adj.txt`), and `machines`, the number of slave/worker machines.
+Here, mst is DMST and dimest is diameter estimation. Look in `benchall.sh` for how a particular `<alg>.sh` script should be used (or try `./<alg>.sh` to get a usage message). In general, the scripts require at least `input-graph`, the name of the input file (e.g., `orkut-adj.txt`), and `machines`, the number of slave/worker machines. Also, `<alg>.sh` **must** be ran from its system directory: `cd */benchmark/<system>` before `./<alg>.sh`!
 
 **Note**: [Mizan's graph partitioner](#mizan) ("premizan") must be ran before running its `<alg>.sh`.
 
