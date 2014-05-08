@@ -41,11 +41,11 @@ The scripts in `*/benchmark/common` do the following:
 
 For `get-config.sh`, if `GIRAPH_XMX` is updated, [re-initialize and restart Hadoop](#hadoop-scripts) to put those changes into effect (also done automatically with `*/benchmark/init-all.sh` or `*/benchmark/local-init.sh`). If `MIZAN_WPM` is changed, be sure to [re-run Mizan's graph partitioner](#mizan).
 
-Note: Paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`.
+Note: Paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `~/.bashrc`.
 
 
 ## Dataset Scripts
-See [Dataset Scripts](dataset-scripts#format-converters).
+See [Dataset Scripts](dataset-scripts).
 
 
 ## Hadoop Scripts
