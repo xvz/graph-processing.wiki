@@ -107,7 +107,7 @@ Each system also has its own additional scripts.
 ## Log Files
 The naming convention for log files is
 ```
-<algorithm>_<graph>_<num-machines>_<mode>_<date-time>[_<num-slaves>]_<stat>.txt
+<algorithm>_<graph>_<num-machines>_<mode>_<date-time>[_<machine-id>]_<stat>.txt
 ```
 where
 * `algorithm` can be pagerank, sssp, wcc, mst, dimest, or premizan
@@ -116,7 +116,7 @@ where
 * `date-time` is yyyymmdd-hhmmss (e.g., 20140501-123040)
 * `stat` can be time, mem, nbt, cpu, or net
 
-When `statistic` is time, there is no `num-slaves`. For all the other statistics, `num-slaves` will range from 0 (the master) to the total number of slave/worker machines. Specifically, mem, cpu, and net are per-second memory/cpu/network  usage, while nbt is content from /proc/net/dev before and after a run.
+When `statistic` is time, there is no `machine-id`. For all the other statistics, `machine-id` will range from 0 (the master) to the total number of slave/worker machines. Specifically, mem, cpu, and net are per-second memory/cpu/network usage from `free` and `sar`, while nbt is content from `/proc/net/dev` before and after a run.
 
 ### mode
 `mode` is just a system-specific digit specified as follows:
