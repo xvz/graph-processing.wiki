@@ -35,12 +35,12 @@ The scripts in `*/benchmark/common` do the following:
 | `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating `sar`/`free` instances |
 | `bench-init.sh`   | starts a run by starting `sar`/`free` instances on all machines |
 | `cleanup-bench.sh`| terminates `sar`/`free` instances on all machines (intended to be used manually, in the event `bench-finish.sh` [fails to run](benchmarking-on-ec2#cleaning-up-sarfree) |
-| `get-configs.sh`  | contains **configuration settings** for each of the systems |
+| `get-configs.sh`  | contains **configuration settings** for each of the systems: Giraph and GPS max JVM heap size, number of threads per worker, number of workers per machine |
 | `get-dirs.sh`     | specifies directories/locations of system folders |
 | `ssh-check.sh`    | checks SSH connectability to worker machines |
 
 
-For `get-config.sh`, if `GIRAPH_XMX` is updated, re-initialize and restart [Hadoop](#hadoop-scripts) to put those changes into effect (not needed if `*/benchmark/init-all.sh` or `*/benchmark/local-init.sh` is to be ran). If `MIZAN_WPM` is changed, be sure to re-run [Mizan's graph partitioner](#mizan).
+For `get-config.sh`, if `GIRAPH_XMX` is updated, re-initialize and restart [Hadoop](#hadoop-scripts) to put those changes into effect (also done automatically with `*/benchmark/init-all.sh` or `*/benchmark/local-init.sh`). If `MIZAN_WPM` is changed, be sure to re-run [Mizan's graph partitioner](#mizan).
 
 Note: Paths in `get-dirs.sh` are only used by the benchmarking scripts. Some systems still expect, e.g., paths in `.bashrc`.
 
