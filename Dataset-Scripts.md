@@ -38,7 +38,7 @@ src1 dst1 weight1 dst2 weight2 ...
 
 Mizan uses SNAP, while Giraph, GPS, and GraphLab all use adj.
 
-The datasets in `~/datasets/` on the master machine are named as `graph.txt` for the SNAP version, `graph-adj.txt` for the adj version. Furthermore, directed graphs are named `graph*`, while undirected weighted graphs (used in DMST) are named `graph-mst*`. For example,
+The datasets in `~/datasets/` on the master machine are named as `graph.txt` for the SNAP version, `graph-adj.txt` for the adj version. Furthermore, directed graphs are named `graph*`, while undirected weighted graphs (used in DMST) are named `graph-mst*`. For example:
 
 | Graph             | Format                                    |
 | :---------------- | :---------------------------------------- |
@@ -57,7 +57,7 @@ To use the format converters...
   make
   ```
 
-2. Use the `*.sh` scripts while in the `*/datasets/` folder. For example to get `orkut-adj.txt`,
+2. Use the `*.sh` scripts while in the `*/datasets/` folder. For example to get `orkut-adj.txt`:
   ```
   cd */datasets/
   ../benchmark/datasets/convert-adj.sh orkut.txt 0
@@ -65,7 +65,7 @@ To use the format converters...
 
 In more detail, `mst-convert.cpp` converts a sorted SNAP graph to an unsorted, undirected SNAP graph, with unique random edge weights. `snap-convert.cpp` converts from SNAP to adj, and `snap-revert.cpp` converts from adj to SNAP.
 
-The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp`, which sorts the input and output. This uses Unix `sort`, so large graphs should be converted on machines with SSDs (or sufficient RAM to keep things in-memory). The script outputs `*-mst.txt`.
+The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp` that sorts the input and output. This uses Unix `sort`, so large graphs should be converted on machines with SSDs (or sufficient RAM to keep things in-memory). The script outputs `*-mst.txt`.
 
 Similarly, `convert-adj.sh` is a wrapper for `snap-convert.cpp`, which outputs `*-adj.txt`.
 
