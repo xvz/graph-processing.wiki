@@ -6,7 +6,6 @@
 - [System-specific Scripts](#system-specific-scripts)
   * [Giraph](#giraph), [GPS](#gps), [GraphLab](#graphlab), [Mizan](#mizan)
 - [Log Files](#log-files)
-  * [mode](#mode)
   * [Location and Parsing](#location-and-parsing)
 
 ## Basic Structure
@@ -112,19 +111,17 @@ The naming convention for log files is
 where
 * `algorithm` can be pagerank, sssp, wcc, mst, dimest, or premizan
 * `graph` is the full filename of the graph (e.g., orkut-mst-adj.txt)
-* `mode` is [system-dependent](#mode)
+* `mode` is system-dependent (see below)
 * `date-time` is yyyymmdd-hhmmss (e.g., 20140501-123040)
 * `stat` can be time, mem, nbt, cpu, or net
 
-When `statistic` is time, there is no `machine-id`. For all the other statistics, `machine-id` will range from 0 (the master) to the total number of slave/worker machines. Specifically, mem, cpu, and net are per-second memory/cpu/network usage from `free` and `sar`, while nbt is content from `/proc/net/dev` before and after a run.
+When `statistic` is time, there is no `machine-id`. For all the other statistics, `machine-id` will range from 0 (the master) to the total number of slave/worker machines. Specifically, mem, cpu, and net are per-second memory/CPU/network usage from `free` and `sar`, while nbt is content from `/proc/net/dev` before and after a run.
 
-### mode
-`mode` is just a system-specific digit specified as follows:
-
-For Giraph, 0 is byte array, 1 is hashmap.  
-For GPS, 0 is none (no optimizations), 1 is LALP, 2 is dynamic migration, 3 is LALP + dynamic.  
-For GraphLab, 0 is synchronous, 1 is asynchronous.  
-For Mizan, 0 is static, 1 is delayed, 2 is mixed (the latter two do not work). Additionally, for premizan, 1 is hash partitioning while 2 is range partitioning.
+`mode` is a system-specific digit specified as follows:
+- For Giraph, 0 is byte array, 1 is hashmap.  
+- For GPS, 0 is none (no optimizations), 1 is LALP, 2 is dynamic migration, 3 is LALP + dynamic.  
+- For GraphLab, 0 is synchronous, 1 is asynchronous.  
+- For Mizan, 0 is static, 1 is delayed, 2 is mixed (the latter two do not work). Additionally, for premizan, 1 is hash partitioning while 2 is range partitioning.
 
 ### Location and Parsing
 All log files located in `~/benchmark/<system>/logs/`.
