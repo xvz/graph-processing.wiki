@@ -1,10 +1,10 @@
 ### Contents
-- [Prerequisite](#prerequisites)
+- [Prerequisites](#prerequisites)
 - [Parsing Logs](#parsing-logs)
 - [Plotting Data](#plotting-data)
 
 ## Prerequisites
-The parser requires numpy, while the plot scripts require numpy and matplotlib. Instructions for installing these can be found online, but here's one way to install it for Ubuntu 12.04:
+The parser requires [numpy](http://www.numpy.org/), while the plot scripts require numpy and [matplotlib](http://matplotlib.org/). Instructions for installing these can be found online, but here's one way to install it for Ubuntu 12.04:
 
 1. Ensure Python is at least 2.7 and [pip](http://www.pip-installer.org/en/latest/installing.html) is installed.
 
