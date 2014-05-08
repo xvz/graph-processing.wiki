@@ -70,7 +70,7 @@ The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp` that sorts t
 Similarly, `convert-adj.sh` is a wrapper for `snap-convert.cpp`, which outputs `*-adj.txt`.
 
 ## Datasets
-We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) and [LAW](http://law.di.unimi.it/datasets.php). On the [master EC2 image](ec2-scripts#master), the datasets are in `~/datasets/`. For [local testing](#local-testing), place them in `*/datasets/`.
+We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) and [LAW](http://law.di.unimi.it/datasets.php). On the [master EC2 image](ec2-scripts#master), the datasets are in `~/datasets/`. For [local testing](local-testing), place them in `*/datasets/`.
 
 If you obtain your own datasets, you'll want to do the following:
 
