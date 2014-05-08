@@ -32,9 +32,9 @@ The scripts in `*/benchmark/common` do the following:
 
 | File              | Description |
 |:------------------| :--------------------------------------------------------------------------------------------------------------------------- |
-| `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating sar/free instances |
-| `bench-init.sh`   | starts a run by starting sar/free instances on all machines |
-| `cleanup-bench.sh`| terminates sar/free instances on all machines (intended to be used manually, in the event `bench-finish.sh` [fails to run](benchmarking-on-ec2#cleaning-up-sarfree) |
+| `bench-finish.sh` | completes a run by pulling logs from the worker machines (to the master) and terminating `sar`/`free` instances |
+| `bench-init.sh`   | starts a run by starting `sar`/`free` instances on all machines |
+| `cleanup-bench.sh`| terminates `sar`/`free` instances on all machines (intended to be used manually, in the event `bench-finish.sh` [fails to run](benchmarking-on-ec2#cleaning-up-sarfree) |
 | `get-configs.sh`  | contains **configuration settings** for each of the systems: Giraph and GPS max JVM heap size, number of threads per worker, number of workers per machine, etc. |
 | `get-dirs.sh`     | specifies directories/locations of system folders |
 | `ssh-check.sh`    | checks SSH connectability to worker machines |
