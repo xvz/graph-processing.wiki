@@ -1,3 +1,7 @@
+;; This buffer is for notes you don't want to save, and for Lisp evaluation.
+;; If you want to create a file, visit that file with C-x C-f,
+;; then enter the text in that file's own buffer.
+
 ### Content
 - [First Time Setup](#first-time-setup)
   * [Hadoop](#hadoop), [Giraph](#giraph), [GPS](#gps), [Mizan](#mizan), [GraphLab](#graphlab)
@@ -16,54 +20,49 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
   #### Hadoop
   1. Grab Hadoop 1.0.4 and untar the source:
-   
     ```bash
     cd */
     wget https://archive.apache.org/dist/hadoop/core/hadoop-1.0.4/hadoop-1.0.4.tar.gz
     tar -xf hadoop-1.0.4.tar.gz
     ```
-   
+
   2. Modify `*/hadoop-1.0.4/conf/hadoop-env.sh` and add:
-   
     ```
     export JAVA_HOME=*/jdk1.6.0_30/
     export HADOOP_HOME_WARN_SUPPRESS="TRUE"
     ```
-    
+
     `*/` must be an **absolute** path.
 
   ===
-   
+
   #### Giraph
   1. Grab Giraph 1.0.0 and untar the source:
-   
     ```bash
     cd */
     wget http://apache.mirror.vexxhost.com/giraph/giraph-1.0.0/giraph-1.0.0.tar.gz
     tar -xf giraph-1.0.0.tar.gz
     ```
-  
-    **Note**: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
 
-  2. Grab Maven 3 dependency:
+    Note: Source also available [here](https://github.com/xvz/graph-processing/wiki/packages/giraph-1.0.0.tar.gz).
 
+  2. Grab the Maven 3 dependency:
     ```bash
     sudo aptitude install maven
     ```
 
   ===
-   
+
   #### GPS
   1. Grab GPS rev 110 with Hadoop 1.0.4:
-   
     ```bash
     cd */
     wget https://github.com/xvz/graph-processing/wiki/packages/gps-rev-110.tar.gz
     tar -xf gps-rev-110.tar.gz
     ```
-   
+
     This includes only the changes needed to use Hadoop 1.0.4.
-    
+
     ---
     *Note*: If you want to do this manually:
     ```
@@ -73,7 +72,6 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
     ```
 
     and then change all instances of `hadoop-core-0.20.203.0.jar` to `hadoop-core-1.0.4.jar` in:
-   
     ```
     ./gps-rev-110/local-master-scripts/make_gps_node_runner_jar.sh
     ./gps-rev-110/local-master-scripts/manifest.txt
@@ -82,57 +80,53 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
     ---
 
   2. Modify `*/gps-rev-110/conf/gps-env.sh` to contain:
-   
     ```bash
     GPS_LOG_DIRECTORY=*/var/tmp/
     GPS_DIR=*/gps-rev-110/
     ```
-   
+
     These must be **absolute** paths.
-   
+
   ===
-   
+
   #### Mizan
   1. Grab Mizan-0.1bu1 and untar the source:
-   
     ```bash
     cd */
     wget https://mizan-graph-bsp.googlecode.com/files/Mizan-0.1bu1.tar.gz
     tar -xf Mizan-0.1bu1.tar.gz
     mv Mizan-0.1b Mizan-0.1bu1
     ```
-   
+
     **Note 1**: The folder should be `Mizan-0.1bu1` to ensure compatibility with the repo source code.
-   
+
     **Note 2**: Also available [here](https://github.com/xvz/graph-processing/wiki/packages/Mizan-0.1bu1.tar.gz). (This does not contain the example web-Google graph, but has the correct folder name.)
-   
+
   2. Grab Mizan's dependencies:
-   
     ```bash
     sudo aptitude install libboost-all-dev
-   
+
     cd */
     wget http://downloads.sourceforge.net/project/threadpool/threadpool/0.2.5%20%28Stable%29/threadpool-0_2_5-src.zip
     unzip threadpool-0_2_5-src.zip
     sudo mv ./threadpool-0_2_5-src/threadpool/boost/* /usr/include/boost/
     rm -rf ./threadpool-0_2_5-src
-   
+
     cd */
     wget https://github.com/xvz/graph-processing/wiki/packages/jdk-6u30-linux-x64.bin
     chmod +x jdk-6u30-linux-x64.bin
     ./jdk-6u30-linux-x64.bin     # installs to */jdk1.6.0_30/
-   
+
     cd */
     wget http://www.mpich.org/static/downloads/3.0.2/mpich-3.0.2.tar.gz
     tar -xf mpich-3.0.2.tar.gz
     ```
-   
+
     **Note 1**: JDK 6u30 can be obtained directly from Oracle, but you'll need to register an account.
-   
+
     **Note 2**: threadpool and MPICH also available [here](https://github.com/xvz/graph-processing/wiki/packages/threadpool-0_2_5-src.tar.gz) and [here](https://github.com/xvz/graph-processing/wiki/packages/mpich-3.0.2.tar.gz).
-   
+
   3. Compile MPICH:
-   
     ```bash
     cd */
     mkdir mpich2
@@ -141,9 +135,8 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
     make
     make install    # installs to */mpich2/
     ```
-   
+
   4. Add to your `~/.bashrc` (**replace** the `*/`s!!):
-   
     ```bash
     # exports for Mizan
     export MPI_HOME=*/mpich2
@@ -151,27 +144,26 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
     export HADOOP_HOME=*/hadoop-1.0.4
     export BOOST_ROOT=/usr/include/boost
     export GIRAPH_HOME=*/giraph-1.0.0
-     
+
     export LD_LIBRARY_PATH=$JAVA_HOME/jre/lib/amd64/server:$HADOOP_HOME/c++/Linux-amd64-64/lib/:$BOOST_ROOT/lib
     export CLASSPATH=$HADOOP_HOME/lib/commons-configuration-1.6.jar:$HADOOP_HOME/lib/commons-lang-2.4.jar:$HADOOP_HOME/lib/commons-logging-api-1.0.4.jar:$HADOOP_HOME/hadoop-core-1.0.4.jar:$HADOOP_HOME/conf
     export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$MPI_HOME/bin:$PATH
     ```
-   
+
     Note again that `*/` must be an **absolute** path!
-     
+
   5. Close and re-open your terminals. Ensure that `which mpic++ mpicc mpirun` all return binaries in `*/mpich2/bin/`.
 
   ===
-   
+
   #### GraphLab
   Grab GraphLab and configure:
-  
   ```bash
   git clone https://github.com/graphlab-code/graphlab.git ./graphlab-2a063b3829
   cd ./graphlab-2a063b3829 && git reset --hard 2a063b3829
   ./configure
   ```
-  
+
   **Note**: Ensure Mizan's `~/.bashrc` changes are applied before running `./configure`! Otherwise GraphLab will be compiled against the wrong MPI binaries.
 
   ***
@@ -185,7 +177,6 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```
 
 4. Check out this repo to the same directory and force an overwrite of untracked files:
-
   ```bash
   cd */
   git init
@@ -215,7 +206,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ```
 
 7. Run `*/benchmark/local-init.sh`.
-  
+
   Note: You can change the number of pseudo-machines to use by changing `LOCAL_MACHINES` in `local-init.sh`. Default is 1 slave.
 
 8. Perform a special first time compile for Giraph and Mizan:
@@ -226,8 +217,8 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   cd */Mizan-0.1bu1/Release/
   make clean && make all
   ```
-  
-  If you want GPS's debug monitor, compile it with:  
+
+  If you want GPS's debug monitor, compile it with:
   ```bash
   cd */gps-rev-110/local-master-scripts/
   ./make_debug_monitoring_runner_jar.sh
