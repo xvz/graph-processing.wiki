@@ -67,7 +67,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
     cp ./hadoop-1.0.4/hadoop-core-1.0.4.jar ./gps-rev-110/libs/
     ```
 
-    and then change all instances of `hadoop-core-0.20.203.0.jar` to `hadoop-core-1.0.4.jar` in:
+    and change all instances of `hadoop-core-0.20.203.0.jar` to `hadoop-core-1.0.4.jar` in:
     ```
     ./gps-rev-110/local-master-scripts/make_gps_node_runner_jar.sh
     ./gps-rev-110/local-master-scripts/manifest.txt
