@@ -24,7 +24,7 @@ The `*/benchmark/` folder is organized as follows:
 |:----------------|:------------------------------------------------------------|
 | `init-all.sh`   | initializes Hadoop, HDFS, and calls each system's `init.sh` |
 | `bench-all.sh`  | runs each system's `benchall.sh` script                     |
-| `local-init.sh` | initializes Hadoop, HDFS, and all systems for [local testing](#local-testing) |
+| `local-init.sh` | initializes Hadoop, HDFS, and all systems for [local testing](local-testing) |
 
 
 ## Common Scripts
