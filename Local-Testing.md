@@ -232,7 +232,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 ## Running Tests
 1. Start Hadoop using `*/benchmark/hadoop/restart-hadoop.sh 1`. (Or `start-all.sh` and wait for it to exit safemode.)
 
-2. Use the individual scripts in `*/benchmark/<system>/<alg>.sh` to run specific algorithms. Note that you must be in the **same directory** as the scripts. I.e., `cd */benchmark/<system>` before running `./<alg>.sh`.
+2. Use the individual scripts in `*/benchmark/<system>/<alg>.sh` to run specific algorithms. Note that you must be in the **same directory** as the scripts: `cd */benchmark/<system>` before running `./<alg>.sh`.
 
 3. To parse the results, use
   ```
