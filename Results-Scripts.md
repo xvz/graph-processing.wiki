@@ -1,4 +1,4 @@
-All results-related scripts are in `*/results/plot/`. `*/results/<system>/<num-slaves>` is where log files for particular systems and number of machines go (see [here](benchmarking-on-ec2#grabbing-results)).
+All results-related scripts are in `*/results/plots/`. `*/results/<system>/<num-slaves>` is where log files for particular systems and number of machines go (see [here](benchmarking-on-ec2#grabbing-results)).
 
 ## Basic Structure
 | File                | Description |
