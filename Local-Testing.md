@@ -221,7 +221,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
   ./make_debug_monitoring_runner_jar.sh
   ```
 
-9. Compile the remaining systems using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional))
+9. Compile the remaining systems using `*/benchmark/<system>/recompile-<system>.sh`. (Also see [Recompiling Systems](benchmarking-on-ec2#recompiling-systems-optional).)
 
 
 ## Initialization
