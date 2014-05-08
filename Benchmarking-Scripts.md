@@ -86,11 +86,11 @@ Each system also has its own additional scripts.
 | File                    | Description |
 |:------------------------|:------------|
 | `debug-site.sh`         | starts GPS's debug monitoring webpage (`http://<public-ip>:4444/debugmonitoring.html`) |
-| `disable-dimest-fix.sh` | disables a patch that fixes GPS to run with diameter estimation and recompiles (patch is disabled by default) |
+| `disable-dimest-fix.sh` | disables a patch that fixes GPS to run with diameter estimation and recompiles GPS (patch is disabled by default) |
 | `enable-dimest-fix.sh`  | enables the dimest patch and recompiles GPS |
 | `init.sh`               | initializes GPS by creating `slaves` and uploading `machine.cfg` to HDFS |
-| `start-nodes.sh`        | starts GPS master and workers (replaces GPS's `master-scripts/start_gps_nodes.sh`) |
-| `stop-nodes.sh`         | stops GPS master and workers (replaces GPS's `master-scripts/stop_gps_nodes.sh`) | 
+| `start-nodes.sh`        | starts GPS master and workers (replaces GPS's `*/gps-rev-110/master-scripts/start_gps_nodes.sh`) |
+| `stop-nodes.sh`         | stops GPS master and workers (replaces GPS's `*/gps-rev-110/master-scripts/stop_gps_nodes.sh`) | 
 
 #### GraphLab
 | File      | Description |
@@ -101,7 +101,7 @@ Each system also has its own additional scripts.
 | File          | Description |
 |:--------------|:------------|
 | `init.sh`     | initializes Mizan by creating `slaves` file |
-| `premizan.sh` | runs Mizan's separate prepartitioner (**MUST** be done before running any algorithms) |
+| `premizan.sh` | runs Mizan's separate prepartitioner (**must** be done before running any algorithms) |
 
 
 ## Log Files
