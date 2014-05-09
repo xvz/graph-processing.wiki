@@ -40,7 +40,7 @@ Mizan uses SNAP, while Giraph, GPS, and GraphLab all use adj.
 
 The datasets in `~/datasets/` on the master machine are named as `graph.txt` for the SNAP version, `graph-adj.txt` for the adj version. Furthermore, directed graphs are named `graph*`, while undirected weighted graphs (used in DMST) are named `graph-mst*`. For example:
 
-| Graph             | Format                                    |
+| Filename          | Format                                    |
 | :---------------- | :---------------------------------------- |
 | orkut.txt         | directed graph in SNAP format             |
 | orkut-adj.txt     | directed graph in adj format              |
