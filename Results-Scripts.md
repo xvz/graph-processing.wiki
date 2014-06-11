@@ -3,8 +3,7 @@ All results-related scripts are in `*/results/plots/`. `*/results/<system>/<num-
 ## Basic Structure
 | File                | Description |
 |:--------------------|:------------|
-| `all-plots.pdf`     | PDF of all plots from [our experiments](data-and-paper) |
-| `all-plots.tex`     | LaTeX file that generates the above PDF |
+| `all-plots.tex`     | LaTeX file that generates a PDF of all plots from [our experiments](data-and-paper) |
 | `constants.py`      | Contains constants included by the `*.py` scripts |
 | `data_*.py`         | Raw data parsed from our experiments |
 | `gen-all.sh`        | Wrapper for `gen-data.py`, produces all `data_*.py` |
