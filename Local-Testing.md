@@ -229,7 +229,7 @@ The systems can all be tested locally in a pseudo-distributed environment. Note 
 
 2. Place datasets into `*/datasets/`. See [Datasets](dataset-scripts#datasets).
 
-  **Note**: `*/benchmark/datasets/load-splits.sh` will not work for local testing, so be sure to split datasets for GraphLab using `*/benchmark/datasets/split-input.sh` and upload them manually.
+  **Note**: `*/benchmark/datasets/load-splits.sh` will not work for local testing, so split the datasets for GraphLab using `*/benchmark/datasets/split-input.sh` and upload them manually.
 
 ## Running Tests
 1. Start Hadoop using `*/benchmark/hadoop/restart-hadoop.sh 1`. (Or `start-all.sh` and wait for it to exit safemode.)
