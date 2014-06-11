@@ -71,9 +71,9 @@ The bash script `convert-mst.sh` is a wrapper for `mst-convert.cpp` that sorts t
 Similarly, `convert-adj.sh` is a wrapper for `snap-convert.cpp`, which outputs `*-adj.txt`.
 
 ## Input Splits
-GraphLab requires input files to be split into parts to utilize parallel input loading (otherwise loading becomes serial). `split-inputs.sh` does exactly this: it splits a given file (at newlines) into a number of contiguous parts.
+GraphLab requires input files to be split into parts to utilize parallel input loading (otherwise loading becomes serial). `split-inputs.sh` splits a given file (at newlines) into a number of contiguous parts. The number of parts should be at least the number of worker machines.
 
-`load-splits.sh` uses `split-inputs.sh` to split and upload graphs to HDFS.
+`load-splits.sh` uses `split-inputs.sh` to split graphs and then loads them to HDFS.
 
 ## Datasets
 We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) and [LAW](http://law.di.unimi.it/datasets.php). On the [master EC2 image](ec2-scripts#master), the datasets are in `~/datasets/`. For [local testing](local-testing), place them in `*/datasets/`.
