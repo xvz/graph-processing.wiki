@@ -30,6 +30,7 @@
 4. Load the datasets to HDFS:
   ```
   ~/benchmark/datasets/load-files.sh
+  ~/benchmark/datasets/load-splits.sh
   ```
   (See also: [Datasets](dataset-scripts#datasets).)
 
