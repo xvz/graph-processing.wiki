@@ -10,7 +10,7 @@
 Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) in the EC2 console.
 
 ## Setting up boto
-We'll use `*/` to refer to the repo's base directory on your local machine. You'll want to have `*/benchmark`, `*/ec2`, and `*/results` available locally. The other folders are relevant only if you're looking to do [local testing](local-testing).
+We'll use `*/` to refer to the [repo's base directory](../tree/master) on your local machine. You'll want to have `*/benchmark`, `*/ec2`, and `*/results` available locally. The other folders are relevant only if you're looking to do [local testing](local-testing).
 
 The `*/ec2/uw-ec2.py` script makes use of the [boto 2.27.0](https://github.com/boto/boto) Python package.
 
