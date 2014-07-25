@@ -1,4 +1,4 @@
-A link to our paper is available [here](https://cs.uwaterloo.ca/~kdaudjee/comparison.pdf).
+A link to our paper is available [here](http://www.vldb.org/pvldb/vol7/p1047-han.pdf).
 
 All of the parsed data from our experiments is available [here](../tree/master/results/plots) (data_*.py).
 
