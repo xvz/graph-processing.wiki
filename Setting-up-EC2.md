@@ -91,7 +91,9 @@ By default, a volume created from the master image is 6GB while one created from
 
 We recommend using 500GB (i.e., `--size-master 500`) for the master and 30GB for the slave if you plan on testing with all datasets (and storing the full datasets at the master).
 
-**Note**: Resizing volumes to large sizes (>50GB) can take some time. If `*/ec2/uw-ec2.py -n <num-slaves> init` fails with "Connection refused", wait a few minutes before trying again.
+**Note 1**: Resizing volumes to large sizes (>50GB) can take some time. If `*/ec2/uw-ec2.py -n <num-slaves> init` fails with "Connection refused", wait a few minutes before trying again.
+
+**Note 2**: After resizing and downloading datasets, you may want to create your own private AMI images to reuse for future clusters. To use your own images, add the `--ami-master` and `--ami-slave` arguments.
 
 ### Starting, Stopping, Terminating
 For an existing on-demand cluster, you can stop and start its instances by using:
