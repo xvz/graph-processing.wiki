@@ -3,6 +3,7 @@
 * [Automated Setup](#automated-setup)
   - [First Time Setup](#first-time-setup)
   - [Creating a Cluster](#creating-a-cluster)
+  - [Resizing Cluster Volumes](#resizing-cluster-volumes)
   - [Starting, Stopping, Terminating](#starting-stopping-terminating)
   - [Replacing Instances](#replacing-instances)
 * [Manual Setup](#manual-setup)
