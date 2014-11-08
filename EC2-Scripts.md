@@ -84,7 +84,7 @@ First, select [Spot Requests](https://console.aws.amazon.com/ec2/v2/home?region=
 
   [!["Volume Details"](images/master4.png)](images/master4.png)
 
-  [`--master-size` sets the master volume's size, `--persist-master-vol` is equivalent to unticking the check box.]
+  [`--size-master` sets the master volume's size, `--persist-master-vol` is equivalent to unticking the check box.]
 
   **Note**: For spot instances, you may want to uncheck the box so that you don't lose your log files/results when your master gets terminated due to price spikes.
 
@@ -130,7 +130,7 @@ Starting the slave instances is similar to starting the master.
 
 4. Same as the master. Note that `uw-ec2.py` has no option to disable "Delete on Termination" for slaves' EBS volumes.
 
-  [`--slave-size` sets the slave volume's size.]
+  [`--size-slave` sets the slave volume's size.]
 
 5. Like the master, assign the appropriate tags following [Tagging Conventions](#tagging-conventions).
 
