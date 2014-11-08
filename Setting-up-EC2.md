@@ -82,6 +82,16 @@ Without the `-p` flag, the instances are [on-demand instances](https://aws.amazo
 
 **Note 2**: First time SSHing to any instance is always slow, so be patient with `init`. That said, sometimes some of the slaves *will* fail to be connectable. Give it a few minutes to see if clears up by itself. If not, try rebooting them. If that doesn't help, terminate them and [create replacements](setting-up-ec2#replacing-instances).
 
+### Resizing Cluster Volumes
+By default, a volume created from the master image is 6GB while one created from the slave image is 3GB, both of which are too small for large datasets. Specifying the `--size-master` or `--size-slave` arguments **at launch** will enable instances to automatically resize their volumes:
+```
+*/ec2/uw-ec2.py -n <num-slaves> --size-master <size-gb> --size-slave <size-gb> launch
+```
+
+We recommend using 500GB (i.e., `--size-master 500`) for the master and 30GB for the slave if you plan on testing with all datasets (and storing the full datasets at the master).
+
+**Note**: Resizing volumes to large sizes (>50GB) can take some time. If `*/ec2/uw-ec2.py -n <num-slaves> init` fails with "Connection refused", wait a few minutes before trying again.
+
 ### Starting, Stopping, Terminating
 For an existing on-demand cluster, you can stop and start its instances by using:
 ```
@@ -102,7 +112,7 @@ Sometimes some of the slave instances of a cluster will act up. You can terminat
 */ec2/uw-ec2.py <options> launch
 */ec2/uw-ec2.py -n <num-slaves> init
 ```
-Make sure to pass in the same options (`-n`, `-p`, `-t`, etc.) used for the existing cluster!
+Make sure to pass in the same options (`-n`, `-p`, `-t`, `--size-slave`, etc.) used for the existing cluster!
 
 ## Manual Setup
 See [Manual Setup](ec2-scripts#manual-setup).
