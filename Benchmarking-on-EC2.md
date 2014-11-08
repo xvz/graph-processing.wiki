@@ -27,6 +27,8 @@
 
   **Note**: If you are not using the default m1.xlarge instances, ensure you modify `~/benchmark/common/get-configs.sh` to have the correct settings for your instance type. Then run (or re-run) `init-all.sh`.
 
+3. The master image includes a small [amazon0505](https://snap.stanford.edu/data/amazon0505.html) dataset. The larger datasets can be downloaded into `~/datasets/` (see [Datasets](dataset-scripts#datasets)).
+
 4. Load the datasets to HDFS:
   ```
   ~/benchmark/datasets/load-files.sh
