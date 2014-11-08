@@ -76,7 +76,7 @@ GraphLab requires input files to be split into parts to utilize parallel input l
 `load-splits.sh` uses `split-inputs.sh` to split graphs and then loads them to HDFS.
 
 ## Datasets
-We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) and [LAW](http://law.di.unimi.it/datasets.php). On the [master EC2 image](ec2-scripts#master). For EC2, place datasets into `~/datasets/`. For [local testing](local-testing), place them in `*/datasets/`.
+We obtained our datasets from [SNAP](https://snap.stanford.edu/data/index.html) and [LAW](http://law.di.unimi.it/datasets.php). For EC2, place datasets into `~/datasets/` on the master. For [local testing](local-testing), place them in `*/datasets/`.
 
 #### Our Datasets
 The exact datasets we used are currently available upon request (we will have them publicly available soon!). They come as compressed .xz files, which can be extracted with `unxz graph.txt.xz`.
