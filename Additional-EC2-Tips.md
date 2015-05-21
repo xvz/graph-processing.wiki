@@ -83,7 +83,7 @@ To shrink an AMI image, you will need to copy all the contents of an existing im
 
 6. Create an image from the instance (no need to start it).
 
-**Note 1**: If there are issues booting the instance (e.g., "ALERT! /dev/disk/by-label/.... does not exist" or the instance just shuts down), try mounting the smaller volume again as `/dev/sdf/` on a bootable instance and double check that LABEL and UUID are both set correctly (via, e.g., `blkid`). Also do another re-grub via chroot above ([step 4](#step4)).
+**Note 1**: If there are issues booting the instance (e.g., "ALERT! /dev/disk/by-label/.... does not exist" or the instance just shuts down), try mounting the smaller volume again as `/dev/sdf/` on a bootable instance and double check that LABEL and UUID are both set correctly (via, e.g., `blkid`). Also do another update-grub via chroot ([step 4](#step4)).
 
 **Note 2**: UUID comes into use only when update-grub2 is used (should be a bug but they won't fix it); grub will be using LABEL.
 
