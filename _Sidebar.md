@@ -5,6 +5,7 @@ Running Experiments
 * [Setting up EC2](setting-up-ec2)
 * [Benchmarking on EC2](benchmarking-on-ec2)
 * [Terminating EC2](terminating-ec2)
+* [Additional EC2 Tips](additional-ec2-tips)
 * [Plotting Results](plotting-results)
 * [Local Testing](local-testing)
 
