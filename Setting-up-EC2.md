@@ -95,6 +95,8 @@ We recommend using 500GB (i.e., `--size-master 500`) for the master and 30GB for
 
 **Note 2**: After resizing and [downloading datasets](benchmarking-on-ec2#initialization), you may want to create your own private AMI images to reuse for future clusters. To use your own images, add the `--ami-master` and `--ami-slave` arguments.
 
+To shrink an existing image or volume, see [Shrinking AMI Images](additional-ec2-tips#shrinking-ami-images).
+
 ### Starting, Stopping, Terminating
 For an existing on-demand cluster, you can stop and start its instances by using:
 ```
