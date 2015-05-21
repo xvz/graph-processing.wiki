@@ -6,6 +6,7 @@
   - [Resizing Cluster Volumes](#resizing-cluster-volumes)
   - [Starting, Stopping, Terminating](#starting-stopping-terminating)
   - [Replacing Instances](#replacing-instances)
+  - [HVM Images](#hvm-images)
 * [Manual Setup](#manual-setup)
 
 Our experiments were performed on us-west-2c, which is [US West (Oregon)](https://console.aws.amazon.com/ec2/v2/home?region=us-west-2#) in the EC2 console.
@@ -118,6 +119,9 @@ Sometimes some of the slave instances of a cluster will act up. You can terminat
 */ec2/uw-ec2.py -n <num-slaves> init
 ```
 Make sure to pass in the same options (`-n`, `-p`, `-t`, `--size-slave`, etc.) used for the existing cluster!
+
+### HVM Images
+Our AMI images are PV rather than HVM, which is not supported by some EC2 instances. To convert PV images to HVM images, see [Converting PV to HVM](additional-ec2-tips#converting-pv-to-hvm).
 
 ## Manual Setup
 See [Manual Setup](ec2-scripts#manual-setup).
